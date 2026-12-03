@@ -24,6 +24,7 @@
 --   GET /b2_staffpanel/rolecheck/anomia|kannibaventure -> { citizen: true|false|null } (role citoyen requis pour jouer)
 --   GET /b2_staffpanel/events/list|join|leave|create|delete  -> evenements (create/delete : admin Kannibal Team)
 --   GET /b2_staffpanel/friends/ping|list|add|accept|decline|cancel|remove -> amis (compte Discord)
+--   GET /b2_staffpanel/arcade/scores|submit?game=qub3z|galaxor&score=N -> mini-jeux du launcher (abonnes Twitch uniquement), classement partage
 --   GET /b2_staffpanel/announce/list|img|create|delete -> annonces importantes (create/delete : admin Kannibal Team)
 --   GET /b2_staffpanel/kbdevlog/list|create|delete -> journal de dev KannibAventure (create/delete : admin KB)
 --   GET /b2_staffpanel/polls/list|vote|create|close|delete  -> sondages (list/vote : Discord ; create/close/delete : fondateur/admin Kannibal Team)
@@ -649,6 +650,55 @@ local function fetchMembers(cb)
     end
     nextPage(nil, 0)
 end
+-- ============================================================
+-- Arcade (mini-jeux du launcher) : classement partage, reserve aux abonnes Twitch
+-- ============================================================
+local ARCADE_GAMES = { qub3z = true, galaxor = true }
+local ARCADE_MAX = 2000000          -- meme plafond que les bornes FiveM
+local ARCADE_GAP = 15               -- secondes minimum entre deux envois d'un meme joueur
+local arcadeLast = {}               -- uid -> os.time() du dernier envoi
+local function handleArcade(req, res, headers)
+    local path = tostring(req.path or "")
+    local action = path:match("arcade/(%a+)") or "scores"
+    local game = qparam(path, "game")
+    if not ARCADE_GAMES[game] then send(res, 400, { error = "bad_game" }) return end
+    local token = headers["x-discord-token"]
+    discordUser(token, function(me, myName, myUser)
+        if not me then send(res, 401, { error = "discord_required" }) return end
+        checkSub(token, function(isSub)
+            if not isSub then send(res, 403, { error = "sub_only" }) return end
+            local key = "b2sp_arcade_" .. game
+            local board = loadJsonKey(key, {})
+            local saved = false
+            if action == "submit" then
+                local score = math.floor(tonumber(qparam(path, "score")) or 0)
+                local level = math.floor(tonumber(qparam(path, "level")) or 1)
+                local now = os.time()
+                if score <= 0 or score > ARCADE_MAX then send(res, 400, { error = "bad_score" }) return end
+                if arcadeLast[me] and now - arcadeLast[me] < ARCADE_GAP then send(res, 429, { error = "too_fast" }) return end
+                arcadeLast[me] = now
+                local cur = board[me]
+                if not cur or score > (cur.s or 0) then
+                    board[me] = { n = tostring(myName):sub(1, 32), s = score, l = math.max(1, math.min(level, 999)), t = now }
+                    saved = true
+                elseif cur.n ~= myName then
+                    cur.n = tostring(myName):sub(1, 32)
+                end
+                SetResourceKvp(key, json.encode(board))
+            end
+            local arr = {}
+            for uid, e in pairs(board) do arr[#arr + 1] = { uid = uid, name = e.n, score = e.s, level = e.l, t = e.t } end
+            table.sort(arr, function(a, b) if a.score ~= b.score then return a.score > b.score end return (a.t or 0) < (b.t or 0) end)
+            local top, mine, rank = {}, nil, nil
+            for i, e in ipairs(arr) do
+                if e.uid == me then mine, rank = e.score, i end
+                if i <= 20 then top[#top + 1] = { rank = i, name = e.name, score = e.score, level = e.level, me = (e.uid == me) and true or nil } end
+            end
+            send(res, 200, { game = game, top = top, mine = mine, rank = rank, saved = saved, total = #arr })
+        end)
+    end)
+end
+
 local function handleFriends(req, res, headers)
     local path = tostring(req.path or "")
     local action = path:match("friends/(%a+)") or "list"
@@ -671,28 +721,24 @@ local function handleFriends(req, res, headers)
             return
         end
         if action == "directory" then
-            fetchMembers(function(cache)
-                local rel = {}
-                for _, id in ipairs(fr.friends) do rel[id] = "f" end
-                for _, id in ipairs(fr.out) do rel[id] = "o" end
-                for _, id in ipairs(fr.inc) do rel[id] = "i" end
-                local out, seen = {}, {}
-                local function push(id, n, un)
-                    if id == me or seen[id] then return end
-                    seen[id] = true
+            -- Uniquement les joueurs qui utilisent le launcher (compte Discord relie, t > 0). Plus de liste des membres des Discords.
+            local rel = {}
+            for _, id in ipairs(fr.friends) do rel[id] = "f" end
+            for _, id in ipairs(fr.out) do rel[id] = "o" end
+            for _, id in ipairs(fr.inc) do rel[id] = "i" end
+            local out = {}
+            for id, info in pairs(users) do
+                if id ~= me and (info.t or 0) > 0 then
                     local on = isOnline(id)
-                    out[#out + 1] = { uid = id, name = n, u = un, l = users[id] and 1 or 0, on = on and 1 or 0, s = on and presence[id].s or nil, rel = rel[id] }
+                    out[#out + 1] = { uid = id, name = info.n, u = info.u, l = 1, on = on and 1 or 0, s = on and presence[id].s or nil, rel = rel[id] }
                 end
-                for id, info in pairs(cache.map) do push(id, info.n, info.u) end
-                for id, info in pairs(users) do push(id, info.n, info.u) end
-                table.sort(out, function(a, b)
-                    if a.on ~= b.on then return a.on > b.on end
-                    if a.l ~= b.l then return a.l > b.l end
-                    return tostring(a.name):lower() < tostring(b.name):lower()
-                end)
-                if #out > 3500 then for i = #out, 3501, -1 do out[i] = nil end end
-                send(res, 200, { members = out, error = cache.err })
+            end
+            table.sort(out, function(a, b)
+                if a.on ~= b.on then return a.on > b.on end
+                return tostring(a.name):lower() < tostring(b.name):lower()
             end)
+            if #out > 3500 then for i = #out, 3501, -1 do out[i] = nil end end
+            send(res, 200, { members = out })
             return
         end
         if action == "list" then
@@ -722,18 +768,13 @@ local function handleFriends(req, res, headers)
             local found, count = nil, 0
             if quid ~= "" then
                 if quid == me then send(res, 404, { error = "self" }) return end
-                local cm = membersCache.map[quid]
-                if not users[quid] and not cm then send(res, 404, { error = "not_found" }) return end
-                if not users[quid] then
-                    users[quid] = { n = cm.n, u = cm.u, t = 0 }
-                    SetResourceKvp(USERS_KEY, json.encode(users))
-                end
+                if not users[quid] or (users[quid].t or 0) <= 0 then send(res, 404, { error = "not_found" }) return end
                 found, count = quid, 1
             else
                 local q = (qparam(path, "name") or ""):lower():gsub("^@", ""):gsub("^%s+", ""):gsub("%s+$", "")
                 if q == "" or #q > 64 then send(res, 400, { error = "bad_name" }) return end
                 for id, info in pairs(users) do
-                    if id ~= me and ((info.n or ""):lower() == q or (info.u or ""):lower() == q) then found, count = id, count + 1 end
+                    if id ~= me and (info.t or 0) > 0 and ((info.n or ""):lower() == q or (info.u or ""):lower() == q) then found, count = id, count + 1 end
                 end
                 if count == 0 then
                     local self = ((myName or ""):lower() == q or (myUser or ""):lower() == q)
@@ -992,6 +1033,7 @@ SetHttpHandler(function(req, res)
     if ppath:find("polls", 1, true) then handlePolls(req, res, headers) return end
     if ppath:find("events", 1, true) then handleEvents(req, res, headers) return end
     if ppath:find("friends/", 1, true) then handleFriends(req, res, headers) return end
+    if ppath:find("arcade/", 1, true) then handleArcade(req, res, headers) return end
     if ppath:find("announce/", 1, true) then handleAnnounce(req, res, headers) return end
     if ppath:find("kbdevlog/", 1, true) then handleKbDevlog(req, res, headers) return end
     if ppath:find("rolecheck", 1, true) then

@@ -1404,17 +1404,51 @@ ipcMain.handle("kb:getPlayers", async () => {
 
 // --- État du launcher : un voyant par service (aucune adresse n'est renvoyée) ---
 ipcMain.handle("health:launcher", async () => {
-  const timed = async (fn) => { const t = Date.now(); try { const ok = await fn(); return { ok: Boolean(ok), ms: Date.now() - t }; } catch { return { ok: false, ms: Date.now() - t }; } };
-  const [github, anomia] = await Promise.all([
+  const timed = async (fn) => { const t = Date.now(); try { const v = await fn(); return { ok: Boolean(v), ms: Date.now() - t, v }; } catch { return { ok: false, ms: Date.now() - t }; } };
+  const kbCfg = (config.servers || []).find((s) => s.id === "kannibaventure") || {};
+  const [github, host, anomiaSrv, kbStat] = await Promise.all([
     timed(() => fetchJson(config.news.remoteUrl, 6000).then(() => true)),
-    timed(async () => { const r = await staffRequest("kbstatus", "public"); return r.status === 200; })
+    timed(async () => { const r = await staffRequest("kbstatus", "public"); return r.status === 200; }),
+    timed(async () => { const s = await serverStatusImpl(); return s && s.online ? s : false; }),
+    timed(async () => { const r = await staffRequest("kbstatus", "public"); return r.status === 200 && r.body && r.body.kb ? r.body : false; })
   ]);
+  // FiveM détecté (Windows)
   let fivem = null;
   if (process.platform === "win32") { try { fivem = Boolean(findFiveMExe()); } catch { fivem = false; } }
+  // Minecraft détecté / KannibAventure installé (Java, NeoForge, mods) : lecture du disque uniquement
+  let mc = { found: false, store: false }, kbInst = { neoforge: false, mods: 0, total: 0, gameDir: false };
+  try {
+    mc.found = Boolean(findMinecraftLauncher());
+    mc.dotMc = fs.existsSync(kbRoot());
+    if (!mc.found && process.platform === "win32" && process.env.LOCALAPPDATA) {
+      mc.store = fs.existsSync(path.join(process.env.LOCALAPPDATA, "Packages", "Microsoft.4297127D64EC6_8wekyb3d8bbwe"));
+    }
+    const vdir = path.join(kbRoot(), "versions");
+    kbInst.neoforge = fs.existsSync(vdir) && fs.readdirSync(vdir).some((d) => /neoforge/i.test(d));
+    kbInst.gameDir = fs.existsSync(kbGameDir());
+    const modsDir = path.join(kbGameDir(), "mods");
+    if (fs.existsSync(modsDir)) kbInst.mods = fs.readdirSync(modsDir).filter((f) => /\.jar$/i.test(f)).length;
+    try { const pk = JSON.parse(fs.readFileSync(path.join(app.getPath("userData"), "kb-modpack-cache.json"), "utf8")); kbInst.total = (pk.mods || []).length; } catch { /* pas encore de cache */ }
+  } catch { /* ignore */ }
+  const kb = kbStat.v && kbStat.v.kb;
+  const prof = loadDiscordProfile();
   return {
-    discord: { ok: Boolean(discordToken) },
-    anomia, github,
-    fivem: fivem === null ? { ok: false, na: true } : { ok: fivem }
+    // aucune adresse n'est renvoyée
+    launcher: {
+      version: app.getVersion(),
+      github: { ok: github.ok, ms: github.ms },
+      discord: { ok: Boolean(discordToken), name: prof && (prof.globalName || prof.username) || "" },
+      host: { ok: host.ok, ms: host.ms }
+    },
+    anomia: {
+      fivem: fivem === null ? { ok: false, na: true } : { ok: fivem },
+      host: { ok: anomiaSrv.ok, ms: anomiaSrv.ms, players: anomiaSrv.v && typeof anomiaSrv.v.players === "number" ? anomiaSrv.v.players : (anomiaSrv.v && anomiaSrv.v.playerCount) || null }
+    },
+    kannibaventure: {
+      minecraft: { ok: mc.found || mc.store || Boolean(mc.dotMc), launcher: mc.found, store: mc.store },
+      install: { ok: kbInst.neoforge && kbInst.mods > 0, neoforge: kbInst.neoforge, mods: kbInst.mods, total: kbInst.total },
+      host: { ok: Boolean(kb), online: Boolean(kb && kb.online), maintenance: Boolean(kbStat.v && kbStat.v.kbMaintenance), players: kb ? kb.players : null, max: kb ? kb.maxPlayers : null }
+    }
   };
 });
 
@@ -1755,6 +1789,15 @@ ipcMain.handle("friends:call", async (e, action, params) => {
   if (params.name) qs.set("name", String(params.name).slice(0, 64));
   if (params.uid) qs.set("uid", String(params.uid).replace(/\D/g, "").slice(0, 25));
   try { const r = await staffRequest(`friends/${action}?${qs.toString()}`, "discord"); return { ok: r.status === 200, status: r.status, body: r.body }; }
+  catch { return { ok: false, status: 0, body: { error: "unreachable" } }; }
+});
+
+// ---- Arcade : classement partagé (réservé aux abonnés, vérifié côté serveur) ----
+ipcMain.handle("arcade:call", async (e, action, game, score, level) => {
+  if (!["scores", "submit"].includes(action) || !["qub3z", "galaxor"].includes(game)) return { ok: false, error: "bad_action" };
+  const qs = new URLSearchParams({ game });
+  if (action === "submit") { qs.set("score", String(Math.floor(Number(score) || 0))); qs.set("level", String(Math.floor(Number(level) || 1))); }
+  try { const r = await staffRequest(`arcade/${action}?${qs.toString()}`, "discord"); return { ok: r.status === 200, status: r.status, body: r.body }; }
   catch { return { ok: false, status: 0, body: { error: "unreachable" } }; }
 });
 
@@ -2146,7 +2189,7 @@ ipcMain.handle("kb:forgetMicrosoft", () => { try { fs.unlinkSync(msTokenPath());
 ipcMain.on("app:relaunch", () => { app.relaunch(); app.exit(0); });
 
 // Sauvegarde / restauration des réglages (liste blanche : aucun jeton, aucun identifiant)
-const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible"];
+const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "profileBanner", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible"];
 const BACKUP_THEMES = ["default", "neon", "minecraft", "retro", "gold", "matrix", "b2logo", "anomia", "cubic", "noel", "ggpadur", "vice"];
 ipcMain.handle("settings:backupExport", async () => {
   try {

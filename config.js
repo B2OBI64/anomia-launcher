@@ -346,21 +346,10 @@ module.exports = {
         { key: "kbHours50", rarity: "silver", label: "Pilier du serveur", description: "Jouer 50 heures sur KannibAventure", hours: 50 },
         { key: "kbHours100", rarity: "gold", label: "Vétéran", description: "Jouer 100 heures sur KannibAventure", hours: 100 },
         { key: "kbHours250", rarity: "gold", label: "Légende de KannibAventure", description: "Jouer 250 heures sur KannibAventure", hours: 250 },
-        { key: "kbAdvNether", rarity: "bronze", label: "Bienvenue en enfer", description: "Entrer dans le Nether", adv: "minecraft:story/enter_the_nether" },
-        { key: "kbAdvDiamond", rarity: "bronze", label: "Des diamants !", description: "Miner un diamant", adv: "minecraft:story/mine_diamond" },
-        { key: "kbAdvTrade", rarity: "bronze", label: "Marchand", description: "Faire un échange avec un villageois", adv: "minecraft:adventure/trade" },
-        { key: "kbAdvBeacon", rarity: "silver", label: "Phare de la région", description: "Créer une balise", adv: "minecraft:nether/create_beacon" },
-        { key: "kbAdvEnd", rarity: "silver", label: "La fin ?", description: "Entrer dans l'End", adv: "minecraft:story/enter_the_end" },
-        { key: "kbAdvElytra", rarity: "gold", label: "Le ciel est la limite", description: "Trouver des élytres", adv: "minecraft:end/elytra" },
-        { key: "kbAdvWither", rarity: "gold", label: "Invocateur", description: "Invoquer le Wither", adv: "minecraft:nether/summon_wither" },
-        { key: "kbAdvDragon", rarity: "gold", label: "Tueur de dragon", description: "Vaincre l'Ender Dragon", adv: "minecraft:end/kill_dragon" },
-        { key: "kbAdvHunter", rarity: "gold", label: "Chasseur de monstres", description: "Éliminer un exemplaire de chaque monstre hostile", adv: "minecraft:adventure/kill_all_mobs" },
         { key: "kbAdvCount10", rarity: "bronze", label: "Historien", description: "Obtenir 10 avancements Minecraft", advCount: 10 },
         { key: "kbAdvCount30", rarity: "silver", label: "Érudit", description: "Obtenir 30 avancements Minecraft", advCount: 30 },
         { key: "kbAdvCount60", rarity: "gold", label: "Encyclopédiste", description: "Obtenir 60 avancements Minecraft", advCount: 60 }
-        // Succès liés aux mods : ajouter ici, ex.
-        // { key: "kbModXxx", rarity: "silver", label: "…", description: "…", adv: "modid:chemin/de_l_avancement" },
-      ]
+      ].concat(require("./src/kb-advancements.json")) // Succès natifs de Minecraft + mods (traduits), générés dans src/kb-advancements.json ; ajoute ici un succès à la main si besoin : { key, rarity, label, description, adv: "modid:chemin/avancement" }
     },
     // Ordre du plus prestigieux au moins prestigieux - le premier succès
     // débloqué de cette liste est affiché comme "titre" à côté du profil.

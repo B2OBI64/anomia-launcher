@@ -20,11 +20,11 @@ let staffScopes = { anomia: false, kb: false };
 const citizen = { anomia: null, kannibaventure: null };
 const CITIZEN_TIP = "Rejoins le Discord pour passer ta douane";
 window.__citizen = citizen;
-window.friendsAvailable = () => staffRole === "admin"; // amis : réservé aux admins en service (les autres voient « Arrive prochainement »)
+window.friendsAvailable = () => !!discordProfile; // amis : ouvert à tous (compte Discord relié requis)
 function refreshFriendsLock() {
   const b = document.querySelector('.server-btn[data-server="friends"]'); if (!b) return;
   const ok = window.friendsAvailable();
-  b.classList.toggle("soon", !ok); b.title = ok ? "Amis" : "Amis : arrive prochainement";
+  b.classList.toggle("soon", !ok); b.title = ok ? "Amis" : "Amis : connecte ton compte Discord";
   b.setAttribute("aria-disabled", ok ? "false" : "true");
   if (!ok) { const bd = document.getElementById("fr-badge"); if (bd) bd.classList.add("hidden"); }
   if (!ok && typeof currentServerId !== "undefined" && currentServerId === "friends") selectServer("hub");
@@ -150,6 +150,10 @@ const HUB_TABS = [
   { view: "hub-clips", label: "Clips" },
   { view: "hub-ach", label: "Succès" }
 ];
+const GAME_TABS = [
+  { view: "games", label: "Jeux" },
+  { view: "games-board", label: "Classement" }
+];
 
 function getServer(id) {
   return SERVERS.find((s) => s.id === id) || null;
@@ -177,6 +181,9 @@ function goToView(name) {
   if (name === "hub-news") loadHubNews();
   if (name === "hub-media") loadHubMedia();
   if (name === "hub-ach") loadHubAch();
+  if (name === "games" && window.openArcade) window.openArcade();
+  if (name === "games-board" && window.openArcadeBoard) window.openArcadeBoard();
+  if (name !== "games" && name !== "games-board" && window.quitArcade) window.quitArcade();
   if (name === "kb-media") loadKbMedia();
   if (name === "staff") loadStaff();
   if (name === "achievements") loadAchievements();
@@ -223,8 +230,18 @@ function selectServer(id) {
     return;
   }
 
+  if (id === "games") {
+    tabbar.classList.remove("hidden");
+    tabbar.style.setProperty("--server-color", "var(--teal)");
+    document.getElementById("tabbar-server").textContent = "JEUX";
+    buildTabs(GAME_TABS);
+    navAdmin.style.display = "none";
+    goToView("games");
+    return;
+  }
+
   if (id === "friends") {
-    if (!window.friendsAvailable()) { showInfo("Amis", "Arrive prochainement"); return; }
+    if (!window.friendsAvailable()) { showInfo("Amis", "Connecte ton compte Discord (en haut à droite) pour retrouver tes amis."); return; }
     tabbar.classList.add("hidden");
     navAdmin.style.display = "none";
     goToView("friends");
@@ -291,6 +308,9 @@ function renderServerBar() {
     <button class="server-btn" data-server="music" title="Musique">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span class="mu-dot hidden" id="mu-dot"></span>
+    </button>
+    <button class="server-btn" data-server="games" title="Mini-jeux">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10" r=".6"/><circle cx="17.5" cy="12" r=".6"/><path d="M17.3 6H6.7a4 4 0 00-3.9 3.2l-1.1 5.6a2.6 2.6 0 004.4 2.3L8 15h8l2 2.1a2.6 2.6 0 004.4-2.3l-1.1-5.6A4 4 0 0017.3 6z"/></svg>
     </button>
     <span class="server-sep"></span>
   `;
@@ -1599,9 +1619,27 @@ async function loadHubAch() {
       const p = document.createElement("p"); p.className = "hc-empty"; p.textContent = g.note; sec.appendChild(p);
     }
     if (g.defs.length) {
-      const grid = document.createElement("div"); grid.className = "achievements-grid";
-      g.defs.forEach((d) => grid.appendChild(achBadgeEl(d, gg, g.got ? null : at[d.key])));
-      sec.appendChild(grid);
+      // KannibAventure : les succès sont rangés par mod (Minecraft, BetterEnd…), chaque bloc se replie
+      const hasMods = g.defs.some((d) => d.mod);
+      if (hasMods) {
+        const order = [];
+        const byMod = {};
+        g.defs.forEach((d) => { const m = d.mod || "Général"; if (!byMod[m]) { byMod[m] = []; order.push(m); } byMod[m].push(d); });
+        order.forEach((m) => {
+          const det = document.createElement("details"); det.className = "ach-mod";
+          const have = byMod[m].filter((d) => gg[d.key]).length;
+          const sum = document.createElement("summary"); sum.innerHTML = `<span>${escapeHtml(m)}</span><em>${have} / ${byMod[m].length}</em>`;
+          det.appendChild(sum);
+          const grid = document.createElement("div"); grid.className = "achievements-grid";
+          byMod[m].forEach((d) => grid.appendChild(achBadgeEl(d, gg, g.got ? null : at[d.key])));
+          det.appendChild(grid);
+          sec.appendChild(det);
+        });
+      } else {
+        const grid = document.createElement("div"); grid.className = "achievements-grid";
+        g.defs.forEach((d) => grid.appendChild(achBadgeEl(d, gg, g.got ? null : at[d.key])));
+        sec.appendChild(grid);
+      }
     }
     box.appendChild(sec);
   });
@@ -2061,12 +2099,12 @@ async function initDiscordAuth() {
 
   discordProfile = await window.anomia.getDiscordProfile();
   renderDiscordSlot();
-  autoStaffUnlock(); refreshCitizen();
+  autoStaffUnlock(); refreshCitizen(); refreshFriendsLock();
 
   window.anomia.onDiscordConnected((profile) => {
     discordProfile = profile;
     renderDiscordSlot();
-    autoStaffUnlock(); refreshCitizen();
+    autoStaffUnlock(); refreshCitizen(); refreshFriendsLock();
     if (profile.allowed === false) {
       showInfo(
         "Rôle whitelist manquant",
@@ -2375,7 +2413,8 @@ async function fillProfilePanel() {
   // Détail par serveur : chaque serveur a ses propres données, le total est leur somme
   const fmtH = (n) => (n >= 3600 ? `${Math.floor(n / 3600)} h` : n > 0 ? `${Math.floor(n / 60)} min` : "—");
   const by = r.playtimeByServer || {};
-  document.getElementById("pp-servers").innerHTML = SERVERS.map((sv) => `<span><i style="background:${sv.color || "var(--teal)"}"></i>${escapeHtml(sv.name)} ${fmtH(Number(by[sv.id]) || 0)}</span>`).join("");
+  const maxSv = Math.max(1, ...SERVERS.map((sv) => Number(by[sv.id]) || 0));
+  document.getElementById("pp-servers").innerHTML = SERVERS.map((sv) => { const n = Number(by[sv.id]) || 0; return `<div class="pp-sv"><div class="pp-sv-top"><span>${escapeHtml(sv.name)}</span><span>${fmtH(n)}</span></div><div class="pp-bar"><div style="width:${Math.round((n / maxSv) * 100)}%;background:${sv.color || "var(--teal)"}"></div></div></div>`; }).join("");
   document.getElementById("pp-ach").textContent = `${unlocked.length}/${list.length}`;
   document.getElementById("pp-gold").textContent = String(counts.gold + counts.secret);
   document.getElementById("pp-rarity").innerHTML = [["bronze", "Bronze"], ["silver", "Argent"], ["gold", "Or"], ["secret", "Secret"]]
@@ -2432,7 +2471,7 @@ document.getElementById("pp-logout").addEventListener("click", async () => {
   const confirmed = await showConfirm("Déconnexion Discord", "Te déconnecter de Discord ? Tu devras te reconnecter pour te connecter au serveur si la whitelist est activée.");
   if (!confirmed) return;
   window.anomia.logoutDiscord();
-  discordProfile = null;
+  discordProfile = null; refreshFriendsLock();
   adminVerified = false; updateDutyButton();
   clearStaffRole();
   achCache = { at: 0, promise: null };
@@ -3105,11 +3144,28 @@ document.getElementById("health-launcher-btn").addEventListener("click", async (
   try { r = await window.anomia.getLauncherHealth(); } catch (e) { r = null; }
   btn.disabled = false; btn.textContent = "Vérifier à nouveau";
   if (!r) { box.innerHTML = `<p class="hc-empty">Vérification impossible.</p>`; return; }
-  const rows = [
-    ["Connexion Discord", r.discord.ok, r.discord.ok ? "Connecté" : "Non connecté"],
-    ["Hôte Anomia (profils, statut)", r.anomia.ok, r.anomia.ok ? r.anomia.ms + " ms" : "Injoignable"],
-    ["GitHub (actus, mises à jour)", r.github.ok, r.github.ok ? r.github.ms + " ms" : "Injoignable"],
-    ["FiveM détecté", r.fivem.ok, r.fivem.na ? "Windows uniquement" : (r.fivem.ok ? "Installé" : "Introuvable")]
-  ];
-  box.innerHTML = rows.map(([n, ok, d]) => `<div class="hl-row"><span class="hl-dot ${ok ? "ok" : "ko"}"></span><b>${n}</b><small>${d}</small></div>`).join("");
+  const row = (n, ok, d, warn) => `<div class="hl-row"><span class="hl-dot ${warn ? "warn" : ok ? "ok" : "ko"}"></span><b>${n}</b><small>${d}</small></div>`;
+  const L = r.launcher, A = r.anomia, K = r.kannibaventure;
+  if (!L || !A || !K) { box.innerHTML = `<p class="hc-empty">Vérification impossible.</p>`; return; }
+  const g = (title, rows) => `<div class="hl-group"><div class="hl-title">${title}</div>${rows.join("")}</div>`;
+  const kbHost = !K.host.ok ? row("Hôte KannibAventure", false, "Injoignable")
+    : K.host.maintenance ? row("Hôte KannibAventure", true, "En maintenance", true)
+    : row("Hôte KannibAventure", K.host.online, K.host.online ? "En ligne" + (K.host.players != null ? ` · ${K.host.players}/${K.host.max}` : "") : "Hors ligne", !K.host.online);
+  box.innerHTML = [
+    g("Le launcher", [
+      row("Version", true, "v" + escapeHtml(L.version || "?")),
+      row("GitHub (actus, mises à jour)", L.github.ok, L.github.ok ? L.github.ms + " ms" : "Injoignable"),
+      row("Connexion Discord", L.discord.ok, L.discord.ok ? "Connecté" + (L.discord.name ? " · " + escapeHtml(L.discord.name) : "") : "Non connecté"),
+      row("Hôte du launcher (profils, statut…)", L.host.ok, L.host.ok ? L.host.ms + " ms" : "Injoignable")
+    ]),
+    g("Anomia RP", [
+      row("FiveM détecté", A.fivem.ok, A.fivem.na ? "Windows uniquement" : (A.fivem.ok ? "Installé" : "Introuvable")),
+      row("Hôte Anomia", A.host.ok, A.host.ok ? "En ligne" + (A.host.players != null ? ` · ${A.host.players} joueur(s)` : "") : "Hors ligne / en pause", !A.host.ok)
+    ]),
+    g("KannibAventure", [
+      row("Minecraft détecté", K.minecraft.ok, K.minecraft.ok ? (K.minecraft.launcher ? "Launcher installé" : K.minecraft.store ? "Version Microsoft Store" : "Dossier .minecraft présent") : "Introuvable"),
+      row("KannibAventure installé", K.install.ok, K.install.ok ? `NeoForge ✓ · ${K.install.mods}${K.install.total ? "/" + K.install.total : ""} mods` : (K.install.neoforge ? "NeoForge ✓ · mods à installer" : "Pas encore installé (clique sur Jouer)"), !K.install.ok),
+      kbHost
+    ])
+  ].join("");
 });

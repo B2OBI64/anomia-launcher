@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.0.8",
+    "date": "28 novembre 2026",
+    "title": "Mini-jeux pour les abonnés, profil plus riche et succès KannibAventure",
+    "items": [
+      "Nouveau bouton « manette » à côté de la musique : mini-jeux réservés aux abonnés Twitch. QUB3Z et GALAXOR (les bornes d'Anomia) se jouent en plein écran dans le launcher, et l'onglet « Classement » partage les scores entre tous les joueurs (pseudo Discord + meilleur score).",
+      "Nouveau profil en « carte joueur » : bannière personnalisable (certaines sont à débloquer avec les thèmes secrets), niveau avec barre d'expérience, badges, temps de jeu par serveur en barres, vitrine de succès en médailles et collection de thèmes.",
+      "Le niveau se calcule à partir de ton temps de jeu et de tes succès, directement sur ton PC.",
+      "Le bouton « Partager mon profil » remplace « Capture du profil ».",
+      "Succès de KannibAventure : tous les succès natifs de Minecraft et ceux des mods du serveur sont maintenant dans le launcher, en français et rangés par mod. Ils se débloquent quand tu les obtiens en jeu (ils sont synchronisés depuis le serveur).",
+      "Amis : la page est ouverte à tous les joueurs (compte Discord relié). La liste ne propose que les joueurs qui utilisent le launcher.",
+      "Fin de session : le résumé de ta partie est aussi gardé dans le centre de notifications.",
+      "« État du launcher » plus complet, rangé en trois catégories : Le launcher (version, GitHub, connexion Discord, hôte du launcher), Anomia RP (FiveM détecté, hôte Anomia) et KannibAventure (Minecraft détecté, KannibAventure installé avec NeoForge et mods, hôte KannibAventure)."
+    ]
+  },
+  {
     "version": "2.0.7",
     "date": "26 novembre 2026",
     "title": "Thème secret, animations et modpack fiable",

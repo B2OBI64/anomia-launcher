@@ -265,8 +265,11 @@
   $("opt-animated-bg").addEventListener("change", (e) => { save({ animatedBg: e.target.checked }); syncFx(); });
   $("opt-session-summary").addEventListener("change", (e) => save({ sessionSummary: e.target.checked }));
   api.onSessionEnded((d) => {
-    if (!d || S.sessionSummary === false) return;
+    if (!d) return;
     const h = Math.floor(d.seconds / 3600), mn = Math.floor((d.seconds % 3600) / 60);
+    // toujours garder une trace dans le centre de notifications (même si la fenêtre de résumé est désactivée)
+    try { if (window.__nc) window.__nc("sessionEnd", `Session ${d.label} terminée`, `Tu as joué ${h ? h + " h " : ""}${mn} min.`); } catch (e) { /* ignore */ }
+    if (S.sessionSummary === false) return;
     const tod = d.todaySeconds || 0, th = Math.floor(tod / 3600), tm = Math.floor((tod % 3600) / 60);
     showInfo(`Session ${esc(d.label)} terminée`, `<div style="text-align:center;"><div style="font-size:34px;font-weight:700;color:var(--teal);">${h ? h + " h " : ""}${String(mn).padStart(h ? 2 : 1, "0")}${h ? "" : " min"}</div><p style="color:var(--text-dim);margin-top:6px;">de jeu sur ${esc(d.label)}</p>${tod > d.seconds + 60 ? `<p style="margin-top:10px;font-size:13px;">Aujourd'hui au total : <b>${th ? th + " h " : ""}${tm} min</b></p>` : ""}</div>`);
   });
@@ -745,6 +748,53 @@
   });
   const _fillProfilePanel = fillProfilePanel;
   fillProfilePanel = async function () { await _fillProfilePanel(); populateTitleSelect(); updateGameLine(); };
+
+  // ---------- Profil : bannière, badges, niveau, collection de thèmes ----------
+  const BANNERS = {
+    aurore: { name: "Aurore", css: "linear-gradient(120deg,#3b1d86,#8b5cf6 55%,#2dd4bf)" },
+    nuit: { name: "Nuit", css: "linear-gradient(120deg,#0b0814,#1a1038 60%,#3b1d86)" },
+    foret: { name: "Forêt", css: "linear-gradient(120deg,#0f2a14,#2f7d3a 60%,#9be15d)" },
+    neon: { name: "Néon", css: "linear-gradient(120deg,#05243a,#22d3ee 60%,#3b82f6)" },
+    vice: { name: "Coucher de soleil", css: "linear-gradient(120deg,#6a3a9c,#ff4fa3 55%,#ffb36b)", theme: "vice" },
+    gold: { name: "Or", css: "linear-gradient(120deg,#5a4300,#facc15 60%,#fff3b0)", theme: "gold" },
+    matrix: { name: "Matrix", css: "linear-gradient(120deg,#001a08,#00a62a 60%,#00ff41)", theme: "matrix" }
+  };
+  const bannerOk = (k) => BANNERS[k] && (!BANNERS[k].theme || allThemes() || (S.unlockedThemes || []).includes(BANNERS[k].theme));
+  function applyBanner() {
+    const k = bannerOk(S.profileBanner) ? S.profileBanner : "aurore";
+    $("pp-banner").style.background = BANNERS[k].css;
+    const pk = $("pp-banner-picker");
+    pk.innerHTML = Object.entries(BANNERS).map(([id, b]) => `<button class="pp-bn${id === k ? " on" : ""}${bannerOk(id) ? "" : " locked"}" data-b="${id}" title="${b.name}${bannerOk(id) ? "" : " (à débloquer)"}" style="background:${b.css}"></button>`).join("");
+    pk.querySelectorAll(".pp-bn").forEach((el) => el.addEventListener("click", () => { if (!bannerOk(el.dataset.b)) return; save({ profileBanner: el.dataset.b }); applyBanner(); }));
+  }
+  $("pp-banner-change").addEventListener("click", () => $("pp-banner-picker").classList.toggle("hidden"));
+  // Niveau : calculé en local à partir du temps de jeu et des succès (aucune donnée serveur en plus)
+  const RARITY_XP = { bronze: 50, silver: 100, gold: 250, secret: 400 };
+  function levelInfo(r) {
+    const hours = Math.floor(((r && r.playtimeSeconds) || 0) / 3600);
+    const unlocked = ((r && r.list) || []).filter((d) => r.achievements && r.achievements[d.key]);
+    const xp = hours * 10 + unlocked.reduce((n, d) => n + (RARITY_XP[d.rarity] || 50), 0);
+    const level = 1 + Math.floor(Math.sqrt(xp / 60));
+    const lo = 60 * (level - 1) ** 2, hi = 60 * level ** 2;
+    return { xp, level, pct: Math.round(((xp - lo) / (hi - lo)) * 100), next: hi };
+  }
+  function renderProfileExtras() {
+    applyBanner();
+    const li = levelInfo(ppResult);
+    $("pp-level").textContent = String(li.level);
+    $("pp-xp").textContent = ppResult ? `${li.xp} / ${li.next} XP` : "—";
+    $("pp-level-bar").style.width = (ppResult ? li.pct : 0) + "%";
+    const badges = [];
+    if (S.isSub) badges.push(`<span class="pp-badge sub">Abonné Twitch</span>`);
+    if (ppResult) badges.push(`<span class="pp-badge">Compte lié</span>`);
+    $("pp-badges").innerHTML = badges.join("");
+    $("pp-badges").style.display = badges.length ? "" : "none";
+    const have = S.unlockedThemes || [];
+    $("pp-collection").innerHTML = COLLECTION.map((t) => `<i class="${have.includes(t) ? "on" : ""}" style="--c:${THEMES[t]}" title="${THEME_LABELS[t] || t}"></i>`).join("");
+    $("pp-collection-n").textContent = `${COLLECTION.filter((t) => have.includes(t)).length}/${COLLECTION.length}`;
+  }
+  const _fillProfilePanel2 = fillProfilePanel;
+  fillProfilePanel = async function () { await _fillProfilePanel2(); renderProfileExtras(); };
 
   // ---------- Bloc-notes ----------
   let notes = [], curNote = null, noteTimer = null;

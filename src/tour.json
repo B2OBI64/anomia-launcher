@@ -1,259 +1,259 @@
 [
-  {
-    "title": "Bienvenue sur le Kannibal Launcher",
-    "text": "Un seul launcher pour toute la communauté : plusieurs serveurs de jeu, les streamers en live et les actus de chacun. Ce petit tour te montre comment t'y retrouver (tu peux le quitter à tout moment avec « Passer »)."
+ {
+  "title": "Bienvenue sur le Kannibal Launcher",
+  "text": "Un seul launcher pour toute la communauté : plusieurs serveurs de jeu, les streamers en live et les actus de chacun. Ce petit tour te montre comment t'y retrouver (tu peux le quitter à tout moment avec « Passer »)."
+ },
+ {
+  "title": "Un logo = un serveur",
+  "selector": "#server-bar",
+  "go": {
+   "server": "hub"
   },
-  {
-    "title": "Un logo = un serveur",
-    "selector": "#server-bar",
-    "go": {
-      "server": "hub"
-    },
-    "text": "Chaque serveur a son logo ici : Anomia RP (FiveM), KannibAventure (Minecraft)… et d'autres arriveront. La pastille de couleur indique l'état : vert = ouvert, jaune = maintenance, rouge = fermé ou hors ligne. Clique sur un logo pour entrer dans son espace. Astuce : maintiens un logo et déplace-le pour changer l'ordre."
+  "text": "Chaque serveur a son logo ici : Anomia RP (FiveM), KannibAventure (Minecraft)… et d'autres arriveront. La pastille de couleur indique l'état : vert = ouvert, jaune = maintenance, rouge = fermé ou hors ligne. Clique sur un logo pour entrer dans son espace. Astuce : maintiens un logo et déplace-le pour changer l'ordre."
+ },
+ {
+  "title": "L'accueil général",
+  "selector": "[data-server=\"hub\"]",
+  "text": "Le bouton maison te ramène à l'accueil commun. Il a ses propres catégories, juste en dessous."
+ },
+ {
+  "title": "Les événements",
+  "selector": "[data-server=\"events\"]",
+  "go": {
+   "server": "hub"
   },
-  {
-    "title": "L'accueil général",
-    "selector": "[data-server=\"hub\"]",
-    "text": "Le bouton maison te ramène à l'accueil commun. Il a ses propres catégories, juste en dessous."
+  "text": "Le bouton calendrier à côté de la maison ouvre les événements créés par l'équipe : image, description, date, et un bouton « Je participe ». Une pastille rouge te prévient quand un nouvel événement est publié."
+ },
+ {
+  "title": "Les catégories de l'accueil",
+  "selector": "#tabbar",
+  "go": {
+   "server": "hub"
   },
-  {
-    "title": "Les événements",
-    "selector": "[data-server=\"events\"]",
-    "go": {
-      "server": "hub"
-    },
-    "text": "Le bouton calendrier à côté de la maison ouvre les événements créés par l'équipe : image, description, date, et un bouton « Je participe ». Une pastille rouge te prévient quand un nouvel événement est publié."
+  "text": "Accueil (streamers en live de la communauté), Communauté (les Discord), Joueurs (qui est en ligne, avec la fiche profil de chacun), Actualités et Média de tous les serveurs, Clips, et Succès : tous tes succès rangés par catégorie."
+ },
+ {
+  "title": "Qui est en ligne ?",
+  "selector": ".tab-item[data-view=\"hub-players\"]",
+  "go": {
+   "server": "hub",
+   "view": "hub-players"
   },
-  {
-    "title": "Les catégories de l'accueil",
-    "selector": "#tabbar",
-    "go": {
-      "server": "hub"
-    },
-    "text": "Accueil (streamers en live de la communauté), Communauté (les Discord), Joueurs (qui est en ligne, avec la fiche profil de chacun), Actualités et Média de tous les serveurs, Clips, et Succès : tous tes succès rangés par catégorie."
+  "text": "La liste des joueurs connectés sur chaque serveur. Clique sur un pseudo pour voir sa fiche : titre, succès débloqués et heures de jeu."
+ },
+ {
+  "title": "Tous tes succès",
+  "selector": ".tab-item[data-view=\"hub-ach\"]",
+  "go": {
+   "server": "hub",
+   "view": "hub-ach"
   },
-  {
-    "title": "Qui est en ligne ?",
-    "selector": ".tab-item[data-view=\"hub-players\"]",
-    "go": {
-      "server": "hub",
-      "view": "hub-players"
-    },
-    "text": "La liste des joueurs connectés sur chaque serveur. Clique sur un pseudo pour voir sa fiche : titre, succès débloqués et heures de jeu."
+  "text": "Les succès d'Anomia, de KannibAventure et du launcher, avec ta progression. Certains sont secrets : le launcher cache des surprises à trouver…"
+ },
+ {
+  "title": "Connexion Discord",
+  "selector": "#btn-discord-auth, #discord-auth-slot",
+  "text": "Lie ton compte Discord : c'est obligatoire. Chaque serveur vérifie ton rôle Discord pour t'autoriser à jouer, et ton profil, tes succès et ton temps de jeu y sont liés. Ton mot de passe n'est jamais vu par le launcher."
+ },
+ {
+  "title": "Des onglets propres à chaque serveur",
+  "selector": "#tabbar",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Tous tes succès",
-    "selector": ".tab-item[data-view=\"hub-ach\"]",
-    "go": {
-      "server": "hub",
-      "view": "hub-ach"
-    },
-    "text": "Les succès d'Anomia, de KannibAventure et du launcher, avec ta progression. Certains sont secrets : le launcher cache des surprises à trouver…"
+  "text": "Une fois dans un serveur, cette barre montre ses pages : actualités, touches en jeu, règlement, F.A.Q, carte, fichiers… Elles changent d'un serveur à l'autre."
+ },
+ {
+  "title": "Anomia RP : se connecter",
+  "selector": "#btn-connect",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Connexion Discord",
-    "selector": "#btn-discord-auth, #discord-auth-slot",
-    "text": "Lie ton compte Discord : c'est obligatoire. Chaque serveur vérifie ton rôle Discord pour t'autoriser à jouer, et ton profil, tes succès et ton temps de jeu y sont liés. Ton mot de passe n'est jamais vu par le launcher."
+  "text": "Pour rejoindre Anomia il faut le rôle « Citoyens Anomia » (whitelist validée sur le Discord d'Anomia). Le bouton lance FiveM et te connecte. Le serveur est actuellement en pause : le bouton indique la date de retour."
+ },
+ {
+  "title": "L'état d'Anomia",
+  "selector": "#view-home .telemetry-strip",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Des onglets propres à chaque serveur",
-    "selector": "#tabbar",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Une fois dans un serveur, cette barre montre ses pages : actualités, touches en jeu, règlement, F.A.Q, carte, fichiers… Elles changent d'un serveur à l'autre."
+  "text": "Cinq tuiles : statut, joueurs connectés, ping moyen, entreprises ouvertes et temps de jeu. Clique sur le ping, les entreprises ou le temps de jeu pour voir le détail. La maintenance d'Anomia n'apparaît que dans l'espace Anomia."
+ },
+ {
+  "title": "Succès et profil Anomia",
+  "selector": ".tab-item[data-view=\"achievements\"]",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Anomia RP : se connecter",
-    "selector": "#btn-connect",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Pour rejoindre Anomia il faut le rôle « Citoyens Anomia » (whitelist validée sur le Discord d'Anomia). Le bouton lance FiveM et te connecte. Le serveur est actuellement en pause : le bouton indique la date de retour."
+  "text": "Tes succès et ton temps de jeu sur Anomia sont suivis dès ta première connexion en jeu. Clique sur ton avatar en haut à droite pour voir ton profil."
+ },
+ {
+  "title": "Fichiers et cache FiveM",
+  "selector": ".tab-item[data-view=\"assets\"]",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "L'état d'Anomia",
-    "selector": "#view-home .telemetry-strip",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Cinq tuiles : statut, joueurs connectés, ping moyen, entreprises ouvertes et temps de jeu. Clique sur le ping, les entreprises ou le temps de jeu pour voir le détail. La maintenance d'Anomia n'apparaît que dans l'espace Anomia."
+  "text": "Un souci graphique ou des lags ? Vide le cache FiveM ici."
+ },
+ {
+  "title": "Les touches d'Anomia",
+  "selector": ".tab-item[data-view=\"keys\"]",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Succès et profil Anomia",
-    "selector": ".tab-item[data-view=\"achievements\"]",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Tes succès et ton temps de jeu sur Anomia sont suivis dès ta première connexion en jeu. Clique sur ton avatar en haut à droite pour voir ton profil."
+  "text": "L'onglet Touches liste les raccourcis clavier en jeu et ce que chacun fait. Pratique quand on débute sur le serveur."
+ },
+ {
+  "title": "KannibAventure : jouer en un clic",
+  "selector": "#kb-connect",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "Fichiers et cache FiveM",
-    "selector": ".tab-item[data-view=\"assets\"]",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Un souci graphique ou des lags ? Vide le cache FiveM ici."
+  "text": "Il te faut un compte Minecraft Java. Au premier lancement, le launcher installe tout seul Java 25, NeoForge et les mods (environ 240 Mo), puis te demande de te connecter à Microsoft. Ensuite, il vérifie les mods et te place directement dans le serveur. Avant l'ouverture du serveur, l'accueil affiche un compte à rebours : les abonnés Twitch peuvent entrer quelques jours avant tout le monde."
+ },
+ {
+  "title": "L'état de KannibAventure",
+  "selector": "#kb-state",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "Les touches d'Anomia",
-    "selector": ".tab-item[data-view=\"keys\"]",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "L'onglet Touches liste les raccourcis clavier en jeu et ce que chacun fait. Pratique quand on débute sur le serveur."
+  "text": "Statut, joueurs, ping, version et ton temps de jeu (clique dessus pour le détail jour, semaine, mois, année). KannibAventure a sa propre maintenance, indépendante d'Anomia."
+ },
+ {
+  "title": "La carte du monde",
+  "selector": ".tab-item[data-view=\"kb-map\"]",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "KannibAventure : jouer en un clic",
-    "selector": "#kb-connect",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "Il te faut un compte Minecraft Java. Au premier lancement, le launcher installe tout seul Java 25, NeoForge et les mods (environ 240 Mo), puis te demande de te connecter à Microsoft. Ensuite, il vérifie les mods et te place directement dans le serveur. Avant l'ouverture du serveur, l'accueil affiche un compte à rebours : les abonnés Twitch peuvent entrer quelques jours avant tout le monde."
+  "text": "La vraie carte de KannibAventure (BlueMap) : elle se dévoile au fil de l'exploration des joueurs. Tu peux la parcourir directement dans le launcher, la recharger ou l'ouvrir dans ton navigateur."
+ },
+ {
+  "title": "Fichiers et mods",
+  "selector": ".tab-item[data-view=\"kb-files\"]",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "L'état de KannibAventure",
-    "selector": "#kb-state",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "Statut, joueurs, ping, version et ton temps de jeu (clique dessus pour le détail jour, semaine, mois, année). KannibAventure a sa propre maintenance, indépendante d'Anomia."
+  "text": "L'état de tes mods. Si Minecraft se comporte bizarrement, le bouton Réparer des Paramètres revérifie tout."
+ },
+ {
+  "title": "Touches et mods de KannibAventure",
+  "selector": ".tab-item[data-view=\"kb-keys\"]",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "La carte du monde",
-    "selector": ".tab-item[data-view=\"kb-map\"]",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "La vraie carte de KannibAventure (BlueMap) : elle se dévoile au fil de l'exploration des joueurs. Tu peux la parcourir directement dans le launcher, la recharger ou l'ouvrir dans ton navigateur."
+  "text": "Les touches de Minecraft et des mods du serveur. À côté, l'onglet Mods (grisé tant qu'il n'est pas ouvert à tous) explique ce que fait chaque mod, avec son lien."
+ },
+ {
+  "title": "Paramètres de KannibAventure",
+  "selector": ".tab-item[data-view=\"kb-settings\"]",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "Fichiers et mods",
-    "selector": ".tab-item[data-view=\"kb-files\"]",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "L'état de tes mods. Si Minecraft se comporte bizarrement, le bouton Réparer des Paramètres revérifie tout."
+  "text": "Mémoire (RAM) allouée au jeu, ouverture du dossier du jeu et du journal, et bouton Réparer : tout ce qui concerne Minecraft est ici."
+ },
+ {
+  "title": "Règlement et FAQ",
+  "selector": ".tab-item[data-view=\"kb-rules\"]",
+  "go": {
+   "server": "kannibaventure",
+   "view": "kb-home"
   },
-  {
-    "title": "Touches et mods de KannibAventure",
-    "selector": ".tab-item[data-view=\"kb-keys\"]",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "Les touches de Minecraft et des mods du serveur. À côté, l'onglet Mods (grisé tant qu'il n'est pas ouvert à tous) explique ce que fait chaque mod, avec son lien."
+  "text": "Chaque serveur a son propre règlement et sa F.A.Q. Lis le règlement avant de te connecter."
+ },
+ {
+  "title": "Ton bloc-notes",
+  "selector": "#btn-notes",
+  "go": {
+   "server": "hub"
   },
-  {
-    "title": "Paramètres de KannibAventure",
-    "selector": ".tab-item[data-view=\"kb-settings\"]",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "Mémoire (RAM) allouée au jeu, ouverture du dossier du jeu et du journal, et bouton Réparer : tout ce qui concerne Minecraft est ici."
+  "text": "Un bloc-notes personnel pour tes coordonnées, idées et rappels, stocké sur ton ordinateur."
+ },
+ {
+  "title": "Le centre de notifications",
+  "selector": "#btn-notifs-center",
+  "text": "La cloche garde l'historique de tout ce qui s'est passé : événements, annonces, amis et mises à jour. Une pastille indique les non-lus. Clique sur une notification pour aller à la page concernée, supprime-la avec la croix, ou utilise « Tout marquer comme lu » et « Vider »."
+ },
+ {
+  "title": "Quoi de neuf ?",
+  "selector": "#btn-whatsnew",
+  "text": "Les nouveautés de chaque version du launcher. Une pastille t'avertit quand il y a quelque chose à lire."
+ },
+ {
+  "title": "État du launcher",
+  "selector": "#btn-health",
+  "text": "Un souci ? Ce bouton vérifie en un clic que tout fonctionne (connexion, serveurs, fichiers) et t'indique quoi faire s'il y a un problème."
+ },
+ {
+  "title": "Toujours à jour",
+  "selector": "#btn-whatsnew",
+  "text": "Quand une nouvelle version du launcher sort, il te le propose tout seul, même si tu le laisses ouvert longtemps. Accepte pour profiter des nouveautés."
+ },
+ {
+  "title": "Nos partenaires",
+  "selector": "#partner-pill",
+  "go": {
+   "server": "hub"
   },
-  {
-    "title": "Règlement et FAQ",
-    "selector": ".tab-item[data-view=\"kb-rules\"]",
-    "go": {
-      "server": "kannibaventure",
-      "view": "kb-home"
-    },
-    "text": "Chaque serveur a son propre règlement et sa F.A.Q. Lis le règlement avant de te connecter."
+  "text": "OxygenServ (hébergeur d'Anomia RP et KannibAventure) et Starea (événements solidaires en direct avec des streamers) alternent ici. Clique sur un logo pour ouvrir leur site. Pour OxygenServ : -10 % sur ta 1re commande avec le code B2OBI64 (lien partenaire)."
+ },
+ {
+  "title": "Tes amis",
+  "selector": ".server-btn[data-server=\"friends\"]",
+  "text": "Ajoute des joueurs qui utilisent le launcher par leur pseudo Discord, accepte les demandes et vois qui est en ligne et sur quel serveur. Tu peux aussi te mettre en invisible. Il faut avoir relié ton compte Discord."
+ },
+ {
+  "title": "La communauté Kannibal Team",
+  "selector": ".tab-item[data-view=\"hub-community\"]",
+  "go": {
+   "server": "hub",
+   "view": "hub-community"
   },
-  {
-    "title": "Ton bloc-notes",
-    "selector": "#btn-notes",
-    "go": {
-      "server": "hub"
-    },
-    "text": "Un bloc-notes personnel pour tes coordonnées, idées et rappels, stocké sur ton ordinateur."
+  "text": "L'onglet Communauté ouvre les Discord de la communauté : Kannibal Team et ceux de chaque serveur. C'est aussi là qu'on demande de l'aide."
+ },
+ {
+  "title": "Outils du staff",
+  "staff": true,
+  "selector": ".tab-item[data-view=\"admin\"]",
+  "go": {
+   "server": "anomia",
+   "view": "home"
   },
-  {
-    "title": "Le centre de notifications",
-    "selector": "#btn-notifs-center",
-    "text": "La cloche garde l'historique de tout ce qui s'est passé : événements, annonces, amis et mises à jour. Une pastille indique les non-lus. Clique sur une notification pour aller à la page concernée, supprime-la avec la croix, ou utilise « Tout marquer comme lu » et « Vider »."
-  },
-  {
-    "title": "Quoi de neuf ?",
-    "selector": "#btn-whatsnew",
-    "text": "Les nouveautés de chaque version du launcher. Une pastille t'avertit quand il y a quelque chose à lire."
-  },
-  {
-    "title": "État du launcher",
-    "selector": "#btn-health",
-    "text": "Un souci ? Ce bouton vérifie en un clic que tout fonctionne (connexion, serveurs, fichiers) et t'indique quoi faire s'il y a un problème."
-  },
-  {
-    "title": "Toujours à jour",
-    "selector": "#btn-whatsnew",
-    "text": "Quand une nouvelle version du launcher sort, il te le propose tout seul, même si tu le laisses ouvert longtemps. Accepte pour profiter des nouveautés."
-  },
-  {
-    "title": "Nos partenaires",
-    "selector": "#partner-pill",
-    "go": {
-      "server": "hub"
-    },
-    "text": "OxygenServ (hébergeur d'Anomia RP et KannibAventure) et Starea (événements solidaires en direct avec des streamers) alternent ici. Clique sur un logo pour ouvrir leur site. Pour OxygenServ : -10 % sur ta 1re commande avec le code B2OBI64 (lien partenaire)."
-  },
-  {
-    "title": "Tes amis",
-    "selector": ".server-btn[data-server=\"friends\"]",
-    "text": "Ajoute des joueurs par leur pseudo Discord (une recherche te propose les membres des Discords Anomia et KannibAventure), accepte les demandes et vois qui est en ligne et sur quel serveur. Tu peux aussi te mettre en invisible. Pour l'instant, la page est réservée aux admins en service : pour les autres, elle est grisée avec « Arrive prochainement »."
-  },
-  {
-    "title": "La communauté Kannibal Team",
-    "selector": ".tab-item[data-view=\"hub-community\"]",
-    "go": {
-      "server": "hub",
-      "view": "hub-community"
-    },
-    "text": "L'onglet Communauté ouvre les Discord de la communauté : Kannibal Team et ceux de chaque serveur. C'est aussi là qu'on demande de l'aide."
-  },
-  {
-    "title": "Outils du staff",
-    "staff": true,
-    "selector": ".tab-item[data-view=\"admin\"]",
-    "go": {
-      "server": "anomia",
-      "view": "home"
-    },
-    "text": "Visible seulement pour les admins et modos en service : liste des joueurs et maintenance (Anomia et KannibAventure séparément)."
-  },
-  {
-    "title": "Réglages : tout est rangé en onglets",
-    "selector": "#btn-settings",
-    "text": "Le bouton Réglages s'ouvre sur des onglets : Code secret, Apparence (fond, couleur d'accent, thème, animation des boutons), Options, Version (admins) et Aide (tutoriel, rapport de problème, sauvegarde de tes réglages pour les retrouver après une réinstallation). Les options sont de vrais boutons ON/OFF."
-  },
-  {
-    "title": "Apparence et thèmes",
-    "selector": "#btn-settings",
-    "text": "Fond clair, noir ou noir violet, thèmes spéciaux (dont « Pluie de logos » pour les abonnés Twitch) et couleur d'accent : l'accent ne change que les cadres et les boutons, jamais le thème choisi. Tu y trouves aussi le fond animé, la pause automatique quand tu es inactif et le mode streamer pour tes lives (il floute pseudos, avatars, notes et chemins de ton PC). Tu peux aussi choisir une animation au survol des boutons : le néon est offert à tous, les autres animations sont réservées aux abonnés Twitch."
-  },
-  {
-    "title": "Notifications Windows",
-    "selector": "#btn-settings",
-    "text": "Dans Options > Notifications, un interrupteur général puis un choix par type d'alerte : événement, ami connecté, demande d'ami, annonce, fin de session. Tout est désactivé par défaut."
-  },
-  {
-    "title": "Accueil à ta façon",
-    "selector": "#btn-settings",
-    "text": "Dans Options > Accueil, « Organiser l'accueil » te laisse placer chaque cadre où tu veux (annonce, partenaire, serveurs, streamers, sondages, musique), le redimensionner en tirant son coin, et « Remettre par défaut » rétablit la disposition d'origine : annonces et partenaire à gauche, serveurs et streamers au milieu, sondages et musique à droite."
-  },
-  {
-    "title": "C'est parti !",
-    "text": "Tu peux relancer ce tutoriel à tout moment depuis Réglages → onglet Aide → « Revoir le tutoriel ». Bon jeu !"
-  }
+  "text": "Visible seulement pour les admins et modos en service : liste des joueurs et maintenance (Anomia et KannibAventure séparément)."
+ },
+ {
+  "title": "Réglages : tout est rangé en onglets",
+  "selector": "#btn-settings",
+  "text": "Le bouton Réglages s'ouvre sur des onglets : Code secret, Apparence (fond, couleur d'accent, thème, animation des boutons), Options, Version (admins) et Aide (tutoriel, rapport de problème, sauvegarde de tes réglages pour les retrouver après une réinstallation). Les options sont de vrais boutons ON/OFF."
+ },
+ {
+  "title": "Apparence et thèmes",
+  "selector": "#btn-settings",
+  "text": "Fond clair, noir ou noir violet, thèmes spéciaux (dont « Pluie de logos » pour les abonnés Twitch) et couleur d'accent : l'accent ne change que les cadres et les boutons, jamais le thème choisi. Tu y trouves aussi le fond animé, la pause automatique quand tu es inactif et le mode streamer pour tes lives (il floute pseudos, avatars, notes et chemins de ton PC). Tu peux aussi choisir une animation au survol des boutons : le néon est offert à tous, les autres animations sont réservées aux abonnés Twitch."
+ },
+ {
+  "title": "Notifications Windows",
+  "selector": "#btn-settings",
+  "text": "Dans Options > Notifications, un interrupteur général puis un choix par type d'alerte : événement, ami connecté, demande d'ami, annonce, fin de session. Tout est désactivé par défaut."
+ },
+ {
+  "title": "Accueil à ta façon",
+  "selector": "#btn-settings",
+  "text": "Dans Options > Accueil, « Organiser l'accueil » te laisse placer chaque cadre où tu veux (annonce, partenaire, serveurs, streamers, sondages, musique), le redimensionner en tirant son coin, et « Remettre par défaut » rétablit la disposition d'origine : annonces et partenaire à gauche, serveurs et streamers au milieu, sondages et musique à droite."
+ },
+ {
+  "title": "C'est parti !",
+  "text": "Tu peux relancer ce tutoriel à tout moment depuis Réglages → onglet Aide → « Revoir le tutoriel ». Bon jeu !"
+ }
 ]

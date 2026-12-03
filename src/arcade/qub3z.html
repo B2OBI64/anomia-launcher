@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QUB3Z</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+  body.dui { background: #000; }
+  #stage { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
+  body.dui #stage, body.nui-on #stage { display: flex; }
+  body.nui-on { background: rgba(0, 0, 0, 0.75); }
+  #bezel { position: relative; }
+  body.dui #bezel { width: 100vw; height: 100vh; }
+  body.nui-on #bezel {
+    height: 80vh; aspect-ratio: 800 / 640; padding: 2vh;
+    box-sizing: border-box;
+    background: #14121a; border-radius: 18px;
+    box-shadow: 0 0 60px rgba(64, 220, 255, 0.25), inset 0 0 30px #000;
+  }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="bezel"><canvas id="cv" width="800" height="640"></canvas></div></div>
+<script>
+'use strict';
+// ---------------------------------------------------------------------------
+// QUB3Z — puzzle rétro original pour bornes d'arcade FiveM (mx_arcade)
+// Rendu paysage 800x640 (écran horizontal).
+// ---------------------------------------------------------------------------
+const qs      = new URLSearchParams(location.search);
+const MODE    = qs.get('mode') || 'nui';       // attract | game | nui
+const RESNAME = qs.get('res') || 'mx_arcade';
+const MUTED   = qs.get('mute') === '1';
+
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = 800, H = 640;
+
+if (MODE === 'attract' || MODE === 'game') document.body.classList.add('dui');
+
+// --- état global ------------------------------------------------------------
+const COLS = 10, ROWS = 20;
+const CELL = 30;
+const BOARD_X = 30, BOARD_Y = 20;              // plateau 300 x 600
+const PANEL_X = BOARD_X + COLS * CELL + 40;    // panneau latéral (x = 370)
+
+let screen = (MODE === 'attract') ? 'attract' : 'idle';  // attract | idle | play | over
+let topScores = [];
+let board, piece, nextQueue, bag;
+let score = 0, lines = 0, level = 1;
+let dropAcc = 0, lockTimer = -1, lockResets = 0, lastTs = 0;
+let flashRows = null, flashUntil = 0, scoreSent = false;
+let attractT = 0;
+
+const COLORS = {
+  I: '#3ee6ff', O: '#ffd93e', T: '#c77dff', S: '#5dff6e',
+  Z: '#ff5d6e', J: '#5d8bff', L: '#ffa53e', X: '#20202c',
+};
+const SHAPES = {
+  I: [[0,1],[1,1],[2,1],[3,1]], O: [[1,0],[2,0],[1,1],[2,1]],
+  T: [[1,0],[0,1],[1,1],[2,1]], S: [[1,0],[2,0],[0,1],[1,1]],
+  Z: [[0,0],[1,0],[1,1],[2,1]], J: [[0,0],[0,1],[1,1],[2,1]],
+  L: [[2,0],[0,1],[1,1],[2,1]],
+};
+
+// --- audio ------------------------------------------------------------------
+let AC = null, musicOn = false, musicTimer = null, musicStep = 0;
+function ac() {
+  if (MUTED) return null;
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+  return AC;
+}
+function beep(freq, dur, type, vol, when) {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime + (when || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'square'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.05, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+const sMove  = () => beep(240, 0.05, 'square', 0.03);
+const sRot   = () => beep(420, 0.06, 'square', 0.04);
+const sLock  = () => beep(160, 0.08, 'triangle', 0.06);
+const sDrop  = () => { beep(300, 0.05, 'square', 0.05); beep(150, 0.09, 'triangle', 0.06, 0.03); };
+const sClear = n => { for (let i = 0; i < 2 + n; i++) beep(330 + i * 110, 0.09, 'square', 0.05, i * 0.06); };
+const sOver  = () => { for (let i = 0; i < 5; i++) beep(380 - i * 60, 0.16, 'sawtooth', 0.05, i * 0.13); };
+// petite boucle musicale originale (2 canaux)
+const LEAD = [330,0,392,440, 494,440,392,330, 294,0,330,392, 330,294,262,294];
+const BASS = [82,0,82,0, 98,0,98,0, 73,0,73,0, 65,0,98,0];
+function startMusic() {
+  if (MUTED || musicOn) return;
+  musicOn = true; musicStep = 0;
+  musicTimer = setInterval(() => {
+    const l = LEAD[musicStep % 16], b = BASS[musicStep % 16];
+    if (l) beep(l, 0.13, 'square', 0.022);
+    if (b) beep(b, 0.20, 'triangle', 0.045);
+    musicStep++;
+  }, 170);
+}
+function stopMusic() { musicOn = false; if (musicTimer) clearInterval(musicTimer); musicTimer = null; }
+
+// --- logique du jeu ---------------------------------------------------------
+function newBag() {
+  const b = ['I','O','T','S','Z','J','L'];
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+function nextType() {
+  if (!bag || bag.length === 0) bag = newBag();
+  return bag.pop();
+}
+function spawnPiece() {
+  const type = nextQueue.shift();
+  nextQueue.push(nextType());
+  piece = { type, cells: SHAPES[type].map(c => [...c]), x: 3, y: -1 };
+  if (collides(piece.cells, piece.x, piece.y)) return false;
+  return true;
+}
+function collides(cells, px, py) {
+  for (const [cx, cy] of cells) {
+    const x = px + cx, y = py + cy;
+    if (x < 0 || x >= COLS || y >= ROWS) return true;
+    if (y >= 0 && board[y][x]) return true;
+  }
+  return false;
+}
+function rotated(cells, type) {
+  if (type === 'O') return cells;
+  const size = (type === 'I') ? 4 : 3;
+  return cells.map(([x, y]) => [size - 1 - y, x]);
+}
+function tryRotate() {
+  const r = rotated(piece.cells, piece.type);
+  for (const [dx, dy] of [[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0]]) {
+    if (!collides(r, piece.x + dx, piece.y + dy)) {
+      piece.cells = r; piece.x += dx; piece.y += dy;
+      sRot(); resetLock();
+      return;
+    }
+  }
+}
+function tryMove(dx) {
+  if (!collides(piece.cells, piece.x + dx, piece.y)) { piece.x += dx; sMove(); resetLock(); }
+}
+function resetLock() {
+  if (lockTimer >= 0 && lockResets < 8) { lockTimer = 0; lockResets++; }
+}
+function gravitySpeed() { return Math.max(70, 820 - (level - 1) * 68); }
+function stepDown() {
+  if (!collides(piece.cells, piece.x, piece.y + 1)) { piece.y++; lockTimer = -1; return true; }
+  if (lockTimer < 0) { lockTimer = 0; lockResets = 0; }
+  return false;
+}
+function lockPiece() {
+  for (const [cx, cy] of piece.cells) {
+    const y = piece.y + cy;
+    if (y < 0) { gameOver(); return; }
+    board[y][piece.x + cx] = piece.type;
+  }
+  sLock();
+  const full = [];
+  for (let y = 0; y < ROWS; y++) if (board[y].every(c => c)) full.push(y);
+  if (full.length > 0) {
+    flashRows = full; flashUntil = performance.now() + 340;
+    sClear(full.length);
+  } else if (!spawnPiece()) { gameOver(); return; }
+  lockTimer = -1;
+}
+function applyClears() {
+  const gained = [0, 100, 300, 500, 800][flashRows.length] * level;
+  score += gained; lines += flashRows.length;
+  level = 1 + Math.floor(lines / 10);
+  for (const y of flashRows) { board.splice(y, 1); board.unshift(new Array(COLS).fill(null)); }
+  flashRows = null;
+  if (!spawnPiece()) gameOver();
+}
+function hardDrop() {
+  let n = 0;
+  while (!collides(piece.cells, piece.x, piece.y + 1)) { piece.y++; n++; }
+  score += n * 2; sDrop();
+  lockTimer = -1; lockPiece();
+}
+function startGame() {
+  board = Array.from({ length: ROWS }, () => new Array(COLS).fill(null));
+  bag = newBag(); nextQueue = [nextType(), nextType(), nextType()];
+  score = 0; lines = 0; level = 1; dropAcc = 0; lockTimer = -1;
+  flashRows = null; scoreSent = false;
+  spawnPiece();
+  screen = 'play';
+  startMusic();
+}
+function gameOver() {
+  screen = 'over';
+  stopMusic(); sOver();
+  if (!scoreSent && score > 0) {
+    scoreSent = true;
+    try { parent.postMessage({ a: 'arcadeScore', game: 'qub3z', score: score, level: level }, '*'); } catch (e) {}
+  }
+}
+
+// --- entrées ----------------------------------------------------------------
+const held = { left: false, right: false, down: false };
+const das = { key: null, t: 0, firstDone: false };
+function onKey(k, s) {
+  ac(); // débloque l'audio au premier input
+  if (screen === 'over') {
+    if (k === 'accept' || k === 'rot' || k === 'drop') { startGame(); return; }
+  }
+  if (screen !== 'play') return;
+  if (k === 'left' || k === 'right' || k === 'down') {
+    held[k] = s;
+    if (s) {
+      if (k === 'down') { softStep(); das.key = null; }
+      else { tryMove(k === 'left' ? -1 : 1); das.key = k; das.t = 0; das.firstDone = false; }
+    } else if (das.key === k) das.key = null;
+  } else if (s) {
+    if (k === 'rot') tryRotate();
+    else if (k === 'drop') hardDrop();
+  }
+}
+function softStep() {
+  if (stepDown()) { score += 1; dropAcc = 0; }
+}
+// clavier direct (utile en mode NUI plein écran / tests navigateur)
+window.addEventListener('keydown', e => {
+  if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) e.preventDefault();
+  if (e.key === 'Escape') { try { parent.postMessage({ a: 'arcadeQuit' }, '*'); } catch (x) {} }
+  const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'rot', ' ': 'drop', Enter: 'accept' };
+  if (map[e.key] && !e.repeat) onKey(map[e.key], true);
+});
+window.addEventListener('keyup', e => {
+  const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down' };
+  if (map[e.key]) onKey(map[e.key], false);
+});
+
+// --- messages du client Lua -------------------------------------------------
+window.addEventListener('message', ev => {
+  const d = ev.data || {};
+  if (d.a === 'key') onKey(d.k, d.s !== false);
+  else if (d.a === 'start') startGame();
+  else if (d.a === 'stop') { stopMusic(); screen = (MODE === 'attract') ? 'attract' : 'idle'; }
+  else if (d.a === 'scores') topScores = d.list || [];
+  else if (d.a === 'nuistart') { document.body.classList.add('nui-on'); startGame(); }
+  else if (d.a === 'nuistop') { document.body.classList.remove('nui-on'); stopMusic(); screen = 'idle'; }
+});
+
+// --- rendu ------------------------------------------------------------------
+function px(n) { return Math.round(n); }
+function drawCell(x, y, color, ghost) {
+  const sx = BOARD_X + x * CELL, sy = BOARD_Y + y * CELL;
+  if (ghost) {
+    ctx.strokeStyle = color; ctx.globalAlpha = 0.35;
+    ctx.strokeRect(sx + 2, sy + 2, CELL - 5, CELL - 5);
+    ctx.globalAlpha = 1;
+    return;
+  }
+  ctx.fillStyle = color;
+  ctx.fillRect(sx + 1, sy + 1, CELL - 2, CELL - 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.25)';
+  ctx.fillRect(sx + 1, sy + 1, CELL - 2, 4);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(sx + 1, sy + CELL - 6, CELL - 2, 5);
+}
+function text(str, x, y, size, color, align, glow) {
+  ctx.font = `bold ${size}px "Courier New", monospace`;
+  ctx.textAlign = align || 'left';
+  ctx.textBaseline = 'top';
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
+  ctx.fillStyle = color;
+  ctx.fillText(str, px(x), px(y));
+  ctx.shadowBlur = 0;
+}
+function drawFrame() {
+  ctx.fillStyle = '#0a0a12';
+  ctx.fillRect(0, 0, W, H);
+  // grille de fond
+  ctx.strokeStyle = 'rgba(64,220,255,0.06)';
+  for (let x = 0; x <= W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function drawCRT() {
+  ctx.fillStyle = 'rgba(0,0,0,0.10)';
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 2);
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.45)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+function drawScoresList(x, y, size, max, spacing) {
+  const gap = spacing || (size + 8);
+  for (let i = 0; i < Math.min(max, 10); i++) {
+    const s = topScores[i];
+    const name = s ? String(s.name).substring(0, 10).toUpperCase() : '----------';
+    const val = s ? String(s.score).padStart(7, ' ') : '      0';
+    const col = i === 0 ? '#ffd93e' : '#9be8ff';
+    text(`${String(i + 1).padStart(2, ' ')}. ${name.padEnd(10, ' ')} ${val}`, x, y + i * gap, size, col);
+  }
+}
+function drawPlay() {
+  drawFrame();
+  // cadre du plateau
+  ctx.strokeStyle = '#40dcff'; ctx.lineWidth = 3;
+  ctx.shadowColor = '#40dcff'; ctx.shadowBlur = 12;
+  ctx.strokeRect(BOARD_X - 4, BOARD_Y - 4, COLS * CELL + 8, ROWS * CELL + 8);
+  ctx.shadowBlur = 0; ctx.lineWidth = 1;
+  // cellules posées
+  for (let y = 0; y < ROWS; y++)
+    for (let x = 0; x < COLS; x++)
+      if (board[y][x]) drawCell(x, y, COLORS[board[y][x]]);
+  // flash de lignes
+  if (flashRows) {
+    const on = Math.floor(performance.now() / 70) % 2 === 0;
+    if (on) for (const y of flashRows) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(BOARD_X, BOARD_Y + y * CELL, COLS * CELL, CELL);
+    }
+  } else if (piece) {
+    // fantôme
+    let gy = piece.y;
+    while (!collides(piece.cells, piece.x, gy + 1)) gy++;
+    for (const [cx, cy] of piece.cells) if (gy + cy >= 0) drawCell(piece.x + cx, gy + cy, COLORS[piece.type], true);
+    // pièce
+    for (const [cx, cy] of piece.cells) if (piece.y + cy >= 0) drawCell(piece.x + cx, piece.y + cy, COLORS[piece.type]);
+  }
+  // panneau latéral
+  text('QUB3Z', PANEL_X, 24, 44, '#40dcff', 'left', true);
+  text('SCORE', PANEL_X, 104, 18, '#8899aa');
+  text(String(score), PANEL_X, 128, 30, '#ffffff');
+  text('NIVEAU', PANEL_X + 175, 104, 18, '#8899aa');
+  text(String(level), PANEL_X + 175, 128, 30, '#ffffff');
+  text('LIGNES', PANEL_X + 305, 104, 18, '#8899aa');
+  text(String(lines), PANEL_X + 305, 128, 30, '#ffffff');
+  text('SUIVANT', PANEL_X, 200, 18, '#8899aa');
+  if (nextQueue) {
+    for (let n = 0; n < 2; n++) {
+      const t = nextQueue[n];
+      if (!t) continue;
+      for (const [cx, cy] of SHAPES[t]) {
+        const sx = PANEL_X + cx * 24 + (n * 140);
+        const sy = 228 + cy * 24;
+        ctx.fillStyle = COLORS[t];
+        ctx.fillRect(sx, sy, 22, 22);
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.fillRect(sx, sy, 22, 4);
+      }
+    }
+  }
+  text('TOP SCORES', PANEL_X, 350, 18, '#8899aa');
+  drawScoresList(PANEL_X, 378, 14, 10, 22);
+  if (screen === 'over') {
+    ctx.fillStyle = 'rgba(5,5,12,0.82)';
+    ctx.fillRect(0, 0, W, H);
+    text('GAME OVER', W / 2, 190, 56, '#ff5d6e', 'center', true);
+    text('SCORE  ' + score, W / 2, 286, 32, '#ffffff', 'center');
+    const blink = Math.floor(performance.now() / 450) % 2 === 0;
+    if (blink) text('ENTREE : REJOUER', W / 2, 386, 24, '#5dff6e', 'center');
+    text('RETOUR : QUITTER', W / 2, 428, 20, '#8899aa', 'center');
+  }
+}
+const attractPieces = [];
+function drawAttract(dt) {
+  attractT += dt;
+  drawFrame();
+  // pluie de pièces en fond
+  if (attractPieces.length < 14 && Math.random() < 0.05) {
+    const types = Object.keys(SHAPES);
+    attractPieces.push({ t: types[Math.floor(Math.random() * types.length)], x: Math.random() * W, y: -80, v: 40 + Math.random() * 80, r: Math.random() * Math.PI });
+  }
+  for (let i = attractPieces.length - 1; i >= 0; i--) {
+    const p = attractPieces[i];
+    p.y += p.v * dt;
+    if (p.y > H + 80) { attractPieces.splice(i, 1); continue; }
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.r + attractT * 0.4);
+    ctx.globalAlpha = 0.22;
+    for (const [cx, cy] of SHAPES[p.t]) { ctx.fillStyle = COLORS[p.t]; ctx.fillRect(cx * 20 - 20, cy * 20 - 10, 18, 18); }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+  const pulse = 1 + Math.sin(attractT * 2.2) * 0.04;
+  ctx.save();
+  ctx.translate(W / 2, 120); ctx.scale(pulse, pulse);
+  text('QUB3Z', 0, -44, 88, '#40dcff', 'center', true);
+  ctx.restore();
+  text('LE PUZZLE DES CHAMPIONS', W / 2, 182, 20, '#c77dff', 'center');
+  text('TOP SCORES', W / 2, 244, 24, '#ffd93e', 'center', true);
+  ctx.textAlign = 'left';
+  drawScoresList(W / 2 - 165, 286, 15, 8, 22);
+  const blink = Math.floor(attractT * 1.6) % 2 === 0;
+  if (blink) text('APPUYEZ SUR E POUR JOUER', W / 2, 566, 24, '#5dff6e', 'center', true);
+}
+function drawIdle() {
+  drawFrame();
+  text('QUB3Z', W / 2, 240, 80, '#40dcff', 'center', true);
+  text('CHARGEMENT...', W / 2, 360, 22, '#8899aa', 'center');
+}
+
+// --- boucle principale ------------------------------------------------------
+function loop(ts) {
+  const dt = Math.min(0.1, (ts - lastTs) / 1000 || 0);
+  lastTs = ts;
+  if (screen === 'play' && !flashRows) {
+    dropAcc += dt * 1000;
+    const interval = held.down ? 45 : gravitySpeed();
+    while (dropAcc >= interval) {
+      dropAcc -= interval;
+      if (held.down) { softStep(); } else { stepDown(); }
+    }
+    if (lockTimer >= 0) {
+      lockTimer += dt * 1000;
+      if (lockTimer > 420) lockPiece();
+    }
+    // auto-répétition gauche/droite (DAS)
+    if (das.key && held[das.key]) {
+      das.t += dt * 1000;
+      const delay = das.firstDone ? 45 : 150;
+      if (das.t >= delay) { das.t = 0; das.firstDone = true; tryMove(das.key === 'left' ? -1 : 1); }
+    }
+  }
+  if (flashRows && performance.now() > flashUntil) applyClears();
+
+  if (screen === 'attract') drawAttract(dt);
+  else if (screen === 'play' || screen === 'over') drawPlay();
+  else drawIdle();
+  drawCRT();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

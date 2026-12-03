@@ -1,4 +1,14 @@
-# 2.0.7 — Thème secret, animations et modpack fiable
+# 2.0.8 — Mini-jeux, profil plus riche et succès de KannibAventure
+
+- Nouveau bouton « manette » à côté de la musique : mini-jeux réservés aux abonnés Twitch (QUB3Z et GALAXOR, en plein écran dans le launcher) avec un onglet Classement partagé (pseudo Discord + score).
+- Nouveau profil en « carte joueur » : bannière personnalisable, niveau avec barre d'expérience, badges, temps de jeu par serveur, vitrine de succès et collection de thèmes.
+- « Capture du profil » devient « Partager mon profil ».
+- Succès de KannibAventure : les succès natifs de Minecraft et ceux des mods, en français et rangés par mod. Ils se débloquent en jeu.
+- Amis : page ouverte à tous (compte Discord relié), uniquement avec les joueurs qui utilisent le launcher.
+- « État du launcher » détaillé en 3 catégories (Le launcher, Anomia RP, KannibAventure : Minecraft détecté, installation NeoForge + mods, hôtes).
+- Fin de session : résumé aussi gardé dans le centre de notifications.
+
+## Rappel 2.0.7 — Thème secret, animations et modpack fiable
 
 - Nouvel easter egg : un thème secret aux couleurs d'un coucher de soleil rose, orange et turquoise, avec son propre fond et des boutons en dégradé jaune et violet. Indice : le nom d'une ville de palmiers et de néons (Réglages > Code secret).
 - Nouveau succès « Collectionneur » : trouver tous les thèmes secrets.

@@ -125,7 +125,7 @@
     const r = await api.friendsCall(action, params);
     await loadFriends(); return r;
   }
-  // Annuaire : tous les membres des Discords Anomia + KannibAventure (pas seulement ceux qui utilisent le launcher)
+  // Annuaire : uniquement les joueurs qui utilisent le launcher
   const dir = { members: [], t: 0, error: null };
   async function loadDirectory(force) {
     if (!force && Date.now() - dir.t < 5 * 60000 && dir.members.length) { renderMembers(); return; }
@@ -138,13 +138,11 @@
     const list = dir.members.filter((m) => m.rel !== "f" && (!q || (m.name || "").toLowerCase().includes(q) || (m.u || "").toLowerCase().includes(q)));
     const shown = list.slice(0, 40);
     $("fr-members").innerHTML = shown.map((m) => {
-      const status = m.on ? `<span class="fr-tag on">En ligne</span>` : m.l ? `<span class="fr-tag">Sur le launcher</span>` : `<span class="fr-tag off">Pas sur le launcher</span>`;
+      const status = m.on ? `<span class="fr-tag on">En ligne</span>` : `<span class="fr-tag">Sur le launcher</span>`;
       const btn = m.rel === "o" ? `<button class="btn-copy" disabled>Demande envoyée</button>` : m.rel === "i" ? `<button class="btn-connect" data-fr="accept" data-uid="${esc(m.uid)}">Accepter</button>` : `<button class="btn-copy" data-fr="addm" data-uid="${esc(m.uid)}">Ajouter</button>`;
       return `<div class="fr-row ${m.l ? "" : "dim"}"><span class="fr-dot ${m.on ? "on" : ""}"></span><div class="fr-name"><b>${esc(m.name)}</b><small>@${esc(m.u || "?")} ${status}</small></div>${btn}</div>`;
     }).join("");
-    $("fr-members-note").textContent = dir.error === "members_intent" ? "Impossible de lister les membres : active l'option « Server Members Intent » du bot Discord."
-      : dir.error && !dir.members.length ? "Liste des membres indisponible pour le moment."
-      : list.length > 40 ? `${list.length - 40} autres membres : affine ta recherche.` : (!list.length ? "Aucun membre trouvé." : "");
+    $("fr-members-note").textContent = list.length > 40 ? `${list.length - 40} autres joueurs : affine ta recherche.` : (!list.length ? "Aucun joueur du launcher trouvé." : "");
   }
   $("fr-add").addEventListener("input", renderMembers);
   $("view-friends").addEventListener("click", async (e) => {

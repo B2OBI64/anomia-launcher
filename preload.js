@@ -81,6 +81,7 @@ contextBridge.exposeInMainWorld("anomia", {
   checkCitizen: (server) => ipcRenderer.invoke("role:citizen", server),
   pollsCall: (action, params) => ipcRenderer.invoke("polls:call", action, params),
   friendsCall: (action, params) => ipcRenderer.invoke("friends:call", action, params),
+  arcadeCall: (action, game, score, level) => ipcRenderer.invoke("arcade:call", action, game, score, level),
   adminContent: (kind, action, params) => ipcRenderer.invoke("admin:content", kind, action, params),
   notify: (payload) => ipcRenderer.invoke("notify:show", payload),
   onNotifyClicked: (cb) => ipcRenderer.on("notify:clicked", (_e, type) => cb(type)),

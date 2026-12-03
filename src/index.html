@@ -202,7 +202,7 @@
         <h3 class="fr-title hidden" id="fr-req-title">Demandes</h3><div class="fr-list" id="fr-reqs"></div>
         <h3 class="fr-title">En ligne</h3><div class="fr-list" id="fr-online"></div>
         <h3 class="fr-title hidden" id="fr-off-title">Hors ligne</h3><div class="fr-list" id="fr-offline"></div>
-        <h3 class="fr-title">Membres des Discords</h3><div class="fr-list" id="fr-members"></div><p class="hc-empty" id="fr-members-note"></p>
+        <h3 class="fr-title">Joueurs du launcher</h3><div class="fr-list" id="fr-members"></div><p class="hc-empty" id="fr-members-note"></p>
       </section>
 
       <!-- VUE ACCUEIL GLOBAL (B2 Launcher) : slider des serveurs + streamers -->
@@ -314,6 +314,50 @@
         <h1 class="view-title">Média de la communauté</h1>
         <div class="hub-filter" id="hub-media-filter" data-target="media"></div>
         <div class="media-grid" id="hub-media-grid"></div>
+      </section>
+
+      <!-- JEUX : mini-jeux (abonnés Twitch) -->
+      <section class="view hidden" id="view-games">
+        <span class="section-eyebrow">// ARCADE</span>
+        <h1 class="view-title">Mini-jeux</h1>
+        <div id="arcade-locked" class="arcade-locked hidden">
+          <div class="arcade-lock-ico">🔒</div>
+          <h3>Réservé aux abonnés Twitch</h3>
+          <p>Abonne-toi à la chaîne et relie ton compte Discord pour jouer à QUB3Z et GALAXOR et grimper au classement.</p>
+        </div>
+        <div id="arcade-main" class="arcade-cards hidden">
+          <div class="arcade-card" data-game="qub3z">
+            <div class="arcade-card-art qub">QUB3Z</div>
+            <p>Empile les blocs et fais des lignes. Flèches pour bouger, ↑ pour tourner, Espace pour faire tomber.</p>
+            <button class="btn arcade-play" data-game="qub3z">Jouer</button>
+          </div>
+          <div class="arcade-card" data-game="galaxor">
+            <div class="arcade-card-art gal">GALAXOR</div>
+            <p>Repousse l'invasion. Flèches pour bouger, Espace ou ↑ pour tirer.</p>
+            <button class="btn arcade-play" data-game="galaxor">Jouer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- JEUX : classement partagé -->
+      <section class="view hidden" id="view-games-board">
+        <span class="section-eyebrow">// CLASSEMENT</span>
+        <h1 class="view-title">Classement</h1>
+        <div id="arcade-board-locked" class="arcade-locked hidden">
+          <div class="arcade-lock-ico">🔒</div>
+          <h3>Réservé aux abonnés Twitch</h3>
+        </div>
+        <div id="arcade-board-main" class="hidden">
+          <div class="arcade-pick" id="arcade-pick">
+            <button class="arcade-game active" data-game="qub3z"><b>QUB3Z</b><span>Blocs qui tombent</span></button>
+            <button class="arcade-game" data-game="galaxor"><b>GALAXOR</b><span>Invasion spatiale</span></button>
+          </div>
+          <aside class="arcade-board">
+            <h3>Classement <span id="arcade-board-game"></span></h3>
+            <div class="arcade-mine" id="arcade-mine"></div>
+            <ol id="arcade-list" class="arcade-list"></ol>
+          </aside>
+        </div>
       </section>
 
       <!-- ACCUEIL : Clips -->
@@ -648,15 +692,23 @@
 
   <!-- Profil du joueur (s'ouvre/se ferme en cliquant sur l'avatar Discord) -->
   <aside class="profile-panel hidden" id="profile-panel">
+    <div class="pp-banner" id="pp-banner">
+      <button class="pp-banner-btn" id="pp-banner-change">Changer la bannière</button>
+    </div>
+    <div class="pp-banner-picker hidden" id="pp-banner-picker"></div>
     <div class="pp-head">
       <img id="pp-avatar" src="../assets/logo.png" alt="" />
       <div class="pp-id">
         <span class="pp-name" id="pp-name">Joueur</span>
         <span class="pp-title" id="achievement-title-badge"></span>
-        <span class="pp-sub">Pseudo synchronisé avec Discord</span>
         <span class="pp-game hidden" id="pp-game"></span>
         <span class="pp-staff hidden" id="pp-staff"></span>
       </div>
+    </div>
+    <div class="pp-badges" id="pp-badges"></div>
+    <div class="pp-level" id="pp-level-box">
+      <div class="pp-level-top"><span>NIVEAU</span><span><b id="pp-level">1</b> · <em id="pp-xp">0 XP</em></span></div>
+      <div class="pp-bar"><div id="pp-level-bar" style="width:0%"></div></div>
     </div>
     <div class="pp-stats">
       <div><b id="pp-playtime">—</b><span>TEMPS DE JEU</span></div>
@@ -664,7 +716,7 @@
       <div><b id="pp-gold">—</b><span>OR &amp; SECRETS</span></div>
     </div>
     <div class="pp-rarity" id="pp-rarity"></div>
-    <div class="pp-servers" id="pp-servers"></div>
+    <div class="pp-servers-box"><span class="pp-sect">TEMPS PAR SERVEUR</span><div class="pp-servers" id="pp-servers"></div></div>
     <div class="pp-title-row"><label for="pp-title-select">Titre affiché</label><select id="pp-title-select"><option value="">Automatique (le plus prestigieux)</option></select></div>
     <div class="pp-showcase-head"><span>SUCCÈS AFFICHÉS (3 max)</span><button class="pp-link" id="pp-edit">Modifier</button></div>
     <div class="pp-showcase" id="pp-showcase"></div>
@@ -672,10 +724,11 @@
       <div class="pp-editor-grid" id="pp-editor-grid"></div>
       <div class="pp-editor-actions"><span id="pp-editor-count"></span><button class="btn-copy" id="pp-editor-save">Enregistrer</button></div>
     </div>
+    <div class="pp-collection-box"><span class="pp-sect">COLLECTION DE THÈMES</span><div class="pp-collection"><div class="pp-dots" id="pp-collection"></div><b id="pp-collection-n">0/7</b></div></div>
     <p class="pp-msg" id="pp-msg"></p>
     <div class="pp-actions">
       <button class="btn-copy pp-duty hidden" id="pp-duty"></button>
-      <button class="btn-copy" id="pp-capture">📸 Capture du profil</button>
+      <button class="btn-connect" id="pp-capture">Partager mon profil</button>
       <button class="btn-copy pp-danger" id="pp-logout">Se déconnecter</button>
     </div>
   </aside>
@@ -1022,12 +1075,18 @@
     </div>
     <div class="pb-r"><span>&#128266;</span><input type="range" id="mb-vol" min="0" max="100" value="70" aria-label="Volume" /><button id="mb-dl" title="Télécharger">&#11015;</button><button id="mb-close" title="Fermer le lecteur">&#10005;</button></div>
   </div>
+  <!-- Mini-jeu en plein écran dans le launcher -->
+  <div id="arcade-full" class="arcade-full hidden">
+    <div class="arcade-full-bar"><b id="arcade-full-title"></b><span id="arcade-full-score"></span><button class="btn" id="arcade-quit">✕ Quitter</button></div>
+    <div class="arcade-full-stage"><iframe id="arcade-frame" title="Mini-jeu" tabindex="0"></iframe></div>
+  </div>
   <script src="perf.js"></script>
   <script src="renderer.js"></script>
   <script src="features.js"></script>
   <script src="lightbox.js"></script>
   <script src="music.js"></script>
   <script src="social.js"></script>
+  <script src="arcade.js"></script>
   <script src="home.js"></script>
   <script src="eggs.js"></script>
 </body>

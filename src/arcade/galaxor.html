@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GALAXOR</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+  body.dui { background: #000; }
+  #stage { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
+  body.dui #stage, body.nui-on #stage { display: flex; }
+  body.nui-on { background: rgba(0, 0, 0, 0.75); }
+  #bezel { position: relative; }
+  body.dui #bezel { width: 100vw; height: 100vh; }
+  body.nui-on #bezel {
+    height: 80vh; aspect-ratio: 800 / 640; padding: 2vh;
+    box-sizing: border-box;
+    background: #14121a; border-radius: 18px;
+    box-shadow: 0 0 60px rgba(255, 93, 110, 0.25), inset 0 0 30px #000;
+  }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="bezel"><canvas id="cv" width="800" height="640"></canvas></div></div>
+<script>
+'use strict';
+// ---------------------------------------------------------------------------
+// GALAXOR — shooter spatial rétro pour bornes d'arcade FiveM (mx_space)
+// Rendu paysage 800x640.
+// ---------------------------------------------------------------------------
+const qs      = new URLSearchParams(location.search);
+const MODE    = qs.get('mode') || 'nui';       // attract | game | nui
+const RESNAME = qs.get('res') || 'mx_space';
+const MUTED   = qs.get('mute') === '1';
+
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = 800, H = 640;
+
+if (MODE === 'attract' || MODE === 'game') document.body.classList.add('dui');
+
+let screen = (MODE === 'attract') ? 'attract' : 'idle';  // attract | idle | play | over
+let topScores = [];
+let lastTs = 0, attractT = 0;
+
+// --- audio ------------------------------------------------------------------
+let AC = null;
+function ac() {
+  if (MUTED) return null;
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+  return AC;
+}
+function beep(freq, dur, type, vol, when) {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime + (when || 0);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'square'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.05, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+const sShoot   = () => beep(720, 0.07, 'square', 0.035);
+const sEnemyDie= () => { beep(300, 0.06, 'sawtooth', 0.05); beep(150, 0.09, 'triangle', 0.05, 0.03); };
+const sShipDie = () => { for (let i = 0; i < 6; i++) beep(320 - i * 45, 0.14, 'sawtooth', 0.06, i * 0.09); };
+const sUfoHit  = () => { for (let i = 0; i < 4; i++) beep(500 + i * 120, 0.08, 'square', 0.05, i * 0.05); };
+const sFanfare = () => { for (let i = 0; i < 5; i++) beep(330 + i * 90, 0.11, 'square', 0.05, i * 0.09); };
+const sOver    = () => { for (let i = 0; i < 5; i++) beep(380 - i * 60, 0.16, 'sawtooth', 0.05, i * 0.13); };
+const STEP_NOTES = [110, 98, 87, 82];
+let stepNote = 0, ufoSoundT = 0;
+const sStep = () => { beep(STEP_NOTES[stepNote % 4], 0.09, 'triangle', 0.055); stepNote++; };
+
+// --- sprites pixel-art ------------------------------------------------------
+const SPR = {
+  A1: ['00100100','00011000','00111100','01111110','11111111','10111101','10100101','00100100'],
+  A2: ['00100100','10011001','10111101','11111111','01111110','00111100','00100100','01000010'],
+  B1: ['00011000','00111100','01111110','11011011','11111111','00100100','01011010','10100101'],
+  B2: ['00011000','00111100','01111110','11011011','11111111','01011010','10000001','01000010'],
+  C1: ['00111100','01111110','11111111','11011011','11111111','00111100','01100110','11000011'],
+  C2: ['00111100','01111110','11111111','11011011','11111111','01100110','00111100','01100110'],
+  SHIP: ['00000100000','00001110000','00011111000','00111111100','01111111110','11111111111','11011111011'],
+  UFO:  ['0000111111110000','0011111111111100','0111101101101110','1111111111111111','0011011001101100','0000100000010000'],
+};
+function drawSprite(spr, x, y, scale, color) {
+  ctx.fillStyle = color;
+  for (let r = 0; r < spr.length; r++) {
+    const row = spr[r];
+    for (let c = 0; c < row.length; c++) {
+      if (row[c] === '1') ctx.fillRect(Math.round(x + c * scale), Math.round(y + r * scale), scale, scale);
+    }
+  }
+}
+const TYPES = [
+  { s1: 'C1', s2: 'C2', color: '#c77dff', pts: 40 },
+  { s1: 'B1', s2: 'B2', color: '#3ee6ff', pts: 30 },
+  { s1: 'B1', s2: 'B2', color: '#5dff6e', pts: 20 },
+  { s1: 'A1', s2: 'A2', color: '#ffa53e', pts: 10 },
+];
+
+// --- état du jeu ------------------------------------------------------------
+const ECOLS = 8, EROWS = 4;
+const ESP_X = 62, ESP_Y = 46, ESIZE = 24;   // espacement et taille (8px * 3)
+let score = 0, lives = 3, level = 1, kills = 0, scoreSent = false;
+let ship, pBullets, eBullets, grid, ufo, particles, waveIntroT, frame = 0;
+let fireCd = 0;
+const held = { left: false, right: false, fire: false };
+
+function newWave() {
+  const startY = Math.min(90 + (level - 1) * 12, 180);
+  grid = { x: (W - (ECOLS - 1) * ESP_X - ESIZE) / 2, y: startY, dir: 1, stepT: 0, alive: ECOLS * EROWS, cells: [] };
+  for (let r = 0; r < EROWS; r++)
+    for (let c = 0; c < ECOLS; c++)
+      grid.cells.push({ c, r, alive: true });
+  eBullets = [];
+  pBullets = [];
+  waveIntroT = 1.3;
+}
+function startGame() {
+  score = 0; lives = 3; level = 1; kills = 0; scoreSent = false;
+  ship = { x: W / 2, inv: 0 };
+  particles = [];
+  ufo = { alive: false, timer: 9 + Math.random() * 8, x: 0, dir: 1 };
+  fireCd = 0;
+  newWave();
+  screen = 'play';
+}
+function gameOver() {
+  screen = 'over';
+  sOver();
+  if (!scoreSent && score > 0) {
+    scoreSent = true;
+    try { parent.postMessage({ a: 'arcadeScore', game: 'galaxor', score: score, level: level }, '*'); } catch (e) {}
+  }
+}
+function boom(x, y, color, n) {
+  for (let i = 0; i < (n || 14); i++) {
+    const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 160;
+    particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.5 + Math.random() * 0.3, color });
+  }
+}
+function enemyBox(e) {
+  return { x: grid.x + e.c * ESP_X, y: grid.y + e.r * ESP_Y, w: ESIZE, h: ESIZE };
+}
+function stepInterval() {
+  const ratio = grid.alive / (ECOLS * EROWS);
+  return Math.max(0.09, (0.62 - (level - 1) * 0.05) * (0.25 + 0.75 * ratio));
+}
+
+// --- mise à jour ------------------------------------------------------------
+function update(dt) {
+  frame++;
+  // vaisseau
+  if (held.left)  ship.x = Math.max(40, ship.x - 320 * dt);
+  if (held.right) ship.x = Math.min(W - 40, ship.x + 320 * dt);
+  if (ship.inv > 0) ship.inv -= dt;
+  fireCd -= dt;
+  if (held.fire && fireCd <= 0 && pBullets.length < 3 && waveIntroT <= 0) {
+    pBullets.push({ x: ship.x, y: 566 });
+    fireCd = 0.26;
+    sShoot();
+  }
+
+  if (waveIntroT > 0) { waveIntroT -= dt; return; }
+
+  // balles joueur
+  for (let i = pBullets.length - 1; i >= 0; i--) {
+    const b = pBullets[i];
+    b.y -= 470 * dt;
+    if (b.y < 34) { pBullets.splice(i, 1); continue; }
+    // collision OVNI
+    if (ufo.alive && b.x > ufo.x - 26 && b.x < ufo.x + 26 && b.y < 74 && b.y > 46) {
+      ufo.alive = false;
+      score += 100; kills++;
+      boom(ufo.x, 62, '#ff5d6e', 20);
+      sUfoHit();
+      pBullets.splice(i, 1);
+      continue;
+    }
+    // collision aliens
+    for (const e of grid.cells) {
+      if (!e.alive) continue;
+      const bx = enemyBox(e);
+      if (b.x > bx.x - 3 && b.x < bx.x + bx.w + 3 && b.y > bx.y - 4 && b.y < bx.y + bx.h + 4) {
+        e.alive = false;
+        grid.alive--;
+        kills++;
+        score += TYPES[e.r].pts;
+        boom(bx.x + ESIZE / 2, bx.y + ESIZE / 2, TYPES[e.r].color);
+        sEnemyDie();
+        pBullets.splice(i, 1);
+        break;
+      }
+    }
+  }
+
+  // vague terminée
+  if (grid.alive === 0) {
+    score += 50 * level;
+    level++;
+    sFanfare();
+    newWave();
+    return;
+  }
+
+  // déplacement de la formation
+  grid.stepT += dt;
+  if (grid.stepT >= stepInterval()) {
+    grid.stepT = 0;
+    let minX = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const e of grid.cells) {
+      if (!e.alive) continue;
+      const b = enemyBox(e);
+      minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x + b.w); maxY = Math.max(maxY, b.y + b.h);
+    }
+    if ((grid.dir > 0 && maxX + 14 > W - 30) || (grid.dir < 0 && minX - 14 < 30)) {
+      grid.dir *= -1;
+      grid.y += 20;
+    } else {
+      grid.x += 14 * grid.dir;
+    }
+    sStep();
+    if (maxY >= 556) { boom(ship.x, 580, '#ffffff', 26); gameOver(); return; }
+  }
+
+  // tirs ennemis
+  const rate = 0.7 + level * 0.22;
+  if (eBullets.length < 4 + level && Math.random() < rate * dt) {
+    // choisit un alien vivant le plus bas de sa colonne
+    const cols = {};
+    for (const e of grid.cells) if (e.alive) {
+      if (!cols[e.c] || e.r > cols[e.c].r) cols[e.c] = e;
+    }
+    const keys = Object.keys(cols);
+    if (keys.length > 0) {
+      const e = cols[keys[Math.floor(Math.random() * keys.length)]];
+      const b = enemyBox(e);
+      eBullets.push({ x: b.x + ESIZE / 2, y: b.y + ESIZE, v: 200 + level * 18 });
+    }
+  }
+  for (let i = eBullets.length - 1; i >= 0; i--) {
+    const b = eBullets[i];
+    b.y += b.v * dt;
+    if (b.y > H) { eBullets.splice(i, 1); continue; }
+    if (ship.inv <= 0 && b.x > ship.x - 17 && b.x < ship.x + 17 && b.y > 570 && b.y < 600) {
+      eBullets.splice(i, 1);
+      lives--;
+      boom(ship.x, 582, '#3ee6ff', 22);
+      sShipDie();
+      if (lives <= 0) { gameOver(); return; }
+      ship.inv = 2.2;
+      eBullets = [];
+    }
+  }
+
+  // OVNI bonus
+  if (!ufo.alive) {
+    ufo.timer -= dt;
+    if (ufo.timer <= 0) {
+      ufo.alive = true;
+      ufo.dir = Math.random() < 0.5 ? 1 : -1;
+      ufo.x = ufo.dir > 0 ? -30 : W + 30;
+      ufo.timer = 12 + Math.random() * 10;
+    }
+  } else {
+    ufo.x += ufo.dir * 130 * dt;
+    ufoSoundT -= dt;
+    if (ufoSoundT <= 0) { beep(ufo.x % 2 < 1 ? 540 : 640, 0.08, 'square', 0.03); ufoSoundT = 0.14; }
+    if (ufo.x < -40 || ufo.x > W + 40) ufo.alive = false;
+  }
+
+  // particules
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+}
+
+// --- entrées ----------------------------------------------------------------
+function onKey(k, s) {
+  ac();
+  if (screen === 'over') {
+    if (s && (k === 'accept' || k === 'fire')) { startGame(); return; }
+  }
+  if (screen !== 'play') return;
+  if (k === 'left' || k === 'right' || k === 'fire') held[k] = s;
+}
+window.addEventListener('keydown', e => {
+  if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) e.preventDefault();
+  if (e.key === 'Escape') { try { parent.postMessage({ a: 'arcadeQuit' }, '*'); } catch (x) {} }
+  const map = { ArrowLeft: 'left', ArrowRight: 'right', ' ': 'fire', ArrowUp: 'fire', Enter: 'accept' };
+  if (map[e.key] && !e.repeat) onKey(map[e.key], true);
+});
+window.addEventListener('keyup', e => {
+  const map = { ArrowLeft: 'left', ArrowRight: 'right', ' ': 'fire', ArrowUp: 'fire' };
+  if (map[e.key]) onKey(map[e.key], false);
+});
+
+// --- messages du client Lua -------------------------------------------------
+window.addEventListener('message', ev => {
+  const d = ev.data || {};
+  if (d.a === 'key') onKey(d.k, d.s !== false);
+  else if (d.a === 'start') startGame();
+  else if (d.a === 'stop') { screen = (MODE === 'attract') ? 'attract' : 'idle'; held.left = held.right = held.fire = false; }
+  else if (d.a === 'scores') topScores = d.list || [];
+  else if (d.a === 'nuistart') { document.body.classList.add('nui-on'); startGame(); }
+  else if (d.a === 'nuistop') { document.body.classList.remove('nui-on'); screen = 'idle'; }
+});
+
+// --- rendu ------------------------------------------------------------------
+function text(str, x, y, size, color, align, glow) {
+  ctx.font = `bold ${size}px "Courier New", monospace`;
+  ctx.textAlign = align || 'left';
+  ctx.textBaseline = 'top';
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
+  ctx.fillStyle = color;
+  ctx.fillText(str, Math.round(x), Math.round(y));
+  ctx.shadowBlur = 0;
+}
+// étoiles de fond
+const stars = [];
+for (let i = 0; i < 70; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, v: 12 + Math.random() * 40, s: Math.random() < 0.2 ? 2 : 1 });
+function drawSpace(dt) {
+  ctx.fillStyle = '#05050e';
+  ctx.fillRect(0, 0, W, H);
+  for (const st of stars) {
+    st.y += st.v * dt;
+    if (st.y > H) { st.y = -2; st.x = Math.random() * W; }
+    ctx.fillStyle = st.s === 2 ? '#9be8ff' : '#4a4a6a';
+    ctx.fillRect(Math.round(st.x), Math.round(st.y), st.s, st.s);
+  }
+}
+function drawCRT() {
+  ctx.fillStyle = 'rgba(0,0,0,0.10)';
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 2);
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.45)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+function drawScoresList(x, y, size, max, spacing) {
+  const gap = spacing || (size + 8);
+  for (let i = 0; i < Math.min(max, 10); i++) {
+    const s = topScores[i];
+    const name = s ? String(s.name).substring(0, 10).toUpperCase() : '----------';
+    const val = s ? String(s.score).padStart(7, ' ') : '      0';
+    const col = i === 0 ? '#ffd93e' : '#9be8ff';
+    text(`${String(i + 1).padStart(2, ' ')}. ${name.padEnd(10, ' ')} ${val}`, x, y + i * gap, size, col);
+  }
+}
+function drawPlay(dt) {
+  drawSpace(dt);
+  // HUD
+  text('SCORE ' + score, 30, 10, 22, '#ffffff');
+  text('GALAXOR', W / 2, 8, 24, '#ff5d6e', 'center', true);
+  text('NIVEAU ' + level, W - 200, 10, 22, '#ffffff', 'left');
+  for (let i = 0; i < lives; i++) drawSprite(SPR.SHIP, W - 90 + i * 30, 12, 2, '#3ee6ff');
+  ctx.strokeStyle = 'rgba(155,232,255,0.25)';
+  ctx.beginPath(); ctx.moveTo(0, 38); ctx.lineTo(W, 38); ctx.stroke();
+
+  // OVNI
+  if (ufo.alive) drawSprite(SPR.UFO, ufo.x - 24, 50, 3, '#ff5d6e');
+
+  // aliens
+  const f2 = Math.floor(frame / 16) % 2 === 1;
+  for (const e of grid.cells) {
+    if (!e.alive) continue;
+    const t = TYPES[e.r];
+    drawSprite(SPR[f2 ? t.s2 : t.s1], grid.x + e.c * ESP_X, grid.y + e.r * ESP_Y, 3, t.color);
+  }
+
+  // vaisseau (clignote si invincible)
+  if (ship.inv <= 0 || Math.floor(ship.inv * 10) % 2 === 0) {
+    drawSprite(SPR.SHIP, ship.x - 16, 570, 3, '#3ee6ff');
+  }
+
+  // balles
+  ctx.fillStyle = '#ffffff';
+  for (const b of pBullets) ctx.fillRect(Math.round(b.x - 1.5), Math.round(b.y - 5), 3, 10);
+  ctx.fillStyle = '#ffd93e';
+  for (const b of eBullets) ctx.fillRect(Math.round(b.x - 1.5), Math.round(b.y - 4), 3, 9);
+
+  // particules
+  for (const p of particles) {
+    ctx.globalAlpha = Math.max(0, p.life * 2);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(Math.round(p.x), Math.round(p.y), 3, 3);
+  }
+  ctx.globalAlpha = 1;
+
+  // annonce de vague
+  if (waveIntroT > 0 && screen === 'play') {
+    text('NIVEAU ' + level, W / 2, 280, 48, '#ffd93e', 'center', true);
+    text('PRÉPAREZ-VOUS !', W / 2, 350, 22, '#9be8ff', 'center');
+  }
+
+  if (screen === 'over') {
+    ctx.fillStyle = 'rgba(5,5,12,0.82)';
+    ctx.fillRect(0, 0, W, H);
+    text('GAME OVER', W / 2, 190, 56, '#ff5d6e', 'center', true);
+    text('SCORE  ' + score, W / 2, 286, 32, '#ffffff', 'center');
+    const blink = Math.floor(performance.now() / 450) % 2 === 0;
+    if (blink) text('ENTREE : REJOUER', W / 2, 386, 24, '#5dff6e', 'center');
+    text('RETOUR : QUITTER', W / 2, 428, 20, '#8899aa', 'center');
+  }
+}
+function drawAttract(dt) {
+  attractT += dt;
+  drawSpace(dt);
+  const pulse = 1 + Math.sin(attractT * 2.2) * 0.04;
+  ctx.save();
+  ctx.translate(W / 2, 110); ctx.scale(pulse, pulse);
+  text('GALAXOR', 0, -40, 80, '#ff5d6e', 'center', true);
+  ctx.restore();
+  text('DÉFENDEZ LA GALAXIE', W / 2, 164, 20, '#c77dff', 'center');
+  // tableau des points
+  const f2 = Math.floor(attractT * 2) % 2 === 1;
+  const rows = [[0, '40 PTS'], [1, '30 PTS'], [2, '20 PTS'], [3, '10 PTS']];
+  for (let i = 0; i < rows.length; i++) {
+    const t = TYPES[rows[i][0]];
+    drawSprite(SPR[f2 ? t.s2 : t.s1], W / 2 - 90, 214 + i * 40, 3, t.color);
+    text('= ' + rows[i][1], W / 2 - 50, 218 + i * 40, 18, t.color);
+  }
+  drawSprite(SPR.UFO, W / 2 - 96, 378, 3, '#ff5d6e');
+  text('= 100 PTS', W / 2 - 40, 382, 18, '#ff5d6e');
+  text('TOP SCORES', W / 2 + 170, 214, 20, '#ffd93e', 'center', true);
+  ctx.textAlign = 'left';
+  drawScoresList(W / 2 + 60, 246, 13, 8, 20);
+  const blink = Math.floor(attractT * 1.6) % 2 === 0;
+  if (blink) text('APPUYEZ SUR E POUR JOUER', W / 2, 560, 24, '#5dff6e', 'center', true);
+}
+function drawIdle(dt) {
+  drawSpace(dt);
+  text('GALAXOR', W / 2, 240, 80, '#ff5d6e', 'center', true);
+  text('CHARGEMENT...', W / 2, 360, 22, '#8899aa', 'center');
+}
+
+// --- boucle principale ------------------------------------------------------
+function loop(ts) {
+  const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+  lastTs = ts;
+  if (screen === 'play') update(dt);
+  if (screen === 'attract') drawAttract(dt);
+  else if (screen === 'play' || screen === 'over') drawPlay(dt);
+  else drawIdle(dt);
+  drawCRT();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
