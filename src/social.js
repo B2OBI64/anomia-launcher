@@ -227,7 +227,7 @@
     document.querySelectorAll("#partner-pill .pill-logos img").forEach((im, k) => im.classList.toggle("on", k === i));
   }
   const nextPartner = () => setPartner((partnerIdx + 1) % PARTNER_URLS.length);
-  const startPartner = () => { stopPartner(); partnerTimer = setInterval(() => { if (!document.hidden) nextPartner(); }, 6500); };
+  const startPartner = () => { stopPartner(); partnerTimer = setInterval(() => { if (!document.hidden && document.getElementById("partner-dots") && document.getElementById("partner-dots").offsetParent) nextPartner(); }, 6500); };
   const stopPartner = () => { if (partnerTimer) clearInterval(partnerTimer); partnerTimer = null; };
   startPartner();
   const pp = $("partner-panel"); if (pp) { pp.addEventListener("mouseenter", stopPartner); pp.addEventListener("mouseleave", startPartner); }

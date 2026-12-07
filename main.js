@@ -1582,7 +1582,8 @@ function pushNetworkStatus() {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send("network:status", online);
   }
 }
-setInterval(pushNetworkStatus, 8000);
+// (2.0.9) toutes les 15 s, et pas du tout quand la fenêtre est réduite (le bandeau se met à jour au retour).
+setInterval(() => { if (mainWindow && !mainWindow.isDestroyed() && (mainWindow.isMinimized() || !mainWindow.isVisible())) return; pushNetworkStatus(); }, 15000);
 ipcMain.handle("network:isOnline", () => { try { return electronNet.isOnline(); } catch { return true; } });
 
 // ============================================================
@@ -1594,7 +1595,7 @@ async function pollGameState() {
   if (running && !gameSince) gameSince = Date.now();
   if (!running) gameSince = null;
 }
-setInterval(pollGameState, 20000);
+// (2.0.9) plus de minuteur dédié : pollPlaytime (1/min) met aussi à jour l'état du jeu, avec la même vérification.
 setTimeout(pollGameState, 3000);
 ipcMain.handle("game:getState", async () => {
   await pollGameState();
@@ -2189,7 +2190,7 @@ ipcMain.handle("kb:forgetMicrosoft", () => { try { fs.unlinkSync(msTokenPath());
 ipcMain.on("app:relaunch", () => { app.relaunch(); app.exit(0); });
 
 // Sauvegarde / restauration des réglages (liste blanche : aucun jeton, aucun identifiant)
-const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "profileBanner", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible"];
+const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "perfMode", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "profileBanner", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible"];
 const BACKUP_THEMES = ["default", "neon", "minecraft", "retro", "gold", "matrix", "b2logo", "anomia", "cubic", "noel", "ggpadur", "vice"];
 ipcMain.handle("settings:backupExport", async () => {
   try {
@@ -2280,6 +2281,8 @@ const PLAYTIME_PERIODS = ["day", "week", "month", "year"];
 let fivemSince = null;
 async function pollPlaytime() {
   const running = await isFiveMRunning();
+  if (running && !gameSince) gameSince = Date.now();
+  if (!running) gameSince = null;
   if (running && !fivemSince) fivemSince = Date.now();
   if (!running) {
     if (fivemSince) {

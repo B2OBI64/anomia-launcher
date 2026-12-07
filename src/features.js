@@ -176,7 +176,8 @@
     fxRaf = requestAnimationFrame(fxLoop);
   }
   window.addEventListener("zen", (e) => { if (e.detail) setAnimatedBg(true); else syncFx(); });
-  function syncFx() { setAnimatedBg(Boolean(S.animatedBg) || ["matrix", "noel", "subman", "ggpadur"].includes(document.documentElement.getAttribute("data-theme"))); }
+  function applyPerf() { document.documentElement.classList.toggle("perf-lite", Boolean(S.perfMode)); }
+  function syncFx() { applyPerf(); if (S.perfMode) { setAnimatedBg(false); return; } setAnimatedBg(Boolean(S.animatedBg) || ["matrix", "noel", "subman", "ggpadur"].includes(document.documentElement.getAttribute("data-theme"))); }
   function setAnimatedBg(on) {
     fxOn = on; fx.style.display = on ? "block" : "none";
     cancelAnimationFrame(fxRaf);
@@ -263,6 +264,7 @@
   $("opt-auto-pause").addEventListener("change", (e) => { save({ autoPause: e.target.checked }); $("opt-auto-pause-min").disabled = !e.target.checked; window.dispatchEvent(new Event("autopause-changed")); });
   $("opt-auto-pause-min").addEventListener("change", (e) => { save({ autoPauseMin: Number(e.target.value) }); window.dispatchEvent(new Event("autopause-changed")); });
   $("opt-animated-bg").addEventListener("change", (e) => { save({ animatedBg: e.target.checked }); syncFx(); });
+  $("opt-perf").addEventListener("change", (e) => { save({ perfMode: e.target.checked }); syncFx(); });
   $("opt-session-summary").addEventListener("change", (e) => save({ sessionSummary: e.target.checked }));
   api.onSessionEnded((d) => {
     if (!d) return;
@@ -884,7 +886,7 @@
       tick();
     }
     function tick() {
-      const card = $("teaser-card"); if (!card) return;
+      const card = $("teaser-card"); if (!card || !card.offsetParent) return;
       items.forEach((t, i) => {
         const s = card.querySelector(`.ann-slide[data-i="${i}"]`); if (!s) return;
         const left = at(t) - Date.now();
@@ -902,7 +904,7 @@
       show(Math.min(idx, items.length - 1));
       tickTimer = setInterval(tick, 1000);
       // défilement automatique (compteurs actifs ou non), sauf juste après un choix manuel du joueur
-      if (items.length > 1) rotTimer = setInterval(() => { if (Date.now() > pausedUntil && !card.matches(":hover") && !$("lightbox")) show(idx + 1); }, rotMs);
+      if (items.length > 1) rotTimer = setInterval(() => { if (card.offsetParent && Date.now() > pausedUntil && !card.matches(":hover") && !$("lightbox")) show(idx + 1); }, rotMs);
     }
     let canManage = false;
     const updateDel = () => { const b = $("ann-del"); if (b) b.disabled = !(items[idx] && (items[idx].sid || items[idx].key)); };
@@ -1252,7 +1254,7 @@
     if (S.customAccent) { applyAccentColor(S.customAccent); const cp = $("color-picker"), hx = $("color-picker-hex"); if (cp) cp.value = S.customAccent; if (hx) hx.textContent = S.customAccent.toUpperCase(); }
     refreshThemeChips();
     dateEasterEggs();
-    $("opt-animated-bg").checked = Boolean(S.animatedBg); syncFx();
+    $("opt-animated-bg").checked = Boolean(S.animatedBg); $("opt-perf").checked = Boolean(S.perfMode); syncFx();
     $("opt-auto-pause").checked = S.autoPause !== false; $("opt-auto-pause-min").value = String(S.autoPauseMin || 5); $("opt-auto-pause-min").disabled = S.autoPause === false;
     window.dispatchEvent(new Event("autopause-changed"));
     $("opt-session-summary").checked = S.sessionSummary !== false;

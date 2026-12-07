@@ -1266,7 +1266,7 @@ function renderTicker(advance) {
 }
 refreshTickerCommunities().then(() => renderTicker());
 setInterval(refreshTickerCommunities, 5 * 60 * 1000);
-setInterval(() => renderTicker(true), 4500);
+setInterval(() => { const t = document.getElementById("ticker"); if (t && t.offsetParent) renderTicker(true); }, 4500);
 
 // --- Accueil : Discords (membres en ligne + rejoindre) ---
 let discordCommLoaded = false;
@@ -2794,6 +2794,10 @@ window.anomia.onCrashDetected(async ({ path: crashPath }) => {
 });
 
 // --- Règlement ---
+// Texte échappé ; seuls les liens [texte](https://…) deviennent cliquables (ouverts dans le navigateur).
+function rulesInline(t) {
+  return escapeHtml(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
 function formatRulesLines(lines) {
   let html = "";
   let i = 0;
@@ -2805,7 +2809,7 @@ function formatRulesLines(lines) {
         bullets.push(lines[i].replace(/^●\s*/, ""));
         i++;
       }
-      html += `<ul class="rules-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`;
+      html += `<ul class="rules-list">${bullets.map((b) => `<li>${rulesInline(b)}</li>`).join("")}</ul>`;
       continue;
     }
     if (/^\d+\.\d+\s*—/.test(line)) {

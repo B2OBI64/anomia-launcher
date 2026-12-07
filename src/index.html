@@ -207,7 +207,7 @@
 
       <!-- VUE ACCUEIL GLOBAL (B2 Launcher) : slider des serveurs + streamers -->
       <section class="view" id="view-hub">
-        <div class="hub-editbar hidden" id="home-bar"><span class="hub-help hidden" id="home-help">Glisse un cadre pour le déplacer, tire son coin inférieur droit pour le redimensionner.</span><button class="btn-copy hidden" id="home-reset">Réinitialiser</button><button class="btn-connect hidden" id="home-done">Terminer</button></div>
+        <div class="hub-editbar hidden" id="home-bar"><span class="hub-help hidden" id="home-help">Glisse un cadre pour le déplacer, tire son coin inférieur droit pour le redimensionner, ✕ pour le masquer.</span><label class="hub-grav hidden-edit"><input type="checkbox" id="home-grav" checked /> Remonter automatiquement</label><button class="btn-copy" id="home-undo" disabled>↶ Annuler</button><span class="hub-tray hidden" id="home-tray-wrap">Masqués : <span id="home-tray"></span></span><button class="btn-copy hidden" id="home-reset">Réinitialiser</button><button class="btn-connect hidden" id="home-done">Terminer</button></div>
         <div class="hub-layout">
         <div class="hub-side">
         <aside class="polls-panel teaser-panel hidden" id="teaser-panel">
@@ -930,6 +930,7 @@
 <div class="settings-section set-opts">
         <div class="set-group"><h4>Général</h4>
         <label class="opt-row"><input type="checkbox" id="opt-animated-bg" /><span>Fond animé (particules)</span></label>
+        <label class="opt-row"><input type="checkbox" id="opt-perf" /><span>Mode performance (coupe les animations et les effets de flou : utile sur un PC modeste)</span></label>
         <label class="opt-row"><input type="checkbox" id="opt-auto-pause" /><span>Pause automatique (masque l'interface quand tu es inactif)</span>
           <select id="opt-auto-pause-min" style="background:var(--panel-solid);color:var(--text);border:1px solid var(--border);padding:4px 8px;margin-left:auto;"><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="30">30 min</option></select></label>
         <label class="opt-row"><input type="checkbox" id="opt-session-summary" /><span>Résumé à la fin d'une session de jeu</span></label>

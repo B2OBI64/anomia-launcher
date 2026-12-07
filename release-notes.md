@@ -1,4 +1,16 @@
-# 2.0.8 — Mini-jeux, profil plus riche et succès de KannibAventure
+# 2.0.9 — Accueil plus libre à réorganiser
+
+
+- KannibAventure : règlement ajouté dans l'onglet Règlement, avec liens directs vers les salons Discord.
+- Masquer un cadre (✕) et le remettre depuis « Masqués ».
+- Un cadre agrandi reste plein (le contenu s'étire) et la hauteur maximale est doublée.
+- Bouton « Annuler » pendant la réorganisation.
+- « Remonter automatiquement » : plus de trous dans l'accueil.
+- Cadres plus petits possibles, contour rouge en cas de chevauchement.
+- Retrait de l'annonce du live de 24 h.
+- Option « Mode performance » (coupe animations et flous), animations en pause fenêtre réduite, moins de vérifications en arrière-plan, images chargées à la demande.
+
+## Rappel 2.0.8 — Mini-jeux, profil plus riche et succès de KannibAventure
 
 - Nouveau bouton « manette » à côté de la musique : mini-jeux réservés aux abonnés Twitch (QUB3Z et GALAXOR, en plein écran dans le launcher) avec un onglet Classement partagé (pseudo Discord + score).
 - Nouveau profil en « carte joueur » : bannière personnalisable, niveau avec barre d'expérience, badges, temps de jeu par serveur, vitrine de succès et collection de thèmes.

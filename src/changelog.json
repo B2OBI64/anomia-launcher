@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.0.9",
+    "date": "4 décembre 2026",
+    "title": "Accueil plus libre à réorganiser",
+    "items": [
+      "KannibAventure : le règlement est maintenant disponible dans l'onglet Règlement, avec des liens directs vers les salons Discord.",
+      "Accueil : tu peux maintenant masquer un cadre avec la croix ✕ (et le remettre depuis la liste « Masqués »).",
+      "Accueil : un cadre agrandi reste plein (le contenu s'étire : pochette du lecteur, liste des sondages, annonce…) et la hauteur maximale d'un cadre est doublée. Plus de contenu rogné.",
+      "Accueil : bouton « Annuler » pour revenir en arrière pendant la réorganisation.",
+      "Accueil : option « Remonter automatiquement » : les cadres comblent les trous au lieu de laisser du vide.",
+      "Accueil : les cadres peuvent être plus petits, et un contour rouge prévient quand un cadre en chevauche un autre.",
+      "Retrait de l'annonce du live de 24 h, maintenant terminée.",
+      "Performances : nouvelle option « Mode performance » (Options) qui coupe les animations et les effets de flou, pour les PC modestes.",
+      "Performances : les animations se mettent en pause quand la fenêtre est réduite, et les rotations (partenaires, annonces, bandeau) s'arrêtent quand elles ne sont pas affichées.",
+      "Performances : moins de vérifications en arrière-plan (jeu lancé, connexion internet) et images chargées seulement quand elles deviennent visibles."
+    ]
+  },
+  {
     "version": "2.0.8",
     "date": "28 novembre 2026",
     "title": "Mini-jeux pour les abonnés, profil plus riche et succès KannibAventure",
