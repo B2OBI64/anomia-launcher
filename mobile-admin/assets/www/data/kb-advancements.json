@@ -1,0 +1,2210 @@
+[
+ {
+  "key": "kbA_minecraft_adventure_avoid_vibration",
+  "rarity": "bronze",
+  "label": "Sans un bruit",
+  "description": "Faufilez-vous près d'un capteur sculk ou d'un Warden pour éviter qu'il ne vous détecte.",
+  "adv": "minecraft:adventure/avoid_vibration",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_brush_armadillo",
+  "rarity": "bronze",
+  "label": "Tatou compris !",
+  "description": "Obtenez des écailles d'un tatou en le brossant.",
+  "adv": "minecraft:adventure/brush_armadillo",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_craft_decorated_pot_using_only_sherds",
+  "rarity": "bronze",
+  "label": "Le passé recomposé",
+  "description": "Fabriquez un vase décoré à partir de quatre tessons de poterie.",
+  "adv": "minecraft:adventure/craft_decorated_pot_using_only_sherds",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_crafters_crafting_crafters",
+  "rarity": "bronze",
+  "label": "Méta-fabrication",
+  "description": "Assistez à la fabrication d'un fabricateur par un fabricateur.",
+  "adv": "minecraft:adventure/crafters_crafting_crafters",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_fall_from_world_height",
+  "rarity": "bronze",
+  "label": "Tombé du ciel",
+  "description": "Survivez à une chute du point le plus haut du monde (à la limite de construction) au point le plus bas.",
+  "adv": "minecraft:adventure/fall_from_world_height",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_heart_transplanter",
+  "rarity": "bronze",
+  "label": "Greffeur de cœur",
+  "description": "Placez un cœur de grinceur avec le bon alignement entre deux bûches de chêne pâle.",
+  "adv": "minecraft:adventure/heart_transplanter",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_honey_block_slide",
+  "rarity": "bronze",
+  "label": "Atterrissage en douceur",
+  "description": "Sautez contre un bloc de miel pour ralentir votre chute.",
+  "adv": "minecraft:adventure/honey_block_slide",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_kill_a_mob",
+  "rarity": "bronze",
+  "label": "Chasseur de monstres",
+  "description": "Tuez n'importe quelle créature hostile.",
+  "adv": "minecraft:adventure/kill_a_mob",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_lighten_up",
+  "rarity": "bronze",
+  "label": "Éclaircir sa lanterne",
+  "description": "Décapez une ampoule en cuivre avec une hache pour la rendre plus lumineuse.",
+  "adv": "minecraft:adventure/lighten_up",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_lightning_rod_with_villager_no_fire",
+  "rarity": "bronze",
+  "label": "Sous haute tension",
+  "description": "Protégez un villageois d'une décharge électrique indésirable sans déclencher d'incendie.",
+  "adv": "minecraft:adventure/lightning_rod_with_villager_no_fire",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_minecraft_trials_edition",
+  "rarity": "bronze",
+  "label": "Mise à l'épreuve",
+  "description": "Mettez les pieds dans une chambre des épreuves.",
+  "adv": "minecraft:adventure/minecraft_trials_edition",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_ol_betsy",
+  "rarity": "bronze",
+  "label": "La vieille Bertha",
+  "description": "Tirez à l'arbalète.",
+  "adv": "minecraft:adventure/ol_betsy",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_play_jukebox_in_meadows",
+  "rarity": "bronze",
+  "label": "La mélodie du bonheur",
+  "description": "Donnez vie aux prairies avec la mélodie d'un jukebox.",
+  "adv": "minecraft:adventure/play_jukebox_in_meadows",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_read_power_of_chiseled_bookshelf",
+  "rarity": "bronze",
+  "label": "Le savoir, c'est le pouvoir",
+  "description": "Captez le signal de puissance d'une bibliothèque sculptée en utilisant un comparateur.",
+  "adv": "minecraft:adventure/read_power_of_chiseled_bookshelf",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_salvage_sherd",
+  "rarity": "bronze",
+  "label": "Sa place est dans un musée",
+  "description": "Brossez un bloc suspect pour obtenir un tesson de poterie.",
+  "adv": "minecraft:adventure/salvage_sherd",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_shoot_arrow",
+  "rarity": "bronze",
+  "label": "Dans la ligne de mire",
+  "description": "Tirez sur quelque chose avec une flèche.",
+  "adv": "minecraft:adventure/shoot_arrow",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_sleep_in_bed",
+  "rarity": "bronze",
+  "label": "Bonne nuit les petits",
+  "description": "Dormez dans un lit pour changer votre point de réapparition.",
+  "adv": "minecraft:adventure/sleep_in_bed",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_spyglass_at_dragon",
+  "rarity": "bronze",
+  "label": "Est-ce un avion ?",
+  "description": "Regardez l'Ender Dragon à travers une longue-vue.",
+  "adv": "minecraft:adventure/spyglass_at_dragon",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_spyglass_at_ghast",
+  "rarity": "bronze",
+  "label": "Est-ce une montgolfière ?",
+  "description": "Regardez un Ghast à travers une longue-vue.",
+  "adv": "minecraft:adventure/spyglass_at_ghast",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_spyglass_at_parrot",
+  "rarity": "bronze",
+  "label": "Est-ce un oiseau ?",
+  "description": "Regardez un perroquet à travers une longue-vue.",
+  "adv": "minecraft:adventure/spyglass_at_parrot",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_throw_trident",
+  "rarity": "bronze",
+  "label": "Une blague tombée à l'eau",
+  "description": "Lancez un trident sur quelque chose.\nRemarque : lancer votre seule arme n'est pas une bonne idée.",
+  "adv": "minecraft:adventure/throw_trident",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_trade",
+  "rarity": "bronze",
+  "label": "Adjugé, vendu !",
+  "description": "Commercez avec un villageois.",
+  "adv": "minecraft:adventure/trade",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_trade_at_world_height",
+  "rarity": "bronze",
+  "label": "Un commerce à la hauteur",
+  "description": "Commercez avec un villageois à la hauteur maximale de construction.",
+  "adv": "minecraft:adventure/trade_at_world_height",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_trim_with_any_armor_pattern",
+  "rarity": "bronze",
+  "label": "Motif de jalousie",
+  "description": "Fabriquez une pièce d'armure ornée en utilisant une table de forge.",
+  "adv": "minecraft:adventure/trim_with_any_armor_pattern",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_under_lock_and_key",
+  "rarity": "bronze",
+  "label": "La clé du succès",
+  "description": "Déverrouillez un coffre-fort avec une clé des épreuves.",
+  "adv": "minecraft:adventure/under_lock_and_key",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_use_lodestone",
+  "rarity": "bronze",
+  "label": "Le Petit Poucet",
+  "description": "Utilisez une boussole sur un bloc de magnétite.",
+  "adv": "minecraft:adventure/use_lodestone",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_very_very_frightening",
+  "rarity": "bronze",
+  "label": "Coup de foudre",
+  "description": "Frappez un villageois avec la foudre.",
+  "adv": "minecraft:adventure/very_very_frightening",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_voluntary_exile",
+  "rarity": "bronze",
+  "label": "Exil volontaire",
+  "description": "Tuez un capitaine de pillards.\nSongez peut-être à rester à l'écart des villages pour le moment...",
+  "adv": "minecraft:adventure/voluntary_exile",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_walk_on_powder_snow_with_leather_boots",
+  "rarity": "bronze",
+  "label": "Léger comme un lapin",
+  "description": "Marchez sur de la neige poudreuse... sans vous y enfoncer.",
+  "adv": "minecraft:adventure/walk_on_powder_snow_with_leather_boots",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_who_needs_rockets",
+  "rarity": "bronze",
+  "label": "Salto à vent",
+  "description": "Utilisez une charge de vent pour vous propulser de 8 blocs vers le haut.",
+  "adv": "minecraft:adventure/who_needs_rockets",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_adventure_whos_the_pillager_now",
+  "rarity": "bronze",
+  "label": "C'est qui le pillard maintenant ?",
+  "description": "Rendez à un pillard la monnaie de sa pièce.",
+  "adv": "minecraft:adventure/whos_the_pillager_now",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_end_enter_end_gateway",
+  "rarity": "bronze",
+  "label": "Escapade à distance",
+  "description": "Échappez-vous de l'île.",
+  "adv": "minecraft:end/enter_end_gateway",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_end_find_end_city",
+  "rarity": "bronze",
+  "label": "Les mystérieuses cités de l'End",
+  "description": "Allez-y, que pourrait-il vous arriver ?",
+  "adv": "minecraft:end/find_end_city",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_end_kill_dragon",
+  "rarity": "bronze",
+  "label": "Libérez l'End !",
+  "description": "Tuez le dragon. Bonne chance !",
+  "adv": "minecraft:end/kill_dragon",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_allay_deliver_cake_to_note_block",
+  "rarity": "bronze",
+  "label": "Chanson d'anniversaire",
+  "description": "Faites en sorte qu'un Allay jette un gâteau vers un bloc musical.",
+  "adv": "minecraft:husbandry/allay_deliver_cake_to_note_block",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_allay_deliver_item_to_player",
+  "rarity": "bronze",
+  "label": "Je suis ton ami",
+  "description": "Recevez un objet apporté par un Allay.",
+  "adv": "minecraft:husbandry/allay_deliver_item_to_player",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_axolotl_in_a_bucket",
+  "rarity": "bronze",
+  "label": "Le plus mignon des prédateurs",
+  "description": "Capturez un axolotl avec un seau.",
+  "adv": "minecraft:husbandry/axolotl_in_a_bucket",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_breed_an_animal",
+  "rarity": "bronze",
+  "label": "Il y a de l'amour dans l'air",
+  "description": "Faites se reproduire deux animaux ensemble.",
+  "adv": "minecraft:husbandry/breed_an_animal",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_feed_snifflet",
+  "rarity": "bronze",
+  "label": "Petit casse-graine",
+  "description": "Nourrissez un reniflet.",
+  "adv": "minecraft:husbandry/feed_snifflet",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_fishy_business",
+  "rarity": "bronze",
+  "label": "Merci pour le poisson",
+  "description": "Pêchez un poisson.",
+  "adv": "minecraft:husbandry/fishy_business",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_kill_axolotl_target",
+  "rarity": "bronze",
+  "label": "L'union fait la force !",
+  "description": "Faites équipe avec un axolotl et gagnez un combat.",
+  "adv": "minecraft:husbandry/kill_axolotl_target",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_leash_all_frog_variants",
+  "rarity": "bronze",
+  "label": "Les trois moustiquaires",
+  "description": "Tenez chaque variante de grenouille en laisse.",
+  "adv": "minecraft:husbandry/leash_all_frog_variants",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_make_a_sign_glow",
+  "rarity": "bronze",
+  "label": "Une idée brillante !",
+  "description": "Faites briller le texte de n'importe quel type de pancarte.",
+  "adv": "minecraft:husbandry/make_a_sign_glow",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_obtain_sniffer_egg",
+  "rarity": "bronze",
+  "label": "Découverte olfactive",
+  "description": "Obtenez un œuf de renifleur.",
+  "adv": "minecraft:husbandry/obtain_sniffer_egg",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_place_dried_ghast_in_water",
+  "rarity": "bronze",
+  "label": "Trempé jusqu'aux os",
+  "description": "Placez un Ghast desséché dans de l'eau.",
+  "adv": "minecraft:husbandry/place_dried_ghast_in_water",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_plant_any_sniffer_seed",
+  "rarity": "bronze",
+  "label": "Paléobotaniste",
+  "description": "Plantez une graine déterrée par un renifleur.",
+  "adv": "minecraft:husbandry/plant_any_sniffer_seed",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_plant_seed",
+  "rarity": "bronze",
+  "label": "Prends-en de la graine !",
+  "description": "Plantez une graine et regardez-la pousser.",
+  "adv": "minecraft:husbandry/plant_seed",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_remove_wolf_armor",
+  "rarity": "bronze",
+  "label": "Une coupe au poil",
+  "description": "Retirez l'armure d'un loup en utilisant des cisailles.",
+  "adv": "minecraft:husbandry/remove_wolf_armor",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_repair_wolf_armor",
+  "rarity": "bronze",
+  "label": "Comme neuf",
+  "description": "Réparez complètement une armure pour loup endommagée avec des écailles de tatou.",
+  "adv": "minecraft:husbandry/repair_wolf_armor",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_ride_a_boat_with_a_goat",
+  "rarity": "bronze",
+  "label": "Flottage de chèvre",
+  "description": "Montez dans un bateau avec une chèvre.",
+  "adv": "minecraft:husbandry/ride_a_boat_with_a_goat",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_safely_harvest_honey",
+  "rarity": "bronze",
+  "label": "J'irai butiner chez vous",
+  "description": "Utilisez un feu de camp et une fiole pour récolter le miel d'une ruche sans provoquer les abeilles.",
+  "adv": "minecraft:husbandry/safely_harvest_honey",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_silk_touch_nest",
+  "rarity": "bronze",
+  "label": "Dé-miel-nagement",
+  "description": "Déplacez un nid d'abeilles ou une ruche avec trois abeilles à l'intérieur en utilisant Toucher de soie.",
+  "adv": "minecraft:husbandry/silk_touch_nest",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_tactical_fishing",
+  "rarity": "bronze",
+  "label": "Pêche tactique",
+  "description": "Pêchez un poisson... sans canne à pêche !",
+  "adv": "minecraft:husbandry/tactical_fishing",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_tadpole_in_a_bucket",
+  "rarity": "bronze",
+  "label": "Adopte un têtard",
+  "description": "Attrapez un têtard avec un seau.",
+  "adv": "minecraft:husbandry/tadpole_in_a_bucket",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_tame_an_animal",
+  "rarity": "bronze",
+  "label": "Meilleurs amis pour la vie",
+  "description": "Apprivoisez un animal.",
+  "adv": "minecraft:husbandry/tame_an_animal",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_wax_off",
+  "rarity": "bronze",
+  "label": "Frotter",
+  "description": "Retirez la cire d'un bloc de cuivre.",
+  "adv": "minecraft:husbandry/wax_off",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_husbandry_wax_on",
+  "rarity": "bronze",
+  "label": "Lustrer",
+  "description": "Cirez un bloc de cuivre avec un rayon de miel.",
+  "adv": "minecraft:husbandry/wax_on",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_brew_potion",
+  "rarity": "bronze",
+  "label": "Apprenti chimiste",
+  "description": "Concoctez une potion.",
+  "adv": "minecraft:nether/brew_potion",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_charge_respawn_anchor",
+  "rarity": "bronze",
+  "label": "Pas tout à fait \"neuf\" vies",
+  "description": "Chargez une ancre de réapparition à son maximum.",
+  "adv": "minecraft:nether/charge_respawn_anchor",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_create_beacon",
+  "rarity": "bronze",
+  "label": "Fais ta balise",
+  "description": "Construisez et placez une balise.",
+  "adv": "minecraft:nether/create_beacon",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_distract_piglin",
+  "rarity": "bronze",
+  "label": "Bling-bling",
+  "description": "Distrayez un Piglin avec de l'or.",
+  "adv": "minecraft:nether/distract_piglin",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_find_bastion",
+  "rarity": "bronze",
+  "label": "Le bon vieux temps",
+  "description": "Entrez dans les vestiges d'un bastion.",
+  "adv": "minecraft:nether/find_bastion",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_find_fortress",
+  "rarity": "bronze",
+  "label": "Une terrible forteresse",
+  "description": "Découvrez une forteresse du Nether.",
+  "adv": "minecraft:nether/find_fortress",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_get_wither_skull",
+  "rarity": "bronze",
+  "label": "Qu'on lui coupe la tête !",
+  "description": "Obtenez un crâne de Wither squelette.",
+  "adv": "minecraft:nether/get_wither_skull",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_loot_bastion",
+  "rarity": "bronze",
+  "label": "De vraies têtes de cochon",
+  "description": "Pillez un coffre dans les vestiges d'un bastion.",
+  "adv": "minecraft:nether/loot_bastion",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_obtain_ancient_debris",
+  "rarity": "bronze",
+  "label": "Caché dans les profondeurs",
+  "description": "Obtenez des débris antiques.",
+  "adv": "minecraft:nether/obtain_ancient_debris",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_obtain_blaze_rod",
+  "rarity": "bronze",
+  "label": "Dans le feu de l'action",
+  "description": "Récupérez un bâton de Blaze.",
+  "adv": "minecraft:nether/obtain_blaze_rod",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_obtain_crying_obsidian",
+  "rarity": "bronze",
+  "label": "Qui a coupé un oignon ?",
+  "description": "Obtenez un bloc d'obsidienne pleureuse.",
+  "adv": "minecraft:nether/obtain_crying_obsidian",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_ride_strider",
+  "rarity": "bronze",
+  "label": "Bateau sur pattes",
+  "description": "Chevauchez et dirigez un arpenteur avec un champignon biscornu sur un bâton.",
+  "adv": "minecraft:nether/ride_strider",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_ride_strider_in_overworld_lava",
+  "rarity": "bronze",
+  "label": "Comme chez soi",
+  "description": "Emmenez un arpenteur faire une loooongue balade sur un lac de lave de la Surface.",
+  "adv": "minecraft:nether/ride_strider_in_overworld_lava",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_nether_summon_wither",
+  "rarity": "bronze",
+  "label": "Les Witherables",
+  "description": "Invoquez le Wither.",
+  "adv": "minecraft:nether/summon_wither",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_deflect_arrow",
+  "rarity": "bronze",
+  "label": "Pas aujourd'hui, merci",
+  "description": "Parez un projectile avec un bouclier.",
+  "adv": "minecraft:story/deflect_arrow",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_enchant_item",
+  "rarity": "bronze",
+  "label": "Enchanté !",
+  "description": "Enchantez un objet dans la table d'enchantement.",
+  "adv": "minecraft:story/enchant_item",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_enter_the_end",
+  "rarity": "bronze",
+  "label": "Fin ?",
+  "description": "Entrez dans le portail de l'End.",
+  "adv": "minecraft:story/enter_the_end",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_enter_the_nether",
+  "rarity": "bronze",
+  "label": "Aller au fond des choses",
+  "description": "Construisez, allumez et entrez dans un portail du Nether.",
+  "adv": "minecraft:story/enter_the_nether",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_follow_ender_eye",
+  "rarity": "bronze",
+  "label": "À suivre…",
+  "description": "Suivez un œil de l'Ender.",
+  "adv": "minecraft:story/follow_ender_eye",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_form_obsidian",
+  "rarity": "bronze",
+  "label": "Ice Bucket Challenge",
+  "description": "Obtenez un bloc d'obsidienne.",
+  "adv": "minecraft:story/form_obsidian",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_iron_tools",
+  "rarity": "bronze",
+  "label": "Bonne pioche !",
+  "description": "Fabriquez une pioche en fer.",
+  "adv": "minecraft:story/iron_tools",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_lava_bucket",
+  "rarity": "bronze",
+  "label": "Chaud devant !",
+  "description": "Remplissez un seau de lave.",
+  "adv": "minecraft:story/lava_bucket",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_mine_diamond",
+  "rarity": "bronze",
+  "label": "Des diamants !",
+  "description": "Obtenez des diamants.",
+  "adv": "minecraft:story/mine_diamond",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_mine_stone",
+  "rarity": "bronze",
+  "label": "L'âge de pierre",
+  "description": "Minez de la roche avec votre nouvelle pioche.",
+  "adv": "minecraft:story/mine_stone",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_obtain_armor",
+  "rarity": "bronze",
+  "label": "Un corps d'acier",
+  "description": "Fabriquez une pièce d'armure en fer.",
+  "adv": "minecraft:story/obtain_armor",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_shiny_gear",
+  "rarity": "bronze",
+  "label": "Couvrez-moi de diamants",
+  "description": "Une armure en diamant peut sauver la vie.",
+  "adv": "minecraft:story/shiny_gear",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_smelt_iron",
+  "rarity": "bronze",
+  "label": "L'âge du fer",
+  "description": "Faites fondre du fer.",
+  "adv": "minecraft:story/smelt_iron",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_minecraft_story_upgrade_tools",
+  "rarity": "bronze",
+  "label": "Qualité supérieure",
+  "description": "Fabriquez une meilleure pioche.",
+  "adv": "minecraft:story/upgrade_tools",
+  "mod": "Minecraft"
+ },
+ {
+  "key": "kbA_adorabuild_structures_bubble_miracle",
+  "rarity": "bronze",
+  "label": "Miracle des bulles",
+  "description": "Trouvez toutes les structures sphériques",
+  "adv": "adorabuild_structures:bubble_miracle",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_echo_of_eternity",
+  "rarity": "bronze",
+  "label": "Écho de l'éternité",
+  "description": "Trouvez tous les palais antiques",
+  "adv": "adorabuild_structures:echo_of_eternity",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_end_structures",
+  "rarity": "bronze",
+  "label": "AdoraBuild : l'End",
+  "description": "Explorez l'End pour trouver de nouvelles structures",
+  "adv": "adorabuild_structures:end_structures",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_eyes_of_the_void",
+  "rarity": "bronze",
+  "label": "Les yeux du vide",
+  "description": "Trouvez le grand temple des Endermen",
+  "adv": "adorabuild_structures:eyes_of_the_void",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_fungal_detective",
+  "rarity": "bronze",
+  "label": "Détective fongique",
+  "description": "Trouvez une discrète maison-champignon pleine de trésors",
+  "adv": "adorabuild_structures:fungal_detective",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_hungry_cutie",
+  "rarity": "bronze",
+  "label": "Petit gourmand",
+  "description": "Nourrissez un arpenteur dans une petite maison biscornue",
+  "adv": "adorabuild_structures:hungry_cutie",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_nether_structures",
+  "rarity": "bronze",
+  "label": "AdoraBuild : le Nether",
+  "description": "Explorez le Nether pour trouver de nouvelles structures",
+  "adv": "adorabuild_structures:nether_structures",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_ocean_odyssey",
+  "rarity": "bronze",
+  "label": "Odyssée océane",
+  "description": "Découvrez tous les navires des océans",
+  "adv": "adorabuild_structures:ocean_odyssey",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_overworld_structures",
+  "rarity": "bronze",
+  "label": "AdoraBuild : le monde normal",
+  "description": "Explorez le monde normal pour trouver de nouvelles structures",
+  "adv": "adorabuild_structures:overworld_structures",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_suspiciously_dangerous",
+  "rarity": "bronze",
+  "label": "Dangereusement suspect",
+  "description": "Trouvez tous les trésors du désert",
+  "adv": "adorabuild_structures:suspiciously_dangerous",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_the_lethal_towers",
+  "rarity": "bronze",
+  "label": "Les tours mortelles",
+  "description": "Trouvez les tours du Nether",
+  "adv": "adorabuild_structures:the_lethal_towers",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_treasure_seeker",
+  "rarity": "bronze",
+  "label": "Chasseur de trésors",
+  "description": "Trouvez tous les trésors cachés",
+  "adv": "adorabuild_structures:treasure_seeker",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_trial_by_fire",
+  "rarity": "bronze",
+  "label": "Épreuve du feu",
+  "description": "Trouvez les chambres de basalte cachées",
+  "adv": "adorabuild_structures:trial_by_fire",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_turtle_kingdom",
+  "rarity": "bronze",
+  "label": "Royaume des tortues",
+  "description": "Trouvez un minuscule château de sable",
+  "adv": "adorabuild_structures:turtle_kingdom",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_adorabuild_structures_well_well",
+  "rarity": "bronze",
+  "label": "Eh bien, un puits !",
+  "description": "Trouvez un puits abandonné",
+  "adv": "adorabuild_structures:well_well",
+  "mod": "Adorabuild Structures"
+ },
+ {
+  "key": "kbA_astral_dimension_ancient_trove",
+  "rarity": "bronze",
+  "label": "Trésor ancestral",
+  "description": "Endommagez une cellule de Postrum avec un œil d'améthyste.",
+  "adv": "astral_dimension:ancient_trove",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_astral",
+  "rarity": "bronze",
+  "label": "Astral",
+  "description": "Entrez dans la dimension Astrale.",
+  "adv": "astral_dimension:astral",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_blast_from_the_depths",
+  "rarity": "bronze",
+  "label": "Explosion des profondeurs",
+  "description": "Faites exploser une vesse-de-loup de magma.",
+  "adv": "astral_dimension:blast_from_the_depths",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_buried_alive",
+  "rarity": "bronze",
+  "label": "Enterré vivant",
+  "description": "Vainquez une Menace du vide en tenant une pelle.",
+  "adv": "astral_dimension:buried_alive",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_cruel_god",
+  "rarity": "bronze",
+  "label": "Dieu cruel",
+  "description": "Détruisez l'une des plus puissantes créations du Visage du vide.",
+  "adv": "astral_dimension:cruel_god",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_dirty_business",
+  "rarity": "bronze",
+  "label": "Sale affaire du vide",
+  "description": "Obtenez du Vide pur avec un Mangeur de vide amélioré.",
+  "adv": "astral_dimension:dirty_business",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_emerging_darkness",
+  "rarity": "bronze",
+  "label": "Ténèbres naissantes",
+  "description": "Invoquez le Titan du vide.",
+  "adv": "astral_dimension:emerging_darkness",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_eye_of_the_storm",
+  "rarity": "bronze",
+  "label": "Œil de la tempête",
+  "description": "Utilisez l'Horloge du tonnerre pour déclencher un orage.",
+  "adv": "astral_dimension:eye_of_the_storm",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_fade_away",
+  "rarity": "bronze",
+  "label": "Disparition",
+  "description": "Rendez un coffre d'ombre invisible avec une étoile fanée.",
+  "adv": "astral_dimension:fade_away",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_genesisofthe_void",
+  "rarity": "bronze",
+  "label": "Genèse du vide",
+  "description": "Obtenez le Mangeur de vide.",
+  "adv": "astral_dimension:genesisofthe_void",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_get_fatigued",
+  "rarity": "bronze",
+  "label": "Épuisé !",
+  "description": "Attaquez un Grand Gardien avec une Canne rose.",
+  "adv": "astral_dimension:get_fatigued",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_glazier",
+  "rarity": "bronze",
+  "label": "Vitrier",
+  "description": "Appliquez un motif sur un verre gélatineux avec un chaudron d'astranite.",
+  "adv": "astral_dimension:glazier",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_grasshopper",
+  "rarity": "bronze",
+  "label": "Sauterelle",
+  "description": "Trouvez des Bottes rebondissantes dans un donjon Oog souterrain.",
+  "adv": "astral_dimension:grasshopper",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_im_ready",
+  "rarity": "bronze",
+  "label": "Je suis prêt",
+  "description": "Dans la dimension du Revers, trouvez le Bassin de cristal et placez-moi dans le Cristal final. Je crois en vous !",
+  "adv": "astral_dimension:im_ready",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_light_it_up",
+  "rarity": "bronze",
+  "label": "Que la lumière soit",
+  "description": "Allumez un bulbe du vide sombre avec un briquet à poussière et acier.",
+  "adv": "astral_dimension:light_it_up",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_lucid_dream",
+  "rarity": "bronze",
+  "label": "Rêve lucide",
+  "description": "Obtenez un lingot lucide.",
+  "adv": "astral_dimension:lucid_dream",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_menacing_victory",
+  "rarity": "bronze",
+  "label": "Victoire menaçante",
+  "description": "Vainquez une Menace du vide.",
+  "adv": "astral_dimension:menacing_victory",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_nantastic",
+  "rarity": "bronze",
+  "label": "Nantastique !",
+  "description": "Nourrissez un Nanta avec des coraux tordus.",
+  "adv": "astral_dimension:nantastic",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_nostalgia",
+  "rarity": "bronze",
+  "label": "Laissé derrière",
+  "description": "Plantez une rose.",
+  "adv": "astral_dimension:nostalgia",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_realm_of_malice",
+  "rarity": "bronze",
+  "label": "Royaume de la malveillance",
+  "description": "Entrez dans la dimension du Revers.",
+  "adv": "astral_dimension:realm_of_malice",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_so_hungry",
+  "rarity": "bronze",
+  "label": "Si... faim...",
+  "description": "Regardez dans votre inventaire. Je suis là. Faim...",
+  "adv": "astral_dimension:so_hungry",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_tower_breaker",
+  "rarity": "bronze",
+  "label": "Briseur de tour",
+  "description": "Vainquez la Tour de la malveillance.",
+  "adv": "astral_dimension:tower_breaker",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_uneasy_feelings",
+  "rarity": "bronze",
+  "label": "Mauvais pressentiments...",
+  "description": "Visitez un biome Terre dévastée boueuse. Essayez d'y trouver un manoir tourmenté.",
+  "adv": "astral_dimension:uneasy_feelings",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_astral_dimension_worth_it",
+  "rarity": "bronze",
+  "label": "Ça en vaut la peine ?",
+  "description": "Obtenez de la roche lucide.",
+  "adv": "astral_dimension:worth_it",
+  "mod": "Astral Dimension"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_fallen_orchard",
+  "rarity": "bronze",
+  "label": "Verger tombé",
+  "description": "Ramassez une cosse de baobab tombée.",
+  "adv": "baobabtree:baobab_tree/fallen_orchard",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_forest_floor_findings",
+  "rarity": "bronze",
+  "label": "Trouvailles du sous-bois",
+  "description": "Ramassez un tas de litière de baobab.",
+  "adv": "baobabtree:baobab_tree/forest_floor_findings",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_plant_the_future",
+  "rarity": "bronze",
+  "label": "Planter l'avenir",
+  "description": "Obtenez une pousse de baobab.",
+  "adv": "baobabtree:baobab_tree/plant_the_future",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_river_crossing",
+  "rarity": "bronze",
+  "label": "Traversée de rivière",
+  "description": "Naviguez sur un bateau en baobab.",
+  "adv": "baobabtree:baobab_tree/river_crossing",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_savanna_joinery",
+  "rarity": "bronze",
+  "label": "Menuiserie de la savane",
+  "description": "Transformez du bois de baobab en planches.",
+  "adv": "baobabtree:baobab_tree/savanna_joinery",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_settle_under_shade",
+  "rarity": "bronze",
+  "label": "S'installer à l'ombre",
+  "description": "Fabriquez une étagère, un panneau et un panneau suspendu en baobab.",
+  "adv": "baobabtree:baobab_tree/settle_under_shade",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_baobabtree_baobab_tree_taste_of_the_savanna",
+  "rarity": "bronze",
+  "label": "Goût de la savane",
+  "description": "Mangez un fruit de baobab.",
+  "adv": "baobabtree:baobab_tree/taste_of_the_savanna",
+  "mod": "Baobab Tree"
+ },
+ {
+  "key": "kbA_betterend_aeternium_hammer",
+  "rarity": "bronze",
+  "label": "Un bon marteau",
+  "description": "Assemblez un marteau en Aeternium",
+  "adv": "betterend:aeternium_hammer",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_aeternium_hammer_head",
+  "rarity": "bronze",
+  "label": "Le roi des marteaux",
+  "description": "Fabriquez une tête de marteau en Aeternium",
+  "adv": "betterend:aeternium_hammer_head",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_enter_end",
+  "rarity": "bronze",
+  "label": "Face au vide",
+  "description": "Découvrez BetterEnd",
+  "adv": "betterend:enter_end",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_hammer",
+  "rarity": "bronze",
+  "label": "Marteau-piqué",
+  "description": "Obtenez un marteau, n'importe lequel",
+  "adv": "betterend:hammer",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_infusion",
+  "rarity": "bronze",
+  "label": "Vieux rituels",
+  "description": "Obtenez un piédestal d'infusion",
+  "adv": "betterend:infusion",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_portal_on",
+  "rarity": "bronze",
+  "label": "Lumière éternelle",
+  "description": "Allumez un portail éternel",
+  "adv": "betterend:portal_on",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_terminite_anvil",
+  "rarity": "bronze",
+  "label": "Forge de Terminite",
+  "description": "Fabriquez une enclume en Terminite",
+  "adv": "betterend:terminite_anvil",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_terminite_armor",
+  "rarity": "bronze",
+  "label": "Éclatant de Terminite",
+  "description": "Obtenez une pièce d'armure en Terminite",
+  "adv": "betterend:terminite_armor",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_terminite_plate",
+  "rarity": "bronze",
+  "label": "Terminite en plaque",
+  "description": "Forgez une plaque de Terminite sur une enclume",
+  "adv": "betterend:terminite_plate",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_terminite_tool",
+  "rarity": "bronze",
+  "label": "Outillage en Terminite",
+  "description": "Assemblez un outil ou une épée en Terminite",
+  "adv": "betterend:terminite_tool",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_terminite_tool_head",
+  "rarity": "bronze",
+  "label": "Tête de Terminite",
+  "description": "Trouvez ou fabriquez une tête d'outil en Terminite",
+  "adv": "betterend:terminite_tool_head",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_thallasium_anvil",
+  "rarity": "bronze",
+  "label": "Forge de Thallasium",
+  "description": "Fabriquez une enclume en Thallasium",
+  "adv": "betterend:thallasium_anvil",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_thallasium_armor",
+  "rarity": "bronze",
+  "label": "Vêtu de Thallasium",
+  "description": "Obtenez une pièce d'armure en Thallasium",
+  "adv": "betterend:thallasium_armor",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_thallasium_plate",
+  "rarity": "bronze",
+  "label": "Thallasium en plaque",
+  "description": "Forgez une plaque de Thallasium sur une enclume",
+  "adv": "betterend:thallasium_plate",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_thallasium_tool",
+  "rarity": "bronze",
+  "label": "Outillage en Thallasium",
+  "description": "Assemblez un outil ou une épée en Thallasium",
+  "adv": "betterend:thallasium_tool",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betterend_thallasium_tool_head",
+  "rarity": "bronze",
+  "label": "Tête de Thallasium",
+  "description": "Trouvez ou fabriquez une tête d'outil en Thallasium",
+  "adv": "betterend:thallasium_tool_head",
+  "mod": "BetterEnd"
+ },
+ {
+  "key": "kbA_betternether_blue_obsidian",
+  "rarity": "bronze",
+  "label": "Quelque chose de bleu",
+  "description": "Obtenez de l'obsidienne bleue en transformant de la lave au-dessus de sable des âmes ou de pierre des âmes en obsidienne",
+  "adv": "betternether:blue_obsidian",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_cincinnasite_gear",
+  "rarity": "bronze",
+  "label": "Tout ce qui brille",
+  "description": "Équipez-vous d'une armure en Cincinnasite",
+  "adv": "betternether:cincinnasite_gear",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_cincinnasite_ore",
+  "rarity": "bronze",
+  "label": "Minerai de Cincinnasite",
+  "description": "Obtenez un lingot de Cincinnasite",
+  "adv": "betternether:cincinnasite_ore",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_cincinnasite_tools",
+  "rarity": "bronze",
+  "label": "Plus dur que l'or",
+  "description": "Obtenez des outils brillants en Cincinnasite",
+  "adv": "betternether:cincinnasite_tools",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_city",
+  "rarity": "bronze",
+  "label": "Un passé glorieux",
+  "description": "Trouvez une cité du Nether abandonnée depuis longtemps",
+  "adv": "betternether:city",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_disturbed_wisp",
+  "rarity": "bronze",
+  "label": "Qui y va",
+  "description": "Traversez un Gloomwisp et faites-le sonner",
+  "adv": "betternether:disturbed_wisp",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_enter_nether",
+  "rarity": "bronze",
+  "label": "L'heure de transpirer",
+  "description": "Découvrez BetterNether",
+  "adv": "betternether:enter_nether",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_nether_wood",
+  "rarity": "bronze",
+  "label": "Dans les bois",
+  "description": "Récoltez tous les types de bois du Nether",
+  "adv": "betternether:nether_wood",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_obsidian_blocks",
+  "rarity": "bronze",
+  "label": "Maître bâtisseur d'obsidienne",
+  "description": "Fabriquez toutes les variantes d'obsidienne",
+  "adv": "betternether:obsidian_blocks",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_ruby_gear",
+  "rarity": "bronze",
+  "label": "Plus dur que le diamant",
+  "description": "Revêtez-vous d'une armure en rubis",
+  "adv": "betternether:ruby_gear",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_ruby_ore",
+  "rarity": "bronze",
+  "label": "Minerai de rubis",
+  "description": "Obtenez du minerai de rubis dans le Nether",
+  "adv": "betternether:ruby_ore",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_ruby_tools",
+  "rarity": "bronze",
+  "label": "Nether rouge",
+  "description": "Obtenez des outils en rubis des profondeurs du Nether",
+  "adv": "betternether:ruby_tools",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_betternether_wisp_shed_experience",
+  "rarity": "bronze",
+  "label": "Ça vaut le détour",
+  "description": "Secouez l'expérience d'un Gloomwisp en le parcourant",
+  "adv": "betternether:wisp_shed_experience",
+  "mod": "BetterNether"
+ },
+ {
+  "key": "kbA_burgermod_husbandry_craft_burger",
+  "rarity": "bronze",
+  "label": "De bons burgers !",
+  "description": "Obtenez un burger",
+  "adv": "burgermod:husbandry/craft_burger",
+  "mod": "Burger Mod"
+ },
+ {
+  "key": "kbA_burgermod_husbandry_obtain_fries",
+  "rarity": "bronze",
+  "label": "Avec des frites ?",
+  "description": "Obtenez des frites",
+  "adv": "burgermod:husbandry/obtain_fries",
+  "mod": "Burger Mod"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_conquer_miner_outpost",
+  "rarity": "bronze",
+  "label": "Désagrément mineur",
+  "description": "Conquérir un avant-poste minier des badlands",
+  "adv": "nova_structures:adventure/conquer_miner_outpost",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_cure_zillager_pale_residence",
+  "rarity": "bronze",
+  "label": "Des villages bien pâles",
+  "description": "Guérissez un villageois zombie dans la Résidence pâle",
+  "adv": "nova_structures:adventure/cure_zillager_pale_residence",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_catacomb",
+  "rarity": "bronze",
+  "label": "Sous-sol niveau 0",
+  "description": "Vous êtes descendu trop profond et avez trouvé des catacombes",
+  "adv": "nova_structures:adventure/find_catacomb",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_desert_ruins",
+  "rarity": "bronze",
+  "label": "Sables du temps",
+  "description": "Découvrez les ruines du désert",
+  "adv": "nova_structures:adventure/find_desert_ruins",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_illager_barracks",
+  "rarity": "bronze",
+  "label": "Mauvaises intentions",
+  "description": "Infiltrez une caserne d'illageois",
+  "adv": "nova_structures:adventure/find_illager_barracks",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_illager_camp",
+  "rarity": "bronze",
+  "label": "Campeur grincheux",
+  "description": "Nettoyez un camp d'illageois",
+  "adv": "nova_structures:adventure/find_illager_camp",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_illager_manor",
+  "rarity": "bronze",
+  "label": "Fais attention à tes manoirs !",
+  "description": "Trouver un manoir d'illageois",
+  "adv": "nova_structures:adventure/find_illager_manor",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_illager_mansion",
+  "rarity": "bronze",
+  "label": "Dans les confins de la forêt",
+  "description": "Entrer dans un manoir",
+  "adv": "nova_structures:adventure/find_illager_mansion",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_jungle_ruins",
+  "rarity": "bronze",
+  "label": "Vestiges luxuriants",
+  "description": "Découvrez les ruines de la jungle",
+  "adv": "nova_structures:adventure/find_jungle_ruins",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_lone_citadel",
+  "rarity": "bronze",
+  "label": "Un plat qui s'est mangé froid",
+  "description": "Approcher d'une citadelle isolée",
+  "adv": "nova_structures:adventure/find_lone_citadel",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_pale_residence",
+  "rarity": "bronze",
+  "label": "Résidence du mal",
+  "description": "Approchez la Résidence pâle",
+  "adv": "nova_structures:adventure/find_pale_residence",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_pillager_outpost",
+  "rarity": "bronze",
+  "label": "Alerte intrusion",
+  "description": "Approcher d'un avant-poste de pillards",
+  "adv": "nova_structures:adventure/find_pillager_outpost",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_shrine",
+  "rarity": "bronze",
+  "label": "Épreuve Extrême de Force",
+  "description": "Entrer dans un sanctuaire",
+  "adv": "nova_structures:adventure/find_shrine",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_shrine_pluss",
+  "rarity": "bronze",
+  "label": "Une grande épreuve de force+",
+  "description": "Quelque chose cloche...",
+  "adv": "nova_structures:adventure/find_shrine_pluss",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_stray_fort",
+  "rarity": "bronze",
+  "label": "Si l'hiver ne vient pas...",
+  "description": "...nous irons à l'hiver (trouvez un fort de Vagabonds)",
+  "adv": "nova_structures:adventure/find_stray_fort",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_stray_outlook",
+  "rarity": "bronze",
+  "label": "Des Vagabonds givrés",
+  "description": "Trouvez un belvédère de Vagabonds",
+  "adv": "nova_structures:adventure/find_stray_outlook",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_swamp_village",
+  "rarity": "bronze",
+  "label": "Ma sorcière bien-aimée",
+  "description": "Visiter un village des marais",
+  "adv": "nova_structures:adventure/find_swamp_village",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_tavern",
+  "rarity": "bronze",
+  "label": "Un havre de paix",
+  "description": "Trouver une taverne",
+  "adv": "nova_structures:adventure/find_tavern",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_toxic_lair",
+  "rarity": "bronze",
+  "label": "Les petits poisons dans l'eau, nagent moins bien que les gros...",
+  "description": "Approcher le repère toxique",
+  "adv": "nova_structures:adventure/find_toxic_lair",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_trident_trial_monument",
+  "rarity": "bronze",
+  "label": "À couper le souffle",
+  "description": "Prenez une profonde inspiration et entrez dans un monument des épreuves du Trident",
+  "adv": "nova_structures:adventure/find_trident_trial_monument",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_witch_huts",
+  "rarity": "bronze",
+  "label": "Deux sabbats",
+  "description": "Entrez dans les deux sortes de huttes de sorcière",
+  "adv": "nova_structures:adventure/find_witch_huts",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_find_witch_villa",
+  "rarity": "bronze",
+  "label": "Tout le monde peut cuisiner mais le véritable génie n'appartient qu'aux audacieux",
+  "description": "Trouver une villa de sorcière",
+  "adv": "nova_structures:adventure/find_witch_villa",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_loot_illager_hideout",
+  "rarity": "bronze",
+  "label": "Cache-cache",
+  "description": "Faites preuve de rapinerie dans un refuge d'illageois pour le libérer de son butin",
+  "adv": "nova_structures:adventure/loot_illager_hideout",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_raid_pale_residence",
+  "rarity": "bronze",
+  "label": "Ouroboros",
+  "description": "Déclenchez un raid dans la Résidence pâle",
+  "adv": "nova_structures:adventure/raid_pale_residence",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_adventure_tavern_quest",
+  "rarity": "bronze",
+  "label": "Appel à l'aventure",
+  "description": "Échangez avec un cartographe tavernier pour accéder à une carte de quête",
+  "adv": "nova_structures:adventure/tavern_quest",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_end_find_end_castle",
+  "rarity": "bronze",
+  "label": "Je t'espi-oeil-nne",
+  "description": "Trouver le château de l'End",
+  "adv": "nova_structures:end/find_end_castle",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_end_find_end_lighthouse",
+  "rarity": "bronze",
+  "label": "Il me faut veilleuse pour m'Endormir",
+  "description": "Trouver le phare de l'End",
+  "adv": "nova_structures:end/find_end_lighthouse",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_end_find_end_ship",
+  "rarity": "bronze",
+  "label": "En route",
+  "description": "Trouver un navire de l'End délaissé",
+  "adv": "nova_structures:end/find_end_ship",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_how_did_that_get_there",
+  "rarity": "bronze",
+  "label": "Comment est-ce arrivé là ?",
+  "description": "Vous avez obtenu un enchantement réservé aux fonctions techniques, pas aux joueurs.",
+  "adv": "nova_structures:how_did_that_get_there",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_nether_find_hamlet",
+  "rarity": "bronze",
+  "label": "Les Piglins distingués",
+  "description": "Entrer dans un hameau",
+  "adv": "nova_structures:nether/find_hamlet",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_nether_find_keep",
+  "rarity": "bronze",
+  "label": "Des salles en béton",
+  "description": "Tomber sur un donjon du Nether",
+  "adv": "nova_structures:nether/find_keep",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_nether_find_piglin_camps",
+  "rarity": "bronze",
+  "label": "Prospecteurs de Piglins",
+  "description": "Découvrez un camp ou une colonie de Piglins",
+  "adv": "nova_structures:nether/find_piglin_camps",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_nether_find_piglin_outpost",
+  "rarity": "bronze",
+  "label": "Briseur de coffre-fort",
+  "description": "Pénétrer un avant-poste de Piglins",
+  "adv": "nova_structures:nether/find_piglin_outpost",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_nova_structures_nether_find_port",
+  "rarity": "bronze",
+  "label": "Vah'Rudania on s'arrête là",
+  "description": "Approcher d'un port du Nether",
+  "adv": "nova_structures:nether/find_port",
+  "mod": "Dungeons and Taverns"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_birch_tree",
+  "rarity": "bronze",
+  "label": "Doux foyer perché",
+  "description": "Découvrez la cachette secrète d'un bûcheron sous un immense bouleau.",
+  "adv": "kattersstructures:ambient/birch_tree",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_cherry_tree",
+  "rarity": "bronze",
+  "label": "Sanctuaire des cerisiers",
+  "description": "Découvrez un cerisier sacré, refuge de tranquillité et de pouvoir spirituel.",
+  "adv": "kattersstructures:ambient/cherry_tree",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_dark_tree",
+  "rarity": "bronze",
+  "label": "Refuge d'Allay",
+  "description": "Découvrez un immense chêne noir devenu le refuge d'Allays joueurs.",
+  "adv": "kattersstructures:ambient/dark_tree",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_far_watch",
+  "rarity": "bronze",
+  "label": "Sentinelle des mers",
+  "description": "Trouvez une tour de pillards hostile sur un rocher isolé au large.",
+  "adv": "kattersstructures:ambient/far_watch",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_fossils",
+  "rarity": "bronze",
+  "label": "Une découverte squelettique",
+  "description": "Trouvez un grand fossile qui attend d'être excavé.",
+  "adv": "kattersstructures:ambient/fossils",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_graveyard",
+  "rarity": "bronze",
+  "label": "Repose en paix",
+  "description": "Trouvez un lieu de recueillement où les vivants et les morts cohabitent.",
+  "adv": "kattersstructures:ambient/graveyard",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_ocean_ships",
+  "rarity": "bronze",
+  "label": "Cabanes flottantes",
+  "description": "Découvrez de minuscules bateaux de villageois sur l'océan.",
+  "adv": "kattersstructures:ambient/ocean_ships",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_ruined_village",
+  "rarity": "bronze",
+  "label": "Échos du passé",
+  "description": "Découvrez un village englouti par l'histoire, dont les ruines murmurent une époque révolue.",
+  "adv": "kattersstructures:ambient/ruined_village",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_shroom_cave",
+  "rarity": "bronze",
+  "label": "Explosion de champignons",
+  "description": "Trouvez une grotte remplie de champignons luisants, un paradis psychédélique.",
+  "adv": "kattersstructures:ambient/shroom_cave",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_sky_decor",
+  "rarity": "bronze",
+  "label": "Villageois dans les airs",
+  "description": "Repérez ces ballons et dirigeables colorés qui flottent dans le ciel !",
+  "adv": "kattersstructures:ambient/sky_decor",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_skyhold",
+  "rarity": "bronze",
+  "label": "Les ruines de Skyhold",
+  "description": "Explorez les vestiges de Skyhold, ancienne grande cité de villageois ravagée par la colère de Theron.",
+  "adv": "kattersstructures:ambient/skyhold",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_villager_desert",
+  "rarity": "bronze",
+  "label": "Divinité du désert",
+  "description": "Découvrez une mystérieuse sentinelle de pierre qui veille sur les sables.",
+  "adv": "kattersstructures:ambient/villager_desert",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_villager_mountain",
+  "rarity": "bronze",
+  "label": "Monument de la montagne",
+  "description": "Découvrez une statue sacrée qui surplombe le monde depuis un sommet.",
+  "adv": "kattersstructures:ambient/villager_mountain",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_villager_ocean",
+  "rarity": "bronze",
+  "label": "Observateur des océans",
+  "description": "Trouvez une statue érodée qui contemple la mer infinie.",
+  "adv": "kattersstructures:ambient/villager_ocean",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_windmill",
+  "rarity": "bronze",
+  "label": "Champs de blé au vent",
+  "description": "Découvrez un pittoresque moulin au milieu d'une mer de blé doré.",
+  "adv": "kattersstructures:ambient/windmill",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_ambient_witch_circle",
+  "rarity": "bronze",
+  "label": "Cercle de sorcière",
+  "description": "Découvrez un site rituel mystérieux, lieu d'ancien pouvoir et de magie.",
+  "adv": "kattersstructures:ambient/witch_circle",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_crystal_curse",
+  "rarity": "bronze",
+  "label": "Pari de cristal",
+  "description": "Acceptez le pouvoir des cristaux, en assumant le risque pour la récompense.",
+  "adv": "kattersstructures:crystal_curse",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_deepblue_deep_blue",
+  "rarity": "bronze",
+  "label": "Le Grand Bleu",
+  "description": "Avez-vous de quoi respirer ?",
+  "adv": "kattersstructures:deepblue/deep_blue",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_deepblue_deep_blue_city",
+  "rarity": "bronze",
+  "label": "Cité du Grand Bleu",
+  "description": "Découvrez la cité tentaculaire des Nox dans le Grand Bleu. Son laboratoire central renferme la clé de leur étrange science.",
+  "adv": "kattersstructures:deepblue/deep_blue_city",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_deepblue_deep_blue_lab",
+  "rarity": "bronze",
+  "label": "Laboratoire sous-marin",
+  "description": "Découvrez le laboratoire caché des anciens Nox, gardiens des profondeurs.",
+  "adv": "kattersstructures:deepblue/deep_blue_lab",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_deepblue_deep_blue_lab_ruin",
+  "rarity": "bronze",
+  "label": "Laboratoire du Grand Bleu ?",
+  "description": "Découvrez le laboratoire caché des Nox, porte vers le mystérieux Grand Bleu.",
+  "adv": "kattersstructures:deepblue/deep_blue_lab_ruin",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_a_mini_dungeon",
+  "rarity": "bronze",
+  "label": "Épreuve du feu",
+  "description": "Affrontez votre première épreuve, un test de courage et d'habileté.",
+  "adv": "kattersstructures:dungeon/a_mini_dungeon",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_armory",
+  "rarity": "bronze",
+  "label": "Arsenal d'armures",
+  "description": "Découvrez une chambre souterraine cachée remplie d'armures, le rêve d'un guerrier.",
+  "adv": "kattersstructures:dungeon/armory",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_better_vanilla_dungeon",
+  "rarity": "bronze",
+  "label": "Donjon amélioré",
+  "description": "Trouvez un donjon qui fait honte à l'original.",
+  "adv": "kattersstructures:dungeon/better_vanilla_dungeon",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_desert_dungeon",
+  "rarity": "bronze",
+  "label": "Fouille du désert",
+  "description": "Découvrez un oasis de danger sous les sables brûlants.",
+  "adv": "kattersstructures:dungeon/desert_dungeon",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_flower_present",
+  "rarity": "bronze",
+  "label": "Merci pour les fleurs, c'est gentil",
+  "description": "Recevez des fleurs du totem aléatoire de Rústa.",
+  "adv": "kattersstructures:dungeon/flower_present",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_magic_tower",
+  "rarity": "bronze",
+  "label": "La tour de Theron",
+  "description": "Découvrez une tour sombre, demeure du traître Illusionniste, Magus Theron.",
+  "adv": "kattersstructures:dungeon/magic_tower",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_mini_dungeon_rugged_shack",
+  "rarity": "bronze",
+  "label": "Folie en forêt",
+  "description": "Découvrez une mystérieuse cabane cachée au fond de la forêt.",
+  "adv": "kattersstructures:dungeon/mini_dungeon_rugged_shack",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_mini_dungeon_ruin",
+  "rarity": "bronze",
+  "label": "Ruines renaissantes",
+  "description": "Découvrez les vestiges d'une civilisation oubliée.",
+  "adv": "kattersstructures:dungeon/mini_dungeon_ruin",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_mini_dungeon_stone",
+  "rarity": "bronze",
+  "label": "Menace de la montagne",
+  "description": "Découvrez une mystérieuse pyramide cachée dans les sommets.",
+  "adv": "kattersstructures:dungeon/mini_dungeon_stone",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_mini_dungeon_tuff",
+  "rarity": "bronze",
+  "label": "Épreuves du temple",
+  "description": "Découvrez un site sacré creusé dans la roche vivante.",
+  "adv": "kattersstructures:dungeon/mini_dungeon_tuff",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_pillager_village",
+  "rarity": "bronze",
+  "label": "Voisins peu aimables",
+  "description": "Vous découvrez le foyer fortifié et dangereux des illageois.",
+  "adv": "kattersstructures:dungeon/pillager_village",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_sky_dungeon",
+  "rarity": "bronze",
+  "label": "Château dans le ciel",
+  "description": "Trouvez un domaine aérien caché, un défi pour les braves et les audacieux.",
+  "adv": "kattersstructures:dungeon/sky_dungeon",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_skyrtle",
+  "rarity": "bronze",
+  "label": "Tortue céleste",
+  "description": "Découvrez la légendaire Skyrtle, forteresse flottante dans le ciel.",
+  "adv": "kattersstructures:dungeon/skyrtle",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_dungeon_spider_den",
+  "rarity": "bronze",
+  "label": "Au cœur de la toile",
+  "description": "Découvrez l'antique repaire d'araignées, labyrinthe tordu caché au fond de la jungle.",
+  "adv": "kattersstructures:dungeon/spider_den",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_trader_outposts",
+  "rarity": "bronze",
+  "label": "Le repos du marchand ambulant",
+  "description": "Découvrez un avant-poste où les marchands ambulants se reposent.",
+  "adv": "kattersstructures:trader_outposts",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_a_village",
+  "rarity": "bronze",
+  "label": "Explorateur de villages",
+  "description": "Découvrez les secrets des villageois en trouvant votre premier nouveau village.",
+  "adv": "kattersstructures:village/a_village",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_birch",
+  "rarity": "bronze",
+  "label": "Des champignons parmi nous",
+  "description": "Découvrez un petit village où les maisons poussent comme des champignons !",
+  "adv": "kattersstructures:village/village_birch",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_cherry",
+  "rarity": "bronze",
+  "label": "Félicité des cerisiers",
+  "description": "Découvrez un village caché au cœur d'une magnifique forêt de cerisiers.",
+  "adv": "kattersstructures:village/village_cherry",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_jungle",
+  "rarity": "bronze",
+  "label": "Royaume de la canopée",
+  "description": "Trouvez une communauté de villageois vivant en harmonie avec un arbre immense de la jungle.",
+  "adv": "kattersstructures:village/village_jungle",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_mesa",
+  "rarity": "bronze",
+  "label": "Village du Far West",
+  "description": "Trouvez une communauté à l'ombre de la mesa, où l'adresse à l'arc est vitale.",
+  "adv": "kattersstructures:village/village_mesa",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_ocean",
+  "rarity": "bronze",
+  "label": "Habitants à la dérive",
+  "description": "Découvrez une paisible communauté de pêcheurs vivant simplement sur la mer.",
+  "adv": "kattersstructures:village/village_ocean",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_sky",
+  "rarity": "bronze",
+  "label": "Village de cristal",
+  "description": "Découvrez un époustouflant village céleste, aux structures brillantes de quartz.",
+  "adv": "kattersstructures:village/village_sky",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_swamp",
+  "rarity": "bronze",
+  "label": "Métropole boueuse",
+  "description": "Découvrez une communauté cachée au milieu des eaux troubles et de la verdure du marais.",
+  "adv": "kattersstructures:village/village_swamp",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_kattersstructures_village_village_underground",
+  "rarity": "bronze",
+  "label": "Habitants des profondeurs",
+  "description": "Découvrez une communauté souterraine cachée, preuve de l'adaptabilité des villageois.",
+  "adv": "kattersstructures:village/village_underground",
+  "mod": "Katters Structures"
+ },
+ {
+  "key": "kbA_morevillagers_buy_map",
+  "rarity": "bronze",
+  "label": "Voyage sponsorisé",
+  "description": "Achetez une carte d'explorateur à un villageois.",
+  "adv": "morevillagers:buy_map",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_buy_xmas_chest",
+  "rarity": "bronze",
+  "label": "C'est Noël tous les jours !",
+  "description": "Achetez un coffre de Noël à un villageois.",
+  "adv": "morevillagers:buy_xmas_chest",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_end_trade",
+  "rarity": "bronze",
+  "label": "Des émeraudes jusqu'à la Lune !",
+  "description": "Échangez avec l'Enderologue dans l'End.",
+  "adv": "morevillagers:end_trade",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_first_trade",
+  "rarity": "bronze",
+  "label": "Premier échange",
+  "description": "Faites votre premier échange avec un villageois.",
+  "adv": "morevillagers:first_trade",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_first_village",
+  "rarity": "bronze",
+  "label": "Premier village",
+  "description": "Trouvez un village.",
+  "adv": "morevillagers:first_village",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_first_workstation_get",
+  "rarity": "bronze",
+  "label": "Au travail",
+  "description": "Trouvez ou fabriquez un poste de travail de villageois.",
+  "adv": "morevillagers:first_workstation_get",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_kill_babyvillager",
+  "rarity": "bronze",
+  "label": "Pire marché encore",
+  "description": "Tuez un bébé villageois...",
+  "adv": "morevillagers:kill_babyvillager",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_kill_villager",
+  "rarity": "bronze",
+  "label": "Mauvais marché",
+  "description": "Tuez un villageois...",
+  "adv": "morevillagers:kill_villager",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_master_trade",
+  "rarity": "bronze",
+  "label": "Maître dresseur",
+  "description": "Faites monter un villageois au niveau Maître et faites un grand achat.",
+  "adv": "morevillagers:master_trade",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_nether_trade",
+  "rarity": "bronze",
+  "label": "L'argent part en fumée",
+  "description": "Échangez avec le Netherologue dans le Nether.",
+  "adv": "morevillagers:nether_trade",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_morevillagers_tame_cat",
+  "rarity": "bronze",
+  "label": "Chat du village",
+  "description": "Apprivoisez un chat dans un village.",
+  "adv": "morevillagers:tame_cat",
+  "mod": "More Villagers"
+ },
+ {
+  "key": "kbA_tooltrims_adventure_shiny_tools",
+  "rarity": "bronze",
+  "label": "Outils brillants",
+  "description": "Fabriquez un outil orné en utilisant une table de forge",
+  "adv": "tooltrims:adventure/shiny_tools",
+  "mod": "Tool Trims"
+ },
+ {
+  "key": "kbA_travelersbackpack_backpack_tanks",
+  "rarity": "bronze",
+  "label": "(Facultatif) Amélioration réservoirs",
+  "description": "Vous pouvez utiliser des réservoirs en fabriquant le sac de base pour obtenir l'amélioration Réservoirs de fluide. Elle peut aussi s'ajouter plus tard.",
+  "adv": "travelersbackpack:backpack_tanks",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_blank_upgrade",
+  "rarity": "bronze",
+  "label": "Base des améliorations",
+  "description": "Fabriquez une amélioration vierge",
+  "adv": "travelersbackpack:blank_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_change_sleeping_bag",
+  "rarity": "bronze",
+  "label": "Changer la couleur du sac de couchage",
+  "description": "Posez le sac à dos au sol et faites Maj + clic droit dessus avec un autre sac de couchage pour l'échanger",
+  "adv": "travelersbackpack:change_sleeping_bag",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_custom_backpack",
+  "rarity": "bronze",
+  "label": "Sacs à dos personnalisés",
+  "description": "Fabriquez un sac à dos personnalisé",
+  "adv": "travelersbackpack:custom_backpack",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_diamond_upgrade",
+  "rarity": "bronze",
+  "label": "Amélioration Diamant",
+  "description": "Combinez du cuir, l'amélioration Diamant et un sac Or sur une table de forge",
+  "adv": "travelersbackpack:diamond_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_dye_backpack",
+  "rarity": "bronze",
+  "label": "Teignez votre sac à dos !",
+  "description": "Combinez un sac standard avec des teintures sur un établi",
+  "adv": "travelersbackpack:dye_backpack",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_functionality_upgrade",
+  "rarity": "bronze",
+  "label": "Plus de fonctions",
+  "description": "Fabriquez une amélioration de fonction et placez-la dans l'emplacement à droite du sac à dos",
+  "adv": "travelersbackpack:functionality_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_gold_upgrade",
+  "rarity": "bronze",
+  "label": "Amélioration Or",
+  "description": "Combinez du cuir, l'amélioration Or et un sac Fer sur une table de forge",
+  "adv": "travelersbackpack:gold_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose",
+  "rarity": "bronze",
+  "label": "Fabriquer et utiliser le tuyau",
+  "description": "Équipez le sac pour utiliser le tuyau. Maintenez Z (par défaut) avec le tuyau en main pour changer de mode et de réservoir",
+  "adv": "travelersbackpack:hose",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose_drink",
+  "rarity": "bronze",
+  "label": "Mode boire",
+  "description": "Buvez de l'eau ou de la lave",
+  "adv": "travelersbackpack:hose_drink",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose_drink_potion",
+  "rarity": "bronze",
+  "label": "Boire des potions",
+  "description": "Buvez une potion",
+  "adv": "travelersbackpack:hose_drink_potion",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose_spill",
+  "rarity": "bronze",
+  "label": "Mode déverser",
+  "description": "Déversez un fluide dans le monde",
+  "adv": "travelersbackpack:hose_spill",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose_spill_potion",
+  "rarity": "bronze",
+  "label": "Déverser des potions",
+  "description": "Remplissez les réservoirs avec des potions persistantes ou jetables et lancez-les avec le tuyau",
+  "adv": "travelersbackpack:hose_spill_potion",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_hose_suck",
+  "rarity": "bronze",
+  "label": "Mode aspirer",
+  "description": "Aspirez un fluide du monde",
+  "adv": "travelersbackpack:hose_suck",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_iron_upgrade",
+  "rarity": "bronze",
+  "label": "Amélioration Fer",
+  "description": "Combinez du cuir, l'amélioration Fer et un sac Cuir sur une table de forge",
+  "adv": "travelersbackpack:iron_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_netherite_upgrade",
+  "rarity": "bronze",
+  "label": "Amélioration Netherite",
+  "description": "Combinez du cuir, l'amélioration Netherite et un sac Diamant sur une table de forge",
+  "adv": "travelersbackpack:netherite_upgrade",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_revert_custom_backpack",
+  "rarity": "bronze",
+  "label": "J'ai trouvé mieux !",
+  "description": "Posez le sac personnalisé au sol et faites Maj + clic droit avec des cisailles pour le remettre en sac standard",
+  "adv": "travelersbackpack:revert_custom_backpack",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_sleeping_bag",
+  "rarity": "bronze",
+  "label": "Pour bien commencer",
+  "description": "Fabriquez votre premier sac de couchage, nécessaire à la recette du sac de base",
+  "adv": "travelersbackpack:sleeping_bag",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_standard",
+  "rarity": "bronze",
+  "label": "Fabriquer le sac de base",
+  "description": "Obtenez le sac à dos de voyageur standard. Équipez-le dans l'emplacement du dos",
+  "adv": "travelersbackpack:standard",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_tool_slots",
+  "rarity": "bronze",
+  "label": "Changer d'outils",
+  "description": "Placez des outils dans les emplacements d'outils, puis maintenez Z (par défaut) pour les échanger avec l'outil en main",
+  "adv": "travelersbackpack:tool_slots",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_undye_backpack",
+  "rarity": "bronze",
+  "label": "Vous n'aimez pas la couleur ?",
+  "description": "Faites un clic droit avec le sac en main sur un chaudron d'eau pour retirer la teinture",
+  "adv": "travelersbackpack:undye_backpack",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_travelersbackpack_use_sleeping_bag",
+  "rarity": "bronze",
+  "label": "L'heure de dormir",
+  "description": "Utilisez le sac de couchage avec le bouton de l'écran du sac équipé (bouton « … » s'il n'apparaît pas)",
+  "adv": "travelersbackpack:use_sleeping_bag",
+  "mod": "Traveler's Backpack"
+ },
+ {
+  "key": "kbA_warden_dimensions_dimenssion_warden",
+  "rarity": "bronze",
+  "label": "Dimension du Warden",
+  "description": "Vous avez atteint la dimension du Warden, bravo !",
+  "adv": "warden_dimensions:dimenssion_warden",
+  "mod": "Warden Dimensions"
+ }
+]

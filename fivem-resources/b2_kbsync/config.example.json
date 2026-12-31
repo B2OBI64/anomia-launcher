@@ -1,0 +1,10 @@
+{
+  "mode": "sftp",
+  "host": "A_REMPLIR (adresse FTP/SFTP du serveur Minecraft)",
+  "port": 22,
+  "user": "A_REMPLIR",
+  "password": "A_REMPLIR",
+  "worldDir": "/world",
+  "usercachePath": "/usercache.json",
+  "intervalMinutes": 3
+}

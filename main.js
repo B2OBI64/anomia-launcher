@@ -396,8 +396,10 @@ function saveDiscordProfile(profile) {
 // Gardé chiffré sur le disque (DPAPI de Windows via safeStorage) et jamais envoyé ailleurs.
 let discordToken = null;
 const discordTokenPath = () => path.join(app.getPath("userData"), "discord-token.bin");
+let discordTokenDead = false; // le serveur a répondu « jeton expiré » : on arrête d'insister jusqu'à la reconnexion
 function persistDiscordToken(token) {
   discordToken = token || null;
+  discordTokenDead = false;
   try {
     if (!token) { fs.unlinkSync(discordTokenPath()); return; }
     if (safeStorage && safeStorage.isEncryptionAvailable()) fs.writeFileSync(discordTokenPath(), safeStorage.encryptString(token));
@@ -1117,6 +1119,7 @@ let cachedStaffScopes = { anomia: false, kb: false };
 let cachedStaffCode = null; // code staff (admin ou modo), en mémoire uniquement
 
 function staffRequest(urlPath, code, jsonBody) {
+  if (code === "discord" && discordTokenDead) return Promise.resolve({ status: 401, body: { reason: "token_expired" } });
   return new Promise((resolve, reject) => {
     const url = new URL(urlPath, config.server.staffPanelUrl);
     const headers = { "User-Agent": "B2Launcher/1.0" };
@@ -1128,7 +1131,11 @@ function staffRequest(urlPath, code, jsonBody) {
       let data = "";
       res.on("data", (c) => (data += c));
       res.on("end", () => {
-        try { resolve({ status: res.statusCode, body: JSON.parse(data) }); } catch (e) { reject(e); }
+        try {
+          const body = JSON.parse(data);
+          if (code === "discord" && body && body.reason === "token_expired") discordTokenDead = true;
+          resolve({ status: res.statusCode, body });
+        } catch (e) { reject(e); }
       });
     });
     req.on("timeout", () => req.destroy(new Error("timeout")));
@@ -1379,6 +1386,34 @@ ipcMain.handle("kbAch:getSelf", async () => {
   const playSec = Math.max(kbPlaytime().total || 0, remote ? Math.round((remote.playTicks || 0) / 20) : 0);
   return { list: kbDefs(), unlocked: kbAchCompute(remote ? remote.adv : [], playSec), playSec, linked: Boolean(prof && prof.id), hasServerData: Boolean(remote) };
 });
+// Synchronisation des succès Minecraft : toutes les 3 min (et au démarrage), on compare avec ce que le launcher connaît déjà
+// et on annonce les nouveaux (toast « Succès débloqué »). La toute première synchro est silencieuse (pas de rafale d'annonces).
+let kbSyncRunning = false;
+async function syncKbAchievements() {
+  if (kbSyncRunning) return;
+  kbSyncRunning = true;
+  try {
+    const prof = loadSettings().kbProfile;
+    if (!prof || !prof.id) return;
+    const remote = await kbRemoteStats("uuid=" + encodeURIComponent(prof.id));
+    if (!remote) return;
+    const playSec = Math.max(kbPlaytime().total || 0, Math.round((remote.playTicks || 0) / 20));
+    const now = kbAchCompute(remote.adv, playSec);
+    const nowKeys = Object.keys(now);
+    const seenRaw = loadSettings().kbAchSeen;
+    if (!Array.isArray(seenRaw)) { saveSettings({ kbAchSeen: nowKeys }); return; }
+    const seen = new Set(seenRaw);
+    const fresh = nowKeys.filter((k) => !seen.has(k));
+    if (!fresh.length) return;
+    saveSettings({ kbAchSeen: [...new Set([...seenRaw, ...fresh])] });
+    const defs = kbDefs().filter((d) => fresh.includes(d.key));
+    if (defs.length && mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send("launcherAch:new", defs);
+  } catch { /* hors ligne : on réessaiera */ }
+  finally { kbSyncRunning = false; }
+}
+ipcMain.handle("kbAch:sync", () => syncKbAchievements());
+setTimeout(syncKbAchievements, 20000);
+setInterval(syncKbAchievements, 3 * 60 * 1000);
 // Fiche d'un autre joueur (visible par tout le monde)
 ipcMain.handle("player:getProfile", async (e, server, name) => {
   name = String(name || "").slice(0, 32);
@@ -1452,7 +1487,7 @@ ipcMain.handle("health:launcher", async () => {
   };
 });
 
-ipcMain.handle("launcherAch:state", () => ({ list: launcherDefs(), unlocked: getLauncherAch().unlocked }));
+ipcMain.handle("launcherAch:state", () => ({ list: launcherDefs(), unlocked: getLauncherAch().unlocked, eggs: getLauncherAch().eggs }));
 
 ipcMain.handle("achievements:getTitlePriority", () => (LA.exclusiveTitles || []).concat(config.achievements.titlePriority || []));
 
@@ -1590,6 +1625,7 @@ ipcMain.handle("network:isOnline", () => { try { return electronNet.isOnline(); 
 // Jeu en cours (« Tu joues à Anomia depuis 2 h 14 »)
 // ============================================================
 let gameSince = null;
+let kbJavaChild = null; // Minecraft lancé par le launcher (sert à savoir si le joueur est en jeu)
 async function pollGameState() {
   const running = await isFiveMRunning();
   if (running && !gameSince) gameSince = Date.now();
@@ -1780,9 +1816,19 @@ async function presenceState() {
 }
 async function sendPresence() {
   if (!discordToken) return;
-  try { const st = await presenceState(); await staffRequest(`friends/ping?s=${st}&inv=${loadSettings().friendsInvisible ? 1 : 0}`, "discord"); } catch { /* hors ligne */ }
+  try { const st = await presenceState(); await staffRequest(`friends/ping?s=${st}&inv=${loadSettings().friendsInvisible ? 1 : 0}&fo=${loadSettings().friendsOnly ? 1 : 0}`, "discord"); } catch { /* hors ligne */ }
 }
 app.whenReady().then(() => { setTimeout(sendPresence, 8000); setInterval(sendPresence, 60000); });
+// Pilotage OxygenServ (admin Discord) : le serveur staff détient la clé d'API, le launcher n'en connaît aucune
+ipcMain.handle("oxy:call", async (e, action, server, params) => {
+  if (!["status", "power", "command", "ws"].includes(action)) return { ok: false, error: "bad_action" };
+  params = params || {};
+  const qs = new URLSearchParams({ server: server === "kb" ? "kb" : "anomia" });
+  if (action === "power") qs.set("signal", String(params.signal || ""));
+  if (action === "command") qs.set("cmd", String(params.cmd || "").slice(0, 200));
+  try { const r = await staffRequest(`oxy/${action}?${qs.toString()}`, "discord"); return Object.assign({ http: r.status }, r.body || {}); }
+  catch { return { ok: false, error: "unreachable" }; }
+});
 ipcMain.handle("friends:call", async (e, action, params) => {
   if (!["list", "directory", "add", "accept", "decline", "cancel", "remove"].includes(action)) return { ok: false, error: "bad_action" };
   params = params || {};
@@ -1793,6 +1839,23 @@ ipcMain.handle("friends:call", async (e, action, params) => {
   catch { return { ok: false, status: 0, body: { error: "unreachable" } }; }
 });
 
+// ---- Récap annuel : données serveur (date de liaison, heures Anomia, classements, sondages) + heures KannibAventure ----
+ipcMain.handle("recap:get", async () => {
+  const out = { ok: false, since: 0, anomiaSec: 0, kbSec: 0, arcade: {}, polls: 0 };
+  try {
+    if (discordToken) {
+      const r = await staffRequest("recap/me", "discord");
+      if (r.status === 200 && r.body && r.body.ok) Object.assign(out, { ok: true, since: r.body.since || 0, anomiaSec: r.body.anomiaSec || 0, arcade: r.body.arcade || {}, polls: r.body.polls || 0 });
+    }
+  } catch { /* serveur éteint : on affiche ce que le launcher sait */ }
+  try {
+    const prof = loadSettings().kbProfile;
+    const remote = prof && prof.id ? await kbRemoteStats("uuid=" + encodeURIComponent(prof.id)) : null;
+    out.kbSec = Math.max(kbPlaytime().total || 0, remote ? Math.round((remote.playTicks || 0) / 20) : 0);
+  } catch { /* ignore */ }
+  return out;
+});
+
 // ---- Arcade : classement partagé (réservé aux abonnés, vérifié côté serveur) ----
 ipcMain.handle("arcade:call", async (e, action, game, score, level) => {
   if (!["scores", "submit"].includes(action) || !["qub3z", "galaxor"].includes(game)) return { ok: false, error: "bad_action" };
@@ -1800,6 +1863,44 @@ ipcMain.handle("arcade:call", async (e, action, game, score, level) => {
   if (action === "submit") { qs.set("score", String(Math.floor(Number(score) || 0))); qs.set("level", String(Math.floor(Number(level) || 1))); }
   try { const r = await staffRequest(`arcade/${action}?${qs.toString()}`, "discord"); return { ok: r.status === 200, status: r.status, body: r.body }; }
   catch { return { ok: false, status: 0, body: { error: "unreachable" } }; }
+});
+
+// ---- Kannibal Hôtel : profil, chambres et visites (vérifié côté serveur via le jeton Discord) ----
+// Tant que le serveur n'a pas ces routes, l'hôtel reste en mode local (voir src/hotel/hotel-backend.js).
+// L'hôtel ne donne des pièces que si le joueur n'est pas déjà en jeu (Anomia ou KannibAventure lancé depuis le launcher)
+ipcMain.handle("hotel:busy", async () => {
+  try { await pollGameState(); } catch { /* ignore */ }
+  return { busy: Boolean(gameSince) || Boolean(kbJavaChild && kbJavaChild.exitCode === null) };
+});
+ipcMain.handle("hotel:call", async (e, action, payload) => {
+  if (!["me", "save", "rooms", "room", "lounges", "lounge", "lounge_save", "lounge_delete", "sync"].includes(action)) return { ok: false, status: 0, error: "bad_action" };
+  try {
+    let r;
+    if (action === "save") {
+      const p = payload && typeof payload === "object" ? payload : {};
+      if (JSON.stringify(p).length > 60000) return { ok: false, status: 413 };
+      r = await staffRequest("hotel/save", "discord", p);
+    } else if (action === "sync") {
+      const p = payload && typeof payload === "object" ? payload : {};
+      if (JSON.stringify(p).length > 4000) return { ok: false, status: 413 };
+      r = await staffRequest("hotel/sync", "discord", p);
+    } else if (action === "lounge_save") {
+      // Salons publics : le serveur doit vérifier que le compte est admin (le client n'est pas fiable)
+      const p = payload && typeof payload === "object" ? payload : {};
+      if (JSON.stringify(p).length > 60000) return { ok: false, status: 413 };
+      r = await staffRequest("hotel/lounge/save", "discord", p);
+    } else if (action === "lounge_delete") {
+      const id = String((payload && payload.id) || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+      r = await staffRequest("hotel/lounge/delete", "discord", { id });
+    } else if (action === "lounge") {
+      const id = String((payload && payload.id) || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+      r = await staffRequest(`hotel/lounge?id=${encodeURIComponent(id)}`, "discord");
+    } else if (action === "room") {
+      const id = String((payload && payload.id) || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+      r = await staffRequest(`hotel/room?id=${encodeURIComponent(id)}`, "discord");
+    } else r = await staffRequest(`hotel/${action}`, "discord"); // me, rooms, lounges
+    return { ok: r.status === 200, status: r.status, body: r.body };
+  } catch { return { ok: false, status: 0, body: { error: "unreachable" } }; }
 });
 
 // ---- Annonces importantes / journal de dev KB créés par les admins (corps JSON, vérifié côté serveur) ----
@@ -1847,7 +1948,7 @@ ipcMain.handle("sub:check", async () => {
   if (!discordToken) return { ok: false, sub: false };
   try {
     const r = await staffRequest("subcheck", "discord");
-    return { ok: r.status === 200, sub: !!(r.body && r.body.sub) };
+    return { ok: r.status === 200, sub: !!(r.body && r.body.sub), months: Math.max(0, Math.min(240, Math.floor(Number(r.body && r.body.months) || 0))) }; // months : mois consécutifs (fourni par le serveur)
   } catch { return { ok: false, sub: false, offline: true }; }
 });
 
@@ -2170,6 +2271,7 @@ ipcMain.handle("kb:launchDirect", async () => {
     const { spawn } = require("child_process");
     const out = fs.openSync(logFile, "a");
     const child = spawn(java, plan.args, { cwd: gameDir, detached: true, stdio: ["ignore", out, out] });
+    kbJavaChild = child; child.on("exit", () => { if (kbJavaChild === child) kbJavaChild = null; });
     const early = await new Promise((resolve) => {
       const t = setTimeout(() => resolve(null), 8000);
       child.on("error", (e) => { clearTimeout(t); resolve("Impossible de lancer Java : " + e.message); });
@@ -2190,7 +2292,7 @@ ipcMain.handle("kb:forgetMicrosoft", () => { try { fs.unlinkSync(msTokenPath());
 ipcMain.on("app:relaunch", () => { app.relaunch(); app.exit(0); });
 
 // Sauvegarde / restauration des réglages (liste blanche : aucun jeton, aucun identifiant)
-const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "perfMode", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "profileBanner", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible"];
+const BACKUP_KEYS = ["theme", "mode", "accentColor", "customAccent", "animatedBg", "perfMode", "uiStyle", "autoPause", "autoPauseMin", "hideOffline", "streamerMode", "kbMemoryGb", "serverOrder", "homeLayout", "notifs", "unlockedThemes", "btnAnim", "btnShape", "unlockedShapes", "profileStyle", "profileBanner", "chosenTitle", "profileShowcase", "launcherAch", "friendsInvisible", "friendsOnly"];
 const BACKUP_THEMES = ["default", "neon", "minecraft", "retro", "gold", "matrix", "b2logo", "anomia", "cubic", "noel", "ggpadur", "vice"];
 ipcMain.handle("settings:backupExport", async () => {
   try {
@@ -2215,7 +2317,11 @@ ipcMain.handle("settings:backupImport", async () => {
     for (const k of BACKUP_KEYS) if (data.settings[k] !== undefined) patch[k] = data.settings[k];
     if (patch.theme && !BACKUP_THEMES.includes(patch.theme) && patch.theme !== "subman") delete patch.theme;
     if (Array.isArray(patch.unlockedThemes)) patch.unlockedThemes = patch.unlockedThemes.filter((t) => BACKUP_THEMES.includes(t));
-    if (patch.btnAnim && !["none", "neon", "shine"].includes(patch.btnAnim)) delete patch.btnAnim;
+    if (patch.btnAnim && !["none", "neon", "float", "shine", "pulse", "bounce", "wave", "glitch", "aurora"].includes(patch.btnAnim)) delete patch.btnAnim;
+    if (patch.btnShape && !["classic", "cubic", "round", "squircle", "hex", "bevel", "pixel", "leaf", "vice", "crystal"].includes(patch.btnShape)) delete patch.btnShape;
+    if (Array.isArray(patch.unlockedShapes)) patch.unlockedShapes = patch.unlockedShapes.filter((t) => ["crystal"].includes(t));
+    else delete patch.unlockedShapes;
+    if (patch.profileStyle && !["classic", "minimal", "wide"].includes(patch.profileStyle)) delete patch.profileStyle;
     if (patch.homeLayout && !(patch.homeLayout && Array.isArray(patch.homeLayout.items))) delete patch.homeLayout;
     saveSettings(patch);
     return { ok: true, count: Object.keys(patch).length };

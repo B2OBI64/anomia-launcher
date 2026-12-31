@@ -1,0 +1,34 @@
+b2_kbsync - succes Minecraft 24h/24 (sans PC allume)
+=====================================================
+
+Cette ressource tourne sur le serveur FiveM. Toutes les 3 minutes elle se connecte en SFTP (ou FTP)
+au serveur Minecraft KannibAventure, lit les avancements des joueurs et les donne a b2_staffpanel.
+Le launcher les recupere ensuite tout seul. Le PC n'a plus besoin d'etre allume.
+
+INSTALLATION
+1. Remplace server/main.lua de b2_staffpanel par la nouvelle version (fournie avec ce zip),
+   puis envoie le dossier b2_kbsync (avec son dossier node_modules) dans resources/ du serveur FiveM.
+2. Dans le dossier b2_kbsync, copie config.example.json en config.json et remplis-le :
+     mode      : "sftp" (port 22 ou celui du panel) ou "ftp" (port 21)
+     host, port, user, password : identifiants du serveur Minecraft (panel OxygenServ)
+     worldDir  : dossier du monde, "/world"
+     intervalMinutes : 3
+   Ce fichier reste sur le serveur FiveM. Ne l'envoie a personne et ne le mets pas sur GitHub.
+3. Dans server.cfg, APRES la ligne "ensure b2_staffpanel", ajoute :
+     ensure b2_kbsync
+4. Redemarre le serveur FiveM (restart complet, car b2_staffpanel a change).
+5. Dans la console txAdmin, tu dois voir :
+     [b2_staffpanel] Pret (version 2.1.0 : kbach, kbpush, kbIngest, kick, amis) ...
+     [b2_kbsync] Pret : synchro des succes Minecraft toutes les 3 min ...
+     [b2_kbsync] OK : N joueur(s) synchronise(s)      (apres environ 15 secondes)
+   Pour forcer une synchro a la main : tape  kbsync  dans la console.
+
+SI CA NE MARCHE PAS
+- "Echec : ... identifiants refuses"      -> user ou password faux dans config.json.
+- "Aucun joueur trouve ... Contenu de ..." -> corrige worldDir avec un nom de la liste affichee.
+- "b2_staffpanel n'est pas demarre"        -> mets ensure b2_staffpanel avant ensure b2_kbsync.
+- La ressource ne demarre pas / "node_version" inconnu -> les artefacts du serveur FiveM sont trop anciens
+  (Node 22 requis) : mets-les a jour depuis txAdmin.
+
+Une fois b2_kbsync en route, arrete LANCER-EN-CONTINU.bat sur ton PC (inutile).
+Pense a changer le mot de passe SFTP si tu l'as deja partage quelque part.

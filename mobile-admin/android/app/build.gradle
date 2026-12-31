@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'fr.kannibal.admin'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'fr.kannibal.admin'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '1.1.0'
+    }
+
+    // Clé de signature fixe : les mises à jour s'installent par-dessus l'ancienne version.
+    // (La sécurité de l'appli repose sur le rôle Discord vérifié par le serveur, pas sur cette clé.)
+    signingConfigs {
+        admin {
+            storeFile file('admin.keystore')
+            storePassword 'kannibal-admin'
+            keyAlias 'admin'
+            keyPassword 'kannibal-admin'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.admin
+        }
+        debug {
+            signingConfig signingConfigs.admin
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // L'interface web (mobile-admin/assets/www) est embarquée telle quelle dans l'APK
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../assets']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

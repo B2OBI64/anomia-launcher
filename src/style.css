@@ -2225,7 +2225,7 @@ body.hide-offline .streamer-card.known:not(.live){display:none}
 /* Thèmes (sombre uniquement) */
 html[data-theme="neon"]:not([data-mode="light"]){--bg:#04070f;--panel-solid:#08111f}
 html[data-theme="minecraft"]:not([data-mode="light"]){--bg:#0b110b;--panel-solid:#121c12}
-html[data-theme="minecraft"] .glass,html[data-theme="minecraft"] .server-btn,html[data-theme="minecraft"] button{border-radius:2px}
+html[data-theme="minecraft"] .glass,html[data-theme="minecraft"][data-btnshape="classic"] .server-btn,html[data-theme="minecraft"][data-btnshape="classic"] button{border-radius:2px}
 html[data-theme="retro"]:not([data-mode="light"]){--bg:#120b04;--panel-solid:#1d1208}
 html[data-theme="retro"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
 html[data-theme="gold"]:not([data-mode="light"]){--bg:#0d0a03;--panel-solid:#1a1405}
@@ -2296,7 +2296,9 @@ html[data-theme="anomia"]:not([data-mode="light"]){--bg:#04100f;--panel-solid:#0
 html[data-theme="cubic"]:not([data-mode="light"]){--bg:#0c0805;--panel-solid:#1a110a}
 html[data-theme="cubic"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'><path d='M28 2 54 17v30L28 62 2 47V17z' fill='none' stroke='%23f97316' stroke-opacity='.10'/><path d='M28 32 54 17M28 32 2 17M28 32v30' fill='none' stroke='%23f97316' stroke-opacity='.10'/></svg>")}
-html[data-theme="cubic"] *{border-radius:0!important}
+/* 2.1.0 : le thème ne force plus la forme des boutons (réglage séparé) : carré partout seulement avec la forme « Classique » */
+html[data-theme="cubic"] :not(.server-btn):not(.btn):not(.btn-primary):not(.btn-connect):not(.btn-copy):not(.hub-cta):not(.twitch-secondary):not(.ah-secondary):not(.partner-btn):not(.server-logo img){border-radius:0!important}
+html[data-theme="cubic"][data-btnshape="classic"] *{border-radius:0!important}
 .creeper-boom{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-size:120px;pointer-events:none;animation:boom 1.6s ease-out forwards}
 @keyframes boom{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
 .shake{animation:shk .5s linear 2}
@@ -2310,7 +2312,8 @@ html[data-theme="noel"] .server-btn.active,html[data-theme="noel"] .tab-item.act
 
 /* Noël v2 : fond gris, neige, boutons rouges, tout carré */
 html[data-theme="noel"]:not([data-mode="light"]){--bg:#1b1c1f;--bg-elevated:#232529;--panel:rgba(38,40,44,.9);--panel-solid:#26282c;--border:rgba(255,255,255,.12);--border-strong:rgba(239,68,68,.55)}
-html[data-theme="noel"] *{border-radius:0!important}
+html[data-theme="noel"] :not(.server-btn):not(.btn):not(.btn-primary):not(.btn-connect):not(.btn-copy):not(.hub-cta):not(.twitch-secondary):not(.ah-secondary):not(.partner-btn):not(.server-logo img){border-radius:0!important}
+html[data-theme="noel"][data-btnshape="classic"] *{border-radius:0!important}
 html[data-theme="noel"] .btn-copy,
 html[data-theme="noel"] .ah-secondary,
 html[data-theme="noel"] .twitch-secondary,
@@ -2852,43 +2855,43 @@ html[data-theme="vice"]:not([data-mode="light"]) body::after {
     linear-gradient(180deg, rgba(26, 11, 46, .72) 0%, rgba(26, 11, 46, .80) 55%, rgba(38, 12, 52, .88) 100%);
 }
 /* boutons de la barre : accueil, événements, amis, musique (chacun sa couleur néon) */
-html[data-theme="vice"] .server-btn[data-server="hub"] { --server-color: #ff4fa3; }
-html[data-theme="vice"] .server-btn[data-server="events"] { --server-color: #ffb36b; }
-html[data-theme="vice"] .server-btn[data-server="friends"] { --server-color: #35e0d0; }
-html[data-theme="vice"] .server-btn[data-server="music"],
-html[data-theme="vice"] .server-btn[data-server="games"] { --server-color: #b57bff; }
-html[data-theme="vice"] .server-btn[data-server="hub"],
-html[data-theme="vice"] .server-btn[data-server="events"],
-html[data-theme="vice"] .server-btn[data-server="friends"],
-html[data-theme="vice"] .server-btn[data-server="music"],
-html[data-theme="vice"] .server-btn[data-server="games"] {
+html[data-btnshape="vice"] .server-btn[data-server="hub"] { --server-color: #ff4fa3; }
+html[data-btnshape="vice"] .server-btn[data-server="events"] { --server-color: #ffb36b; }
+html[data-btnshape="vice"] .server-btn[data-server="friends"] { --server-color: #35e0d0; }
+html[data-btnshape="vice"] .server-btn[data-server="music"],
+html[data-btnshape="vice"] .server-btn[data-server="games"] { --server-color: #b57bff; }
+html[data-btnshape="vice"] .server-btn[data-server="hub"],
+html[data-btnshape="vice"] .server-btn[data-server="events"],
+html[data-btnshape="vice"] .server-btn[data-server="friends"],
+html[data-btnshape="vice"] .server-btn[data-server="music"],
+html[data-btnshape="vice"] .server-btn[data-server="games"] {
   color: var(--server-color);
   background: linear-gradient(160deg, color-mix(in srgb, var(--server-color) 26%, transparent), rgba(20, 6, 36, .55));
   border: 1.5px solid color-mix(in srgb, var(--server-color) 70%, transparent);
   border-radius: 16px 6px 16px 6px;
   box-shadow: 0 0 12px color-mix(in srgb, var(--server-color) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18);
 }
-html[data-theme="vice"] .server-btn[data-server="hub"] svg,
-html[data-theme="vice"] .server-btn[data-server="events"] svg,
-html[data-theme="vice"] .server-btn[data-server="friends"] svg,
-html[data-theme="vice"] .server-btn[data-server="music"] svg,
-html[data-theme="vice"] .server-btn[data-server="games"] svg { filter: drop-shadow(0 0 5px var(--server-color)); }
-html[data-theme="vice"] .server-btn[data-server="hub"]:hover,
-html[data-theme="vice"] .server-btn[data-server="events"]:hover,
-html[data-theme="vice"] .server-btn[data-server="friends"]:hover,
-html[data-theme="vice"] .server-btn[data-server="music"]:hover,
-html[data-theme="vice"] .server-btn[data-server="games"]:hover { color: #fff; box-shadow: 0 0 20px color-mix(in srgb, var(--server-color) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
-html[data-theme="vice"] .server-btn.active[data-server="hub"],
-html[data-theme="vice"] .server-btn.active[data-server="events"],
-html[data-theme="vice"] .server-btn.active[data-server="friends"],
-html[data-theme="vice"] .server-btn.active[data-server="music"],
-html[data-theme="vice"] .server-btn.active[data-server="games"] {
+html[data-btnshape="vice"] .server-btn[data-server="hub"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="events"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="friends"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="music"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="games"] svg { filter: drop-shadow(0 0 5px var(--server-color)); }
+html[data-btnshape="vice"] .server-btn[data-server="hub"]:hover,
+html[data-btnshape="vice"] .server-btn[data-server="events"]:hover,
+html[data-btnshape="vice"] .server-btn[data-server="friends"]:hover,
+html[data-btnshape="vice"] .server-btn[data-server="music"]:hover,
+html[data-btnshape="vice"] .server-btn[data-server="games"]:hover { color: #fff; box-shadow: 0 0 20px color-mix(in srgb, var(--server-color) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
+html[data-btnshape="vice"] .server-btn.active[data-server="hub"],
+html[data-btnshape="vice"] .server-btn.active[data-server="events"],
+html[data-btnshape="vice"] .server-btn.active[data-server="friends"],
+html[data-btnshape="vice"] .server-btn.active[data-server="music"],
+html[data-btnshape="vice"] .server-btn.active[data-server="games"] {
   color: #1a0b2e;
   background: linear-gradient(160deg, var(--server-color), color-mix(in srgb, var(--server-color) 55%, #ff8a4f));
   box-shadow: 0 0 26px color-mix(in srgb, var(--server-color) 70%, transparent);
 }
-html[data-theme="vice"] .server-btn.active svg { filter: none; }
-html[data-theme="vice"] .server-btn.active::after { background: linear-gradient(90deg, #ff4fa3, #ffb36b, #35e0d0); height: 3px; }
+html[data-btnshape="vice"] .server-btn.active svg { filter: none; }
+html[data-btnshape="vice"] .server-btn.active::after { background: linear-gradient(90deg, #ff4fa3, #ffb36b, #35e0d0); height: 3px; }
 /* le reste du launcher aux couleurs de l'image */
 html[data-theme="vice"] .view-title { background: linear-gradient(90deg, #ff6fa8, #ffb36b 55%, #35e0d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html[data-theme="vice"] .section-eyebrow { color: #35e0d0; }
@@ -2897,16 +2900,16 @@ html[data-theme="vice"] .tab-item.active { color: #fff; text-shadow: 0 0 10px rg
 html[data-theme="vice"] .server-sep { background: linear-gradient(180deg, #ff4fa3, #35e0d0); }
 
 /* Vice City : boutons de la barre en dégradé jaune / violet (sens inversé un sur deux) */
-html[data-theme="vice"] .server-btn[data-server="hub"],
-html[data-theme="vice"] .server-btn[data-server="friends"] { --g1: #ffd23f; --g2: #9b4dff; }
-html[data-theme="vice"] .server-btn[data-server="events"],
-html[data-theme="vice"] .server-btn[data-server="music"],
-html[data-theme="vice"] .server-btn[data-server="games"] { --g1: #9b4dff; --g2: #ffd23f; }
-html[data-theme="vice"] .server-btn[data-server="hub"],
-html[data-theme="vice"] .server-btn[data-server="events"],
-html[data-theme="vice"] .server-btn[data-server="friends"],
-html[data-theme="vice"] .server-btn[data-server="music"],
-html[data-theme="vice"] .server-btn[data-server="games"] {
+html[data-btnshape="vice"] .server-btn[data-server="hub"],
+html[data-btnshape="vice"] .server-btn[data-server="friends"] { --g1: #ffd23f; --g2: #9b4dff; }
+html[data-btnshape="vice"] .server-btn[data-server="events"],
+html[data-btnshape="vice"] .server-btn[data-server="music"],
+html[data-btnshape="vice"] .server-btn[data-server="games"] { --g1: #9b4dff; --g2: #ffd23f; }
+html[data-btnshape="vice"] .server-btn[data-server="hub"],
+html[data-btnshape="vice"] .server-btn[data-server="events"],
+html[data-btnshape="vice"] .server-btn[data-server="friends"],
+html[data-btnshape="vice"] .server-btn[data-server="music"],
+html[data-btnshape="vice"] .server-btn[data-server="games"] {
   color: #fff;
   border: 2px solid transparent;
   background:
@@ -2914,26 +2917,26 @@ html[data-theme="vice"] .server-btn[data-server="games"] {
     linear-gradient(135deg, var(--g1), var(--g2)) border-box;
   box-shadow: 0 0 14px color-mix(in srgb, var(--g1) 35%, transparent), 0 0 14px color-mix(in srgb, var(--g2) 30%, transparent);
 }
-html[data-theme="vice"] .server-btn[data-server="hub"] svg,
-html[data-theme="vice"] .server-btn[data-server="events"] svg,
-html[data-theme="vice"] .server-btn[data-server="friends"] svg,
-html[data-theme="vice"] .server-btn[data-server="music"] svg,
-html[data-theme="vice"] .server-btn[data-server="games"] svg { filter: drop-shadow(0 0 5px var(--g1)); }
-html[data-theme="vice"] .server-btn.active[data-server="hub"],
-html[data-theme="vice"] .server-btn.active[data-server="events"],
-html[data-theme="vice"] .server-btn.active[data-server="friends"],
-html[data-theme="vice"] .server-btn.active[data-server="music"],
-html[data-theme="vice"] .server-btn.active[data-server="games"] {
+html[data-btnshape="vice"] .server-btn[data-server="hub"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="events"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="friends"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="music"] svg,
+html[data-btnshape="vice"] .server-btn[data-server="games"] svg { filter: drop-shadow(0 0 5px var(--g1)); }
+html[data-btnshape="vice"] .server-btn.active[data-server="hub"],
+html[data-btnshape="vice"] .server-btn.active[data-server="events"],
+html[data-btnshape="vice"] .server-btn.active[data-server="friends"],
+html[data-btnshape="vice"] .server-btn.active[data-server="music"],
+html[data-btnshape="vice"] .server-btn.active[data-server="games"] {
   color: #1a0b2e;
   background: linear-gradient(135deg, var(--g1), var(--g2)) border-box;
   box-shadow: 0 0 26px color-mix(in srgb, var(--g1) 55%, transparent), 0 0 22px color-mix(in srgb, var(--g2) 55%, transparent);
 }
-html[data-theme="vice"] .server-btn.active[data-server="hub"] svg,
-html[data-theme="vice"] .server-btn.active[data-server="events"] svg,
-html[data-theme="vice"] .server-btn.active[data-server="friends"] svg,
-html[data-theme="vice"] .server-btn.active[data-server="music"] svg,
-html[data-theme="vice"] .server-btn.active[data-server="games"] svg { filter: none; color: #fff; }
-html[data-theme="vice"] .server-btn.active::after { background: linear-gradient(90deg, #ffd23f, #9b4dff); }
+html[data-btnshape="vice"] .server-btn.active[data-server="hub"] svg,
+html[data-btnshape="vice"] .server-btn.active[data-server="events"] svg,
+html[data-btnshape="vice"] .server-btn.active[data-server="friends"] svg,
+html[data-btnshape="vice"] .server-btn.active[data-server="music"] svg,
+html[data-btnshape="vice"] .server-btn.active[data-server="games"] svg { filter: none; color: #fff; }
+html[data-btnshape="vice"] .server-btn.active::after { background: linear-gradient(90deg, #ffd23f, #9b4dff); }
 
 /* ---- Animations de survol des boutons (avantage abonné) ---- */
 .sub-perk { margin-left: 8px; font-size: 11px; letter-spacing: .04em; color: var(--amber, #f2b84b); }
@@ -2954,9 +2957,6 @@ html[data-btnanim="shine"] .server-btn:not(.server-logo):hover::before { opacity
 @keyframes btnShine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
 html[data-btnanim="shine"] .server-logo:hover img { animation: logoShine 1s ease-in-out infinite; }
 @keyframes logoShine { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35) drop-shadow(0 0 8px rgba(255, 255, 255, .7)); } }
-@media (prefers-reduced-motion: reduce) {
-  html[data-btnanim] .server-btn:hover, html[data-btnanim] .server-btn:hover::before, html[data-btnanim] .server-logo:hover img { animation: none !important; }
-}
 
 /* ---- Profil 2.0.8 : style « carte joueur » ---- */
 .profile-panel { width: 380px; padding: 0; overflow-x: hidden; }
@@ -3103,3 +3103,420 @@ html.perf-lite *, html.perf-lite *::before, html.perf-lite *::after {
 }
 html.perf-lite .hub-slide, html.perf-lite .partner-slide { transition: none !important; }
 html.perf-lite [class*="glow"], html.perf-lite [class*="neon"] { filter: none !important; box-shadow: none !important; }
+
+/* =====================================================================
+   2.1.0 — Interface « Nocturne »
+   Active quand <html data-ui="nocturne"> (réglage Apparence). « classic » = ancienne interface.
+   ===================================================================== */
+html[data-ui="nocturne"] {
+  --nx-teal: #2dd4bf;
+  --nx-violet: #8b5cf6;
+  --nx-glass: linear-gradient(160deg, rgba(139,92,246,.14), rgba(255,255,255,.035) 55%, rgba(255,255,255,.02));
+  --nx-glass-border: rgba(167,139,250,.22);
+  --nx-radius: 18px;
+}
+html[data-ui="nocturne"] body {
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgba(139,92,246,.30), transparent 62%),
+    radial-gradient(800px 600px at 100% 108%, rgba(45,212,191,.22), transparent 60%),
+    #07050d;
+}
+/* Structure : barre latérale à gauche, onglets en haut, contenu à droite */
+html[data-ui="nocturne"] .app-shell {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "banner banner" "side tabs" "side main";
+}
+html[data-ui="nocturne"] .offline-banner { grid-area: banner; }
+html[data-ui="nocturne"] .topbar { display: contents; }
+html[data-ui="nocturne"] .ticker { display: none; }
+html[data-ui="nocturne"] .server-bar {
+  grid-area: side;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 18px 0;
+  background: linear-gradient(180deg, rgba(139,92,246,.10), rgba(255,255,255,.02));
+  border-right: 1px solid var(--nx-glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto; overflow-x: hidden;
+}
+html[data-ui="nocturne"] .server-sep { width: 32px; height: 1px; }
+html[data-ui="nocturne"] .server-btn { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.04); border-color: var(--nx-glass-border); }
+html[data-ui="nocturne"] .server-btn:hover { transform: translateX(2px); }
+html[data-ui="nocturne"] .server-btn.active {
+  background: color-mix(in srgb, var(--server-color, var(--nx-violet)) 18%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--server-color, var(--nx-violet)) 45%, transparent);
+}
+html[data-ui="nocturne"] .server-btn.active::after { left: -18px; right: auto; bottom: 14px; top: 14px; width: 3px; height: auto; }
+/* Actions (notifications, bloc-notes…) : en haut à droite, au niveau des onglets */
+html[data-ui="nocturne"] .topbar-right {
+  position: absolute; right: 16px; top: 0; height: 52px; z-index: 5; gap: 8px;
+}
+html[data-ui="nocturne"] .topbar-right .ext-link { border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--nx-glass-border); }
+html[data-ui="nocturne"] .partner-pill { display: none; }
+html[data-ui="nocturne"] .tabbar {
+  grid-area: tabs;
+  height: 52px;
+  padding: 0 380px 0 24px;
+  background: transparent;
+  border-bottom: 1px solid var(--nx-glass-border);
+}
+html[data-ui="nocturne"] .tabbar-server { color: var(--nx-teal); border-right-color: var(--nx-glass-border); }
+html[data-ui="nocturne"] .tab-item { font-family: var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; font-size: 14px; }
+html[data-ui="nocturne"] .tab-item.active { color: var(--nx-teal); }
+html[data-ui="nocturne"] .tab-item.active::after { background: var(--nx-teal); }
+html[data-ui="nocturne"] .content { grid-area: main; min-width: 0; min-height: 0; background: transparent; padding: 20px 24px; }
+/* Cartes vitrées */
+html[data-ui="nocturne"] .hub-layout .polls-panel,
+html[data-ui="nocturne"] .hub-layout .hub-slider,
+html[data-ui="nocturne"] .hub-layout .teaser-panel,
+html[data-ui="nocturne"] .hub-layout .twitch-panel,
+html[data-ui="nocturne"] .hub-layout .music-panel,
+html[data-ui="nocturne"] .hub-layout .partner-panel,
+html[data-ui="nocturne"] .hub-layout .streamer-rail,
+html[data-ui="nocturne"] .panel, html[data-ui="nocturne"] .card {
+  background: var(--nx-glass) !important;
+  border: 1px solid var(--nx-glass-border) !important;
+  border-radius: var(--nx-radius) !important;
+  clip-path: none !important;
+  box-shadow: 0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-ui="nocturne"] .hub-layout .twitch-panel { border-radius: var(--nx-radius) !important; }
+html[data-ui="nocturne"] .hub-layout .hub-slider { overflow: hidden; }
+/* Titres de cadres « // TITRE » en turquoise */
+html[data-ui="nocturne"] .panel-label, html[data-ui="nocturne"] .hub-kicker, html[data-ui="nocturne"] .polls-head, html[data-ui="nocturne"] .partner-head,
+html[data-ui="nocturne"] .twitch-kicker, html[data-ui="nocturne"] .rail-title { color: var(--nx-teal) !important; }
+/* Boutons principaux plus doux */
+html[data-ui="nocturne"] .btn-primary, html[data-ui="nocturne"] .btn { border-radius: 12px; clip-path: none; }
+/* Mode performance : on retire le verre dépoli (déjà géré), et la lueur du fond reste statique */
+html.perf-lite[data-ui="nocturne"] .server-bar { backdrop-filter: none; }
+
+/* ---- 2.1.0 : Kannibal Hôtel (iframe plein écran, même cadre que les mini-jeux) ---- */
+.arcade-card-art.hot { background: radial-gradient(circle at 50% 20%, #3b2a6b, #0a0714); color: #b9a2fb; text-shadow: 0 0 16px #8b5cf6; }
+.hotel-stage { flex: 1; min-height: 0; }
+.hotel-stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #07050d; }
+
+.arcade-card-art.hot { padding: 0; overflow: hidden; }
+.hotel-logo-card { width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; display: block; }
+
+
+/* ---- 2.1.0 : forme des boutons (réglage Apparence). Classique = interface d'origine. ---- */
+.shape-lock { margin-left: 4px; }
+#shape-chips .theme-chip.locked { opacity: .5; cursor: not-allowed; }
+html[data-btnshape="cubic"] .server-btn { border-radius: 3px; }
+html[data-btnshape="cubic"] .btn, html[data-btnshape="cubic"] .btn-primary, html[data-btnshape="cubic"] .btn-connect,
+html[data-btnshape="cubic"] .btn-copy, html[data-btnshape="cubic"] .ah-secondary { border-radius: 3px; clip-path: none; }
+html[data-btnshape="round"] .server-btn { border-radius: 50%; overflow: visible; }
+html[data-btnshape="round"] .server-logo img { border-radius: 50%; }
+html[data-btnshape="round"] .btn, html[data-btnshape="round"] .btn-primary, html[data-btnshape="round"] .btn-connect,
+html[data-btnshape="round"] .btn-copy, html[data-btnshape="round"] .ah-secondary { border-radius: 999px; clip-path: none; }
+html[data-btnshape="vice"] .btn, html[data-btnshape="vice"] .btn-primary, html[data-btnshape="vice"] .btn-connect,
+html[data-btnshape="vice"] .btn-copy, html[data-btnshape="vice"] .ah-secondary { border-radius: 14px 5px 14px 5px; clip-path: none; }
+/* Hôtel dans la barre : son logo remplit le bouton */
+.server-btn[data-server="hotel"] { overflow: hidden; --server-color: #8b5cf6; }
+.server-btn[data-server="hotel"] img { width: 100%; height: 100%; object-fit: cover; }
+html[data-btnshape="vice"] .server-btn[data-server="hotel"] { --g1: #ffd23f; --g2: #9b4dff; border: 2px solid transparent; border-radius: 16px 6px 16px 6px; background: linear-gradient(135deg, var(--g1), var(--g2)) border-box; box-shadow: 0 0 14px rgba(255,210,63,.35), 0 0 14px rgba(155,77,255,.3); }
+html[data-btnshape="vice"] .server-btn[data-server="hotel"] img { border-radius: 14px 4px 14px 4px; }
+
+/* ---- 2.1.0 : Nocturne, finitions (fond quadrillé, cartes vitrées partout, fenêtres, champs) ---- */
+html[data-ui="nocturne"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background-image: linear-gradient(rgba(167,139,250,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
+}
+html[data-ui="nocturne"] .app-shell { position: relative; z-index: 1; }
+html[data-ui="nocturne"] .view-title { font-size: 30px; letter-spacing: 1px; text-transform: uppercase; margin: 2px 0 18px; text-shadow: 0 0 28px rgba(139,92,246,.35); }
+html[data-ui="nocturne"] .view-kicker, html[data-ui="nocturne"] .hub-tag { color: var(--nx-teal); letter-spacing: 3px; }
+/* Cartes vitrées : actualités, amis, mini-jeux, lignes d'amis */
+html[data-ui="nocturne"] .news-card, html[data-ui="nocturne"] .arcade-card, html[data-ui="nocturne"] .fr-row,
+html[data-ui="nocturne"] .stat-box, html[data-ui="nocturne"] .set-card, html[data-ui="nocturne"] .opt-card {
+  background: var(--nx-glass); border: 1px solid var(--nx-glass-border); border-radius: 16px; clip-path: none;
+  box-shadow: 0 8px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+html[data-ui="nocturne"] .news-card:hover, html[data-ui="nocturne"] .arcade-card:hover {
+  transform: translateY(-2px); border-color: rgba(45,212,191,.45); box-shadow: 0 12px 34px rgba(0,0,0,.4), 0 0 26px rgba(45,212,191,.12);
+}
+/* Fenêtres (réglages, profil, modales) */
+html[data-ui="nocturne"] .modal-overlay { background: rgba(4,2,10,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html[data-ui="nocturne"] .modal-box, html[data-ui="nocturne"] .profile-panel {
+  background: linear-gradient(160deg, rgba(139,92,246,.16), rgba(14,10,26,.94) 55%); border: 1px solid var(--nx-glass-border);
+  border-radius: 22px; clip-path: none; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(139,92,246,.12);
+}
+html[data-ui="nocturne"] .modal-box h3 { font-family: var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; }
+html[data-ui="nocturne"] .set-nav button.active, html[data-ui="nocturne"] .set-nav .on { background: rgba(139,92,246,.22); border-color: var(--nx-glass-border); color: #fff; border-radius: 12px; }
+/* Champs et sélecteurs */
+html[data-ui="nocturne"] input[type="text"], html[data-ui="nocturne"] input[type="search"], html[data-ui="nocturne"] input[type="password"],
+html[data-ui="nocturne"] input:not([type]), html[data-ui="nocturne"] select, html[data-ui="nocturne"] textarea {
+  background: rgba(255,255,255,.04); border: 1px solid var(--nx-glass-border); border-radius: 12px; clip-path: none; color: var(--text);
+}
+html[data-ui="nocturne"] input:focus, html[data-ui="nocturne"] select:focus, html[data-ui="nocturne"] textarea:focus {
+  outline: none; border-color: var(--nx-teal); box-shadow: 0 0 0 3px rgba(45,212,191,.16);
+}
+html[data-ui="nocturne"] .btn-copy, html[data-ui="nocturne"] .twitch-secondary, html[data-ui="nocturne"] .partner-btn { border-radius: 12px; clip-path: none; border-color: var(--nx-glass-border); background: rgba(255,255,255,.04); }
+html[data-ui="nocturne"] .btn-copy:hover, html[data-ui="nocturne"] .twitch-secondary:hover { border-color: var(--nx-teal); color: #fff; box-shadow: 0 0 18px rgba(45,212,191,.18); }
+html[data-ui="nocturne"] .hub-cta, html[data-ui="nocturne"] .btn-connect { border-radius: 12px; clip-path: none; box-shadow: 0 8px 26px rgba(139,92,246,.35); }
+/* Barre de titre et défilement plus discrets */
+html[data-ui="nocturne"] .titlebar { background: linear-gradient(180deg, rgba(139,92,246,.10), transparent); border-bottom: 1px solid var(--nx-glass-border); }
+html[data-ui="nocturne"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-ui="nocturne"] ::-webkit-scrollbar-thumb { background: rgba(167,139,250,.28); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+html[data-ui="nocturne"] ::-webkit-scrollbar-thumb:hover { background: rgba(45,212,191,.5); background-clip: padding-box; }
+html.perf-lite[data-ui="nocturne"] body::after { display: none; }
+
+/* ---- 2.1.0 : Nocturne suit le thème, l'accent et le mode clair/sombre ----
+   --nx-a = couleur d'accent du joueur (posée par le JS sur --teal), --nx-b = couleur complémentaire propre à chaque thème. */
+html[data-ui="nocturne"] {
+  --nx-a: var(--teal);
+  --nx-b: oklch(from var(--teal) l c calc(h - 113));
+  --nx-violet: var(--nx-a);
+  --nx-teal: var(--nx-b);
+  --nx-glass: linear-gradient(160deg, color-mix(in srgb, var(--nx-a) 16%, transparent), rgba(255,255,255,.035) 55%, rgba(255,255,255,.02));
+  --nx-glass-border: color-mix(in srgb, var(--nx-a) 30%, transparent);
+  --nx-line: color-mix(in srgb, var(--nx-a) 9%, transparent);
+}
+html[data-ui="nocturne"][data-theme="default"] { --nx-b: #2dd4bf; }
+html[data-ui="nocturne"][data-theme="neon"] { --nx-b: #a78bfa; }
+html[data-ui="nocturne"][data-theme="minecraft"] { --nx-b: #fbbf24; }
+html[data-ui="nocturne"][data-theme="retro"] { --nx-b: #f87171; }
+html[data-ui="nocturne"][data-theme="gold"] { --nx-b: #fb923c; }
+html[data-ui="nocturne"][data-theme="matrix"] { --nx-b: #22d3ee; }
+html[data-ui="nocturne"][data-theme="b2logo"] { --nx-b: #2dd4bf; }
+html[data-ui="nocturne"][data-theme="anomia"] { --nx-b: #8b5cf6; }
+html[data-ui="nocturne"][data-theme="cubic"] { --nx-b: #fbbf24; }
+html[data-ui="nocturne"][data-theme="noel"] { --nx-b: #22c55e; }
+html[data-ui="nocturne"][data-theme="subman"] { --nx-b: #2dd4bf; }
+html[data-ui="nocturne"][data-theme="ggpadur"] { --nx-b: #22d3ee; }
+html[data-ui="nocturne"][data-theme="vice"] { --nx-b: #22d3ee; }
+
+html[data-ui="nocturne"] body {
+  background:
+    radial-gradient(900px 600px at 12% -8%, color-mix(in srgb, var(--nx-a) 30%, transparent), transparent 62%),
+    radial-gradient(800px 600px at 100% 108%, color-mix(in srgb, var(--nx-b) 22%, transparent), transparent 60%),
+    var(--bg);
+}
+html[data-ui="nocturne"] body::after { background-image: linear-gradient(var(--nx-line) 1px, transparent 1px), linear-gradient(90deg, var(--nx-line) 1px, transparent 1px); }
+html[data-ui="nocturne"] .server-bar { background: linear-gradient(180deg, color-mix(in srgb, var(--nx-a) 12%, transparent), rgba(255,255,255,.02)); }
+html[data-ui="nocturne"] .server-btn.active { background: color-mix(in srgb, var(--server-color, var(--nx-a)) 18%, transparent); }
+html[data-ui="nocturne"] .view-title { text-shadow: 0 0 28px color-mix(in srgb, var(--nx-a) 40%, transparent); }
+html[data-ui="nocturne"] .news-card:hover, html[data-ui="nocturne"] .arcade-card:hover { border-color: color-mix(in srgb, var(--nx-b) 55%, transparent); box-shadow: 0 12px 34px rgba(0,0,0,.35), 0 0 26px color-mix(in srgb, var(--nx-b) 16%, transparent); }
+html[data-ui="nocturne"] .modal-box, html[data-ui="nocturne"] .profile-panel {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--nx-a) 18%, var(--panel-solid)), var(--panel-solid) 58%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 60px color-mix(in srgb, var(--nx-a) 14%, transparent);
+}
+html[data-ui="nocturne"] .set-nav button.active, html[data-ui="nocturne"] .set-nav .on { background: color-mix(in srgb, var(--nx-a) 24%, transparent); }
+html[data-ui="nocturne"] input:focus, html[data-ui="nocturne"] select:focus, html[data-ui="nocturne"] textarea:focus { border-color: var(--nx-b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-b) 20%, transparent); }
+html[data-ui="nocturne"] .btn-copy:hover, html[data-ui="nocturne"] .twitch-secondary:hover { border-color: var(--nx-b); box-shadow: 0 0 18px color-mix(in srgb, var(--nx-b) 22%, transparent); }
+html[data-ui="nocturne"] .hub-cta, html[data-ui="nocturne"] .btn-connect { box-shadow: 0 8px 26px color-mix(in srgb, var(--nx-a) 38%, transparent); }
+html[data-ui="nocturne"] .titlebar { background: linear-gradient(180deg, color-mix(in srgb, var(--nx-a) 12%, transparent), transparent); }
+html[data-ui="nocturne"] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--nx-a) 32%, transparent); background-clip: padding-box; }
+html[data-ui="nocturne"] ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--nx-b) 55%, transparent); background-clip: padding-box; }
+
+/* Mode clair : verre blanc, lueurs plus légères, grille et ombres adoucies */
+html[data-ui="nocturne"][data-mode="light"] {
+  --nx-glass: linear-gradient(160deg, rgba(255,255,255,.92), color-mix(in srgb, var(--nx-a) 7%, rgba(255,255,255,.8)));
+  --nx-glass-border: color-mix(in srgb, var(--nx-a) 32%, rgba(0,0,0,.08));
+  --nx-line: color-mix(in srgb, var(--nx-a) 10%, transparent);
+}
+html[data-ui="nocturne"][data-mode="light"] body {
+  background:
+    radial-gradient(900px 600px at 12% -8%, color-mix(in srgb, var(--nx-a) 16%, transparent), transparent 62%),
+    radial-gradient(800px 600px at 100% 108%, color-mix(in srgb, var(--nx-b) 14%, transparent), transparent 60%),
+    var(--bg);
+}
+html[data-ui="nocturne"][data-mode="light"] .server-bar { background: linear-gradient(180deg, color-mix(in srgb, var(--nx-a) 10%, #fff), rgba(255,255,255,.7)); }
+html[data-ui="nocturne"][data-mode="light"] .server-btn, html[data-ui="nocturne"][data-mode="light"] .topbar-right .ext-link,
+html[data-ui="nocturne"][data-mode="light"] input[type="text"], html[data-ui="nocturne"][data-mode="light"] input[type="search"],
+html[data-ui="nocturne"][data-mode="light"] select, html[data-ui="nocturne"][data-mode="light"] textarea,
+html[data-ui="nocturne"][data-mode="light"] .btn-copy, html[data-ui="nocturne"][data-mode="light"] .twitch-secondary, html[data-ui="nocturne"][data-mode="light"] .partner-btn { background: rgba(255,255,255,.75); }
+html[data-ui="nocturne"][data-mode="light"] .news-card, html[data-ui="nocturne"][data-mode="light"] .arcade-card, html[data-ui="nocturne"][data-mode="light"] .fr-row,
+html[data-ui="nocturne"][data-mode="light"] .hub-layout .polls-panel, html[data-ui="nocturne"][data-mode="light"] .hub-layout .hub-slider,
+html[data-ui="nocturne"][data-mode="light"] .hub-layout .twitch-panel, html[data-ui="nocturne"][data-mode="light"] .hub-layout .streamer-rail { box-shadow: 0 8px 24px rgba(40,20,90,.12), inset 0 1px 0 #fff; }
+html[data-ui="nocturne"][data-mode="light"] .modal-overlay { background: rgba(40,30,70,.32); }
+html[data-ui="nocturne"][data-mode="light"] .modal-box, html[data-ui="nocturne"][data-mode="light"] .profile-panel { background: linear-gradient(160deg, color-mix(in srgb, var(--nx-a) 10%, #fff), #fff 60%); box-shadow: 0 24px 60px rgba(40,20,90,.22); }
+html[data-ui="nocturne"][data-mode="light"] .titlebar { background: linear-gradient(180deg, color-mix(in srgb, var(--nx-a) 10%, #fff), rgba(255,255,255,.6)); }
+html[data-ui="nocturne"][data-mode="light"] .view-title { text-shadow: none; }
+html[data-ui="nocturne"][data-mode="light"] .tab-item.active, html[data-ui="nocturne"][data-mode="light"] .tabbar-server { color: color-mix(in srgb, var(--nx-b) 70%, #000); }
+html[data-ui="nocturne"][data-mode="light"] .panel-label, html[data-ui="nocturne"][data-mode="light"] .hub-kicker, html[data-ui="nocturne"][data-mode="light"] .polls-head,
+html[data-ui="nocturne"][data-mode="light"] .partner-head, html[data-ui="nocturne"][data-mode="light"] .twitch-kicker, html[data-ui="nocturne"][data-mode="light"] .rail-title,
+html[data-ui="nocturne"][data-mode="light"] .view-kicker, html[data-ui="nocturne"][data-mode="light"] .hub-tag { color: color-mix(in srgb, var(--nx-b) 72%, #000) !important; }
+
+/* Thème Vice City (photo en fond) : verre plus opaque pour garder les textes lisibles */
+html[data-ui="nocturne"][data-theme="vice"]:not([data-mode="light"]) {
+  --nx-glass: linear-gradient(160deg, color-mix(in srgb, var(--nx-a) 22%, rgba(14,6,30,.82)), rgba(14,6,30,.78));
+}
+html[data-ui="nocturne"][data-theme="vice"]:not([data-mode="light"]) .server-bar { background: rgba(14,6,30,.62); }
+html[data-ui="nocturne"][data-theme="vice"][data-mode="light"] { --nx-glass: linear-gradient(160deg, rgba(255,255,255,.88), color-mix(in srgb, var(--nx-a) 10%, rgba(255,255,255,.82))); }
+html[data-ui="nocturne"][data-theme="vice"]:not([data-mode="light"]) .tabbar { background: rgba(14,6,30,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+html[data-ui="nocturne"][data-theme="vice"]:not([data-mode="light"]) .tab-item { color: #e9defa; }
+
+/* ---- 2.1.0 : styles de profil ---- */
+.pp-tabs { display: flex; gap: 2px; padding: 0 20px; margin: 0 0 12px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.pp-tabs.hidden { display: none; }
+.pp-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: 600 12px var(--font-display, inherit); letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.pp-tabs button:hover { color: var(--text); }
+.pp-tabs button.on { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* Minimaliste : bannière fine, nom, niveau, boutons. Le reste est masqué. */
+.profile-panel[data-pstyle="minimal"] { width: 300px; }
+.profile-panel[data-pstyle="minimal"] .pp-banner { height: 64px; }
+.profile-panel[data-pstyle="minimal"] .pp-banner-btn, .profile-panel[data-pstyle="minimal"] .pp-banner-picker,
+.profile-panel[data-pstyle="minimal"] .pp-badges, .profile-panel[data-pstyle="minimal"] .pp-stats, .profile-panel[data-pstyle="minimal"] .pp-rarity,
+.profile-panel[data-pstyle="minimal"] .pp-servers-box, .profile-panel[data-pstyle="minimal"] .pp-title-row, .profile-panel[data-pstyle="minimal"] .pp-showcase-head,
+.profile-panel[data-pstyle="minimal"] .pp-showcase, .profile-panel[data-pstyle="minimal"] .pp-editor, .profile-panel[data-pstyle="minimal"] .pp-collection-box { display: none !important; }
+.profile-panel[data-pstyle="minimal"] .pp-head img { width: 60px; height: 60px; }
+.profile-panel[data-pstyle="minimal"] .pp-actions { padding: 0 20px 18px; }
+
+/* Grand format : grande fiche centrée avec onglets */
+.profile-panel[data-pstyle="wide"] { top: 50%; right: auto; left: 50%; transform: translate(-50%, -50%); width: min(780px, 94vw); max-height: min(86vh, 720px); border-radius: 22px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.profile-panel[data-pstyle="wide"] .pp-banner { height: 150px; }
+.profile-panel[data-pstyle="wide"] .pp-head img { width: 104px; height: 104px; }
+.profile-panel[data-pstyle="wide"] .pp-head { margin-top: -54px; }
+.profile-panel[data-pstyle="wide"] .pp-name { font-size: 26px; }
+.profile-panel[data-pstyle="wide"] [data-sec] { display: none; }
+.profile-panel[data-pstyle="wide"][data-ptab="ov"] [data-sec="ov"], .profile-panel[data-pstyle="wide"][data-ptab="ach"] [data-sec="ach"],
+.profile-panel[data-pstyle="wide"][data-ptab="th"] [data-sec="th"], .profile-panel[data-pstyle="wide"][data-ptab="tj"] [data-sec="tj"] { display: block; }
+.profile-panel[data-pstyle="wide"][data-ptab="ov"] .pp-stats { display: grid; }
+.profile-panel[data-pstyle="wide"][data-ptab="ach"] .pp-rarity { display: flex; }
+.profile-panel[data-pstyle="wide"][data-ptab="ach"] .pp-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.profile-panel[data-pstyle="wide"][data-ptab="ach"] .pp-showcase-head { display: flex; }
+.profile-panel[data-pstyle="wide"] .pp-stats { gap: 12px; }
+.profile-panel[data-pstyle="wide"] .pp-stats b { font-size: 24px; }
+.profile-panel[data-pstyle="wide"] .pp-actions { flex-direction: row; padding: 0 20px 18px; }
+.profile-panel[data-pstyle="wide"] .pp-actions .btn-copy, .profile-panel[data-pstyle="wide"] .pp-actions .btn-connect { flex: 1; width: auto; }
+
+/* ---- 2.1.0 : forme secrète « Cristal » (biseaux taillés façon gemme) ---- */
+html[data-btnshape="crystal"] .server-btn { border-radius: 0; clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); }
+html[data-btnshape="crystal"] .server-btn.active { clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); }
+html[data-btnshape="crystal"] .btn, html[data-btnshape="crystal"] .btn-primary, html[data-btnshape="crystal"] .btn-connect, html[data-btnshape="crystal"] .btn-copy,
+html[data-btnshape="crystal"] .hub-cta, html[data-btnshape="crystal"] .twitch-secondary, html[data-btnshape="crystal"] .ah-secondary, html[data-btnshape="crystal"] .partner-btn {
+  border-radius: 0; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+html[data-btnshape="crystal"] .server-btn { overflow: hidden; }
+html[data-btnshape="crystal"] .server-btn[data-server="hotel"] img { border-radius: 0; }
+
+/* ---- 2.1.0 : tutoriel avec petites vidéos ---- */
+.onboarding-tooltip { width: 380px; }
+.onboarding-video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-strong); margin: 0 0 12px; background: #07050d; }
+.onboarding-video.hidden { display: none; }
+html[data-ui="nocturne"] .onboarding-tooltip { border-radius: 18px; clip-path: none; border: 1px solid var(--nx-glass-border); box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+
+/* =====================================================================
+   2.1.0 — Nouvelles formes de boutons (réglage « Forme des boutons »)
+   et nouvelles animations (réglage « Animation des boutons »).
+   Indépendants du thème : ils ne touchent ni aux couleurs ni au fond.
+   ===================================================================== */
+html[data-btnshape="squircle"] .server-btn { border-radius: 34%; }
+html[data-btnshape="squircle"] .server-logo img { border-radius: 30%; }
+html[data-btnshape="squircle"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) { border-radius: 16px; clip-path: none; }
+
+html[data-btnshape="leaf"] .server-btn { border-radius: 50% 10% 50% 10%; }
+html[data-btnshape="leaf"] .server-logo img { border-radius: 50% 10% 50% 10%; }
+html[data-btnshape="leaf"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) { border-radius: 18px 4px 18px 4px; clip-path: none; }
+
+html[data-btnshape="hex"] .server-btn { border-radius: 0; overflow: hidden; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+html[data-btnshape="hex"] .server-logo img { border-radius: 0; }
+html[data-btnshape="hex"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) {
+  border-radius: 0; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+}
+html[data-btnshape="bevel"] .server-btn { border-radius: 0; overflow: hidden; clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%); }
+html[data-btnshape="bevel"] .server-logo img { border-radius: 0; }
+html[data-btnshape="bevel"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) {
+  border-radius: 0; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+html[data-btnshape="pixel"] .server-btn { border-radius: 0; overflow: hidden; image-rendering: pixelated;
+  clip-path: polygon(0 12%, 6% 12%, 6% 6%, 12% 6%, 12% 0, 88% 0, 88% 6%, 94% 6%, 94% 12%, 100% 12%, 100% 88%, 94% 88%, 94% 94%, 88% 94%, 88% 100%, 12% 100%, 12% 94%, 6% 94%, 6% 88%, 0 88%); }
+html[data-btnshape="pixel"] .server-logo img { border-radius: 0; }
+html[data-btnshape="pixel"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) {
+  border-radius: 0; clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+/* formes découpées : la pastille d'état reste à l'intérieur et le trait « actif » (qui dépasserait) est masqué */
+:is(html[data-btnshape="hex"], html[data-btnshape="bevel"], html[data-btnshape="pixel"], html[data-btnshape="crystal"]) .server-logo[data-state]::before { top: 7px; right: 7px; }
+:is(html[data-btnshape="hex"], html[data-btnshape="bevel"], html[data-btnshape="pixel"], html[data-btnshape="crystal"]) .server-btn.active::after { display: none; }
+
+/* ---- Animations (au survol) ---- */
+html[data-btnanim="float"] :is(.server-btn, .btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) { transition: translate .18s ease, box-shadow .18s ease; }
+html[data-btnanim="float"] :is(.server-btn, .btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { translate: 0 -3px; box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--server-color, var(--teal)) 55%, transparent); }
+
+html[data-btnanim="pulse"] :is(.server-btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { animation: btnPulse .9s ease-in-out infinite; }
+@keyframes btnPulse { 0%, 100% { scale: 1; } 50% { scale: 1.09; } }
+
+html[data-btnanim="bounce"] :is(.server-btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { animation: btnBounce .7s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+@keyframes btnBounce { 0%, 100% { translate: 0 0; } 40% { translate: 0 -7px; } 70% { translate: 0 1px; } }
+
+html[data-btnanim="wave"] :is(.server-btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { animation: btnWave 1.1s ease-out infinite; }
+@keyframes btnWave {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--server-color, var(--teal)) 65%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+html[data-btnanim="glitch"] :is(.server-btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { animation: btnGlitch .45s steps(2, end) infinite; }
+@keyframes btnGlitch {
+  0%   { translate: 0 0; filter: drop-shadow(2px 0 #ff2bd6) drop-shadow(-2px 0 #00e5ff); }
+  25%  { translate: -2px 1px; filter: drop-shadow(-2px 0 #ff2bd6) drop-shadow(2px 0 #00e5ff); }
+  50%  { translate: 2px -1px; filter: drop-shadow(2px 1px #ff2bd6) drop-shadow(-2px -1px #00e5ff); }
+  75%  { translate: -1px 0; filter: none; }
+  100% { translate: 0 0; filter: drop-shadow(-1px 0 #ff2bd6) drop-shadow(1px 0 #00e5ff); }
+}
+html[data-btnanim="aurora"] :is(.server-btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn):hover { animation: btnAurora 2s linear infinite; }
+@keyframes btnAurora {
+  from { filter: hue-rotate(0deg) saturate(1.3) drop-shadow(0 0 6px var(--teal)); }
+  to   { filter: hue-rotate(360deg) saturate(1.3) drop-shadow(0 0 6px var(--teal)); }
+}
+
+/* Nocturne : les formes « Ronde » et « Cubique » s'appliquent aussi aux gros boutons (sinon l'interface les remet en 12 px) */
+html[data-ui="nocturne"][data-btnshape="round"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) { border-radius: 999px; }
+html[data-ui="nocturne"][data-btnshape="cubic"] :is(.btn, .btn-primary, .btn-connect, .btn-copy, .hub-cta, .twitch-secondary, .ah-secondary, .partner-btn) { border-radius: 3px; }
+
+.fp-sec { padding: 10px 12px; margin: 6px 0; border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; background: rgba(255,255,255,.03); }
+.fp-sec > b { display: block; margin-bottom: 2px; }
+.fp-sec > small { color: var(--text-dim); }
+.fr-row .btn-copy + .btn-copy, .fr-row .btn-copy + .btn-connect { margin-left: 6px; }
+
+
+/* Thèmes animés Subman / GG Padur : l'animation reste DERRIÈRE les tuiles, qu'on laisse transparaître (pas de flou, fond allégé) */
+html[data-theme="subman"] .app-shell *, html[data-theme="ggpadur"] .app-shell * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-theme="subman"] :is(.partner-panel, .hub-slider, .twitch-panel, .streamer-rail, .glass, .assets-card),
+html[data-theme="ggpadur"] :is(.partner-panel, .hub-slider, .twitch-panel, .streamer-rail, .glass, .assets-card) { background: rgba(14, 8, 28, .38) !important; }
+
+/* ===== Récap annuel « Ton année Kannibal » (2.1.0) ===== */
+.recap-overlay { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 0%, #2a1458 0%, #0b0714 70%); color: #fff; overflow: auto; }
+.recap-overlay.hidden { display: none; }
+.recap-x { position: absolute; top: 16px; right: 20px; background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; opacity: .7; z-index: 2; }
+.recap-x:hover { opacity: 1; }
+.recap-stage { width: min(640px, 92vw); min-height: 380px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+.recap-stage.hidden { display: none; }
+.recap-slide { animation: recapIn .7s cubic-bezier(.2,.8,.2,1) both; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+@keyframes recapIn { from { opacity: 0; transform: translateY(28px) scale(.94); } to { opacity: 1; transform: none; } }
+.recap-slide h1 { font-family: var(--font-display, inherit); font-size: 56px; margin: 8px 0 0; letter-spacing: 2px; background: linear-gradient(90deg, #fff, var(--teal, #a78bfa)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.recap-slide h2 { font-size: 40px; line-height: 1.15; margin: 0; font-weight: 700; }
+.recap-slide h2 b, .recap-duo b { color: var(--teal, #a78bfa); font-size: 1.35em; }
+.recap-slide p { margin: 0; color: #cfc6ee; font-size: 18px; }
+.recap-k { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal, #a78bfa); }
+.recap-demo { margin-top: 6px; padding: 3px 10px; border: 1px solid #fbbf24; color: #fbbf24; border-radius: 99px; font-size: 11px; letter-spacing: 2px; }
+.recap-logo { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+.recap-logo img { width: 110px; height: 110px; object-fit: contain; position: relative; animation: recapPop 1.4s ease-out both; filter: drop-shadow(0 0 22px var(--teal, #a78bfa)); }
+.recap-logo i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--teal, #a78bfa); opacity: 0; animation: recapRing 2.2s ease-out infinite; }
+.recap-logo i + i { animation-delay: 1.1s; }
+@keyframes recapPop { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@keyframes recapRing { 0% { transform: scale(.55); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+.recap-duo { display: flex; gap: 34px; margin-top: 8px; }
+.recap-duo > div { display: flex; flex-direction: column; gap: 4px; min-width: 190px; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.recap-duo em { font-style: normal; letter-spacing: 3px; font-size: 14px; color: #cfc6ee; }
+.recap-duo b { font-size: 36px; }
+.recap-duo small { color: #b9aedc; font-size: 14px; }
+.recap-dots { display: flex; gap: 10px; }
+.recap-dots i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.recap-dots i.on { background: var(--teal, #a78bfa); box-shadow: 0 0 14px var(--teal, #a78bfa); animation: recapPop .6s ease-out both; }
+.recap-bar { width: min(640px, 92vw); height: 4px; background: rgba(255,255,255,.12); border-radius: 4px; margin-top: 18px; overflow: hidden; }
+.recap-bar i { display: block; height: 100%; width: 0; background: var(--teal, #a78bfa); }
+.recap-nav { display: flex; gap: 12px; margin-top: 18px; }
+.recap-nav.hidden { display: none; }
+.recap-final { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 0; }
+.recap-final.hidden { display: none; }
+.recap-final canvas { height: min(68vh, 760px); aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--border-strong); box-shadow: 0 10px 50px #000a; animation: recapIn .7s ease both; }
+.recap-final p { min-height: 18px; margin: 0; font-size: 13px; color: #cfc6ee; }

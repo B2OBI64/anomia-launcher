@@ -1,5 +1,34 @@
 [
   {
+    "version": "2.1.0",
+    "date": "31 décembre 2026",
+    "title": "Nouvelle interface Nocturne, Kannibal Hôtel et succès Minecraft",
+    "items": [
+      "Nouvelle interface « Nocturne » : menu latéral, cartes en verre sur tous les écrans, fond quadrillé discret. Elle suit chaque thème, la couleur d'accent personnalisée et le mode clair. L'ancienne apparence reste disponible dans les options.",
+      "Nouveau : Kannibal Hôtel, un mini monde dans le launcher, avec son propre bouton parmi les serveurs de jeux. Ta chambre, ta porte, tes meubles, et la visite des chambres des autres joueurs (sauf si l'accès est bloqué).",
+      "Hôtel multijoueur : tu vois les autres joueurs, tu discutes en direct et tu retrouves des salons publics partagés, créés par les admins, ouverts en permanence.",
+      "Hôtel : 26 personnages Kannibal prêts à jouer, bouton « Saluer » et ciel étoilé.",
+      "Hôtel : le mobilier Kannibal Hôtel (canapés néon, lits, borne d’arcade, palmiers, cordons dorés…) avec plus de 170 meubles et décors (canapés, lits, comptoir d’accueil, tapis KNBT, trophées, plantes…) et une sélection d’objets en pixel-art (gothique et taverne, palais, trésors, Égypte, neige, plage) et du mobilier isométrique, rangés par catégories dans une boutique avec recherche et filtres. Tu peux t'asseoir sur les sièges, poser des objets sur les tables et pivoter les meubles dans les 4 sens.",
+      "Hôtel : tu gagnes 1 pièce par minute passée dans l'hôtel (launcher au premier plan, aucun jeu lancé), pour acheter meubles et packs.",
+      "Hôtel : 27 objets à débloquer grâce à tes succès, 11 succès propres à l'hôtel, 16 formes de pièces et des styles d'appartement synchronisés avec les thèmes du launcher.",
+      "Hôtel : mobilier réservé aux abonnés, dont un canapé d'angle dont les coussins comptent tes mois d'abonnement d'affilée, et des médailles à 3, 6 et 12 mois.",
+      "KannibAventure : tes succès Minecraft se débloquent maintenant dans le launcher. Ils sont synchronisés automatiquement toutes les 3 minutes, avec l'annonce du succès débloqué.",
+      "Boutons : 10 formes au choix (dont Arrondie, Hexagone, Biseautée, Pixel, Feuille, et deux à débloquer) et 8 animations au survol. Néon et Flottant sont pour tout le monde, les autres pour les abonnés.",
+      "Réglages : le thème, la forme des boutons et l'animation des boutons sont trois choix indépendants. Sur la nouvelle interface, les boutons des serveurs se réorganisent de haut en bas en glissant.",
+      "Profil : trois styles au choix, classique, minimaliste ou grand format (fiche à onglets).",
+      "Amis : nouvelle option « Visible uniquement par mes amis » (les autres joueurs te voient hors ligne dans l'annuaire).",
+      "Tutoriel à la première ouverture (version courte, avec de petites vidéos pas à pas). La version complète reste disponible dans Réglages.",
+      "Forme de boutons secrète à trouver (code secret).",
+      "Admin : contrôle des serveurs depuis l'onglet Admin (démarrer, arrêter, redémarrer, console en direct et commandes, comme le kick), réservé aux admins",
+      "Amis : bouton Profil pour consulter les succès et les heures de jeu d'un joueur",
+      "Tutoriel obligatoire à la première ouverture de la 2.1.0 (complet, sans bouton « Passer » ; le bouton n'apparaît que si tu relances le tutoriel depuis les réglages)",
+      "Taille du profil au choix : petit, moyen ou grand",
+      "Règlement KannibAventure réécrit : auberge communautaire, interdiction (avec bannissement) de la duplication, des glitchs et des portails multiples. Les infos pratiques (mods, modpack, événements, aide, redémarrage) sont dans la FAQ",
+      "Tutoriel illustré : une courte vidéo animée pour chaque étape",
+      "Récap « Ton année Kannibal » : animation avec le logo, date de liaison du compte, heures de jeu (Anomia + KannibAventure), scores QUB3Z / GALAXOR, sondages répondus, thèmes cachés, et une image à partager"
+    ]
+  },
+  {
     "version": "2.0.9",
     "date": "4 décembre 2026",
     "title": "Accueil plus libre à réorganiser",

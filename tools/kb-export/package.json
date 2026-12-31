@@ -1,0 +1,7 @@
+{
+  "name": "kb-export-pc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Envoie les succès Minecraft de KannibAventure vers le launcher, depuis ton PC (FTP/SFTP). Aucune console serveur requise.",
+  "dependencies": { "basic-ftp": "^5.0.5", "ssh2-sftp-client": "^11.0.0" }
+}

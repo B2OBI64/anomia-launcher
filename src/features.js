@@ -27,7 +27,10 @@
     document.querySelectorAll("#theme-chips .theme-chip").forEach((c) => c.classList.toggle("active", c.dataset.theme === name));
     syncFx();
     if (persist) { save({ theme: name, accentColor: THEMES[name], customAccent: "" }); }
+    try { document.dispatchEvent(new CustomEvent("launcher-theme")); } catch (e) { /* ignore */ }
   }
+  // 2.1.0 : l'Hôtel Kannibal lit les thèmes débloqués pour synchroniser les styles d'appartement
+  window.__launcherThemes = () => ({ unlocked: S.unlockedThemes || [], all: allThemes(), sub: Boolean(S.isSub), months: Number(window.__subMonths) || 0, current: document.documentElement.getAttribute("data-theme") || "default" });
   // Les admins ont tous les thèmes débloqués automatiquement (état mémorisé pour le prochain démarrage)
   const allThemes = () => Boolean(S.themesAll);
   window.addEventListener("admin-themes", (e) => {
@@ -45,16 +48,61 @@
       if (chip) chip.classList.toggle("hidden", !(allThemes() || (S.unlockedThemes || []).includes(t)));
     });
   }
+  // ---------- Forme des boutons (2.1.0) : Classique / Cubique / Ronde / Vice City (verrouillée tant que le thème Vice City n'est pas débloqué) ----------
+  const BTN_SHAPES = ["classic", "cubic", "round", "squircle", "hex", "bevel", "pixel", "leaf", "vice", "crystal"];
+  const crystalUnlocked = () => allThemes() || (S.unlockedShapes || []).includes("crystal");
+  const shapeLocked = (sh) => (sh === "vice" && !viceUnlocked()) || (sh === "crystal" && !crystalUnlocked());
+  const viceUnlocked = () => allThemes() || (S.unlockedThemes || []).includes("vice");
+  function applyBtnShape() {
+    let v = BTN_SHAPES.includes(S.btnShape) ? S.btnShape : (document.documentElement.getAttribute("data-theme") === "vice" && viceUnlocked() ? "vice" : "classic");
+    if (shapeLocked(v)) v = "classic";
+    document.documentElement.setAttribute("data-btnshape", v);
+    try { localStorage.setItem("btnShapeEff", v); } catch (e) { /* ignore */ }
+    document.querySelectorAll("#shape-chips .theme-chip").forEach((c) => {
+      const lock = shapeLocked(c.dataset.shape);
+      c.classList.toggle("active", c.dataset.shape === v);
+      c.classList.toggle("locked", lock);
+      const l = c.querySelector(".shape-lock"); if (l) l.style.display = lock ? "" : "none";
+      const nm = c.querySelector(".shape-name"); if (nm) nm.textContent = lock ? "???" : "Cristal ◆";
+    });
+    const hint = $("shape-hint");
+    if (hint) hint.textContent = !viceUnlocked() ? "La forme Vice City se débloque avec le thème secret Vice City : trouve le code pour l'obtenir." : !crystalUnlocked() ? "Certaines formes se débloquent en trouvant des secrets…" : "Choisis la forme des boutons de la barre latérale et du launcher.";
+  }
+  document.querySelectorAll("#shape-chips .theme-chip").forEach((c) => c.addEventListener("click", () => {
+    if (shapeLocked(c.dataset.shape)) { applyBtnShape(); return; }
+    save({ btnShape: c.dataset.shape }); applyBtnShape();
+  }));
+
+  // 2.1.0 : style du profil (classique / minimaliste / grand format avec onglets)
+  const PSTYLES = ["classic", "minimal", "wide"];
+  const PT_MAP = { ov: ["#pp-level-box", ".pp-stats", ".pp-title-row"], ach: [".pp-rarity", ".pp-showcase-head", "#pp-showcase", "#pp-editor"], th: [".pp-collection-box"], tj: [".pp-servers-box"] };
+  function applyProfileStyle(tab) {
+    const panel = $("profile-panel"); if (!panel) return;
+    const st = PSTYLES.includes(S.profileStyle) ? S.profileStyle : "classic";
+    panel.setAttribute("data-pstyle", st);
+    document.querySelectorAll("#pstyle-chips .theme-chip").forEach((c) => c.classList.toggle("active", c.dataset.pstyle === st));
+    const t = typeof tab === "string" ? tab : (panel.getAttribute("data-ptab") || "ov");
+    panel.setAttribute("data-ptab", t);
+    const tabs = $("pp-tabs");
+    if (tabs) { tabs.classList.toggle("hidden", st !== "wide"); tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.pt === t)); }
+  }
+  Object.keys(PT_MAP).forEach((k) => PT_MAP[k].forEach((sel) => { const el = document.querySelector("#profile-panel " + sel); if (el) el.setAttribute("data-sec", k); }));
+  $("pp-tabs") && $("pp-tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-pt]"); if (b) applyProfileStyle(b.dataset.pt); });
+  $("pstyle-chips") && $("pstyle-chips").addEventListener("click", (e) => { const c = e.target.closest(".theme-chip[data-pstyle]"); if (!c) return; save({ profileStyle: c.dataset.pstyle }); applyProfileStyle("ov"); });
+  ready.then(() => applyProfileStyle("ov"));
+  ready.then(applyBtnShape);
+  document.addEventListener("launcher-theme", applyBtnShape);
   // ---------- Animation des boutons au survol (avantage abonné) ----------
   // Néon : pour tout le monde. Les autres animations (Brillant et celles à venir) : abonnés Twitch + admins.
-  const FREE_ANIMS = ["none", "neon"];
+  const ANIMS = ["neon", "float", "shine", "pulse", "bounce", "wave", "glitch", "aurora"];
+  const FREE_ANIMS = ["none", "neon", "float"];
   const canAnim = (v) => FREE_ANIMS.includes(v) || Boolean(S.isSub || allThemes());
   function applyBtnAnim() {
-    const v = ["neon", "shine"].includes(S.btnAnim) && canAnim(S.btnAnim) ? S.btnAnim : "none";
+    const v = ANIMS.includes(S.btnAnim) && canAnim(S.btnAnim) ? S.btnAnim : "none";
     document.documentElement.setAttribute("data-btnanim", v);
     document.querySelectorAll("#anim-chips .theme-chip").forEach((c) => { c.classList.toggle("active", c.dataset.anim === v); c.classList.toggle("locked", !canAnim(c.dataset.anim)); });
     const hint = $("anim-hint");
-    if (hint) hint.textContent = canAnim("shine") ? "Effet au survol des boutons de la barre du haut. D'autres animations arriveront." : "Le néon est offert à tous. Les autres animations sont réservées aux abonnés Twitch de la chaîne : abonne-toi pour les débloquer.";
+    if (hint) hint.textContent = canAnim("shine") ? "Effet au survol des boutons (barre latérale et boutons du launcher). Indépendant du thème et de la forme." : "Néon et Flottant sont offerts à tous. Les autres animations sont réservées aux abonnés Twitch de la chaîne (et aux admins)."; 
   }
   document.querySelectorAll("#anim-chips .theme-chip").forEach((c) => c.addEventListener("click", () => {
     if (!canAnim(c.dataset.anim)) { applyBtnAnim(); return; }
@@ -74,7 +122,7 @@
     if (r && r.ok) { bkMsg("Réglages restaurés ✓ Le launcher se recharge…"); setTimeout(() => location.reload(), 1200); }
     else bkMsg("Échec : " + ((r && r.reason) || "erreur inconnue"));
   });
-  document.querySelectorAll(".theme-chip:not([data-anim])").forEach((c) => c.addEventListener("click", () => { applyTheme(c.dataset.theme, true); if (window.launcherAch) window.launcherAch.unlock("themeSwitch"); }));
+  document.querySelectorAll("#theme-chips .theme-chip[data-theme]").forEach((c) => c.addEventListener("click", () => { applyTheme(c.dataset.theme, true); if (window.launcherAch) window.launcherAch.unlock("themeSwitch"); }));
   // un accent choisi à la main ne change PAS le thème : il ne recolore que les cadres/boutons (customAccent)
 
   // ---------- Fond animé ----------
@@ -176,7 +224,8 @@
     fxRaf = requestAnimationFrame(fxLoop);
   }
   window.addEventListener("zen", (e) => { if (e.detail) setAnimatedBg(true); else syncFx(); });
-  function applyPerf() { document.documentElement.classList.toggle("perf-lite", Boolean(S.perfMode)); }
+  function applyUi() { const u = S.uiStyle === "classic" ? "classic" : "nocturne"; document.documentElement.setAttribute("data-ui", u); try { localStorage.setItem("uiStyle", u); } catch (e) {} }
+  function applyPerf() { applyUi(); document.documentElement.classList.toggle("perf-lite", Boolean(S.perfMode)); }
   function syncFx() { applyPerf(); if (S.perfMode) { setAnimatedBg(false); return; } setAnimatedBg(Boolean(S.animatedBg) || ["matrix", "noel", "subman", "ggpadur"].includes(document.documentElement.getAttribute("data-theme"))); }
   function setAnimatedBg(on) {
     fxOn = on; fx.style.display = on ? "block" : "none";
@@ -246,7 +295,8 @@
     let r; try { r = await api.checkSub(); } catch (e) { r = null; }
     if (!r || !r.ok) return; // hors ligne / pas connecté : on garde le dernier état connu
     if (Boolean(S.isSub) !== r.sub) { save({ isSub: r.sub }); }
-    S.isSub = r.sub; refreshThemeChips();
+    S.isSub = r.sub; window.__subMonths = r.sub ? (r.months || 0) : 0; refreshThemeChips();
+    try { document.dispatchEvent(new CustomEvent("launcher-theme")); } catch (e) { /* ignore */ }
     if (!r.sub && !allThemes() && document.documentElement.getAttribute("data-theme") === "subman") applyTheme("default", true);
   }
   window.checkSubRole = checkSubRole;
@@ -264,6 +314,7 @@
   $("opt-auto-pause").addEventListener("change", (e) => { save({ autoPause: e.target.checked }); $("opt-auto-pause-min").disabled = !e.target.checked; window.dispatchEvent(new Event("autopause-changed")); });
   $("opt-auto-pause-min").addEventListener("change", (e) => { save({ autoPauseMin: Number(e.target.value) }); window.dispatchEvent(new Event("autopause-changed")); });
   $("opt-animated-bg").addEventListener("change", (e) => { save({ animatedBg: e.target.checked }); syncFx(); });
+  $("opt-classic-ui").addEventListener("change", (e) => { save({ uiStyle: e.target.checked ? "classic" : "nocturne" }); applyUi(); });
   $("opt-perf").addEventListener("change", (e) => { save({ perfMode: e.target.checked }); syncFx(); });
   $("opt-session-summary").addEventListener("change", (e) => save({ sessionSummary: e.target.checked }));
   api.onSessionEnded((d) => {
@@ -327,12 +378,13 @@
       const move = (ev) => {
         if (!dragging) { if (Math.abs(ev.clientX - sx) > 6 || Math.abs(ev.clientY - sy) > 6) cleanup(); return; }
         const others = [...bar.querySelectorAll(".server-logo")].filter((b) => b !== btn);
+        const vert = document.documentElement.getAttribute("data-ui") === "nocturne"; // barre verticale : on glisse de haut en bas
         let before = null;
-        for (const o of others) { const r = o.getBoundingClientRect(); if (ev.clientX < r.left + r.width / 2) { before = o; break; } }
+        for (const o of others) { const r = o.getBoundingClientRect(); if (vert ? ev.clientY < r.top + r.height / 2 : ev.clientX < r.left + r.width / 2) { before = o; break; } }
         if (before) bar.insertBefore(btn, before); else bar.appendChild(btn);
         btn.style.transform = "";
         const r = btn.getBoundingClientRect();
-        btn.style.transform = `translateX(${ev.clientX - (r.left + r.width / 2)}px) scale(1.08)`;
+        btn.style.transform = vert ? `translateY(${ev.clientY - (r.top + r.height / 2)}px) scale(1.08)` : `translateX(${ev.clientX - (r.left + r.width / 2)}px) scale(1.08)`;
       };
       const up = () => {
         const was = dragging; cleanup();
@@ -431,7 +483,8 @@
     "0ab1b01ba5bfd5b5752d153f839112bdc137b3c8e57d374e6b3e5354e58f133a": "ach:peche",
     "3b671c2c32bbf137b03a1320452fde0d737716ae469952ea721296cf1ed7faba": "anomia",
     "805c05f36a21937c9f33760391b932615bce2598b9ac90266889078658a6bbbd": "ggpadur",
-    "45eccc900d55780e881dd060a27a0fa483e9208a3f9fb54813d10cce7119fede": "vice"
+    "45eccc900d55780e881dd060a27a0fa483e9208a3f9fb54813d10cce7119fede": "vice",
+    "0c49df6f7742098fcdb2e113e13c2f5fca230fc7e1c6b71a80677595b797a8bd": "shape:crystal"
   };
   function unlockTheme(name) {
     const list = new Set(S.unlockedThemes || []); const fresh = !list.has(name); list.add(name);
@@ -457,6 +510,12 @@
       else if (SECRET_HASHES[h] === "ggpadur") {
         const fresh = unlockTheme("ggpadur"); msg.textContent = fresh ? "💜 GG Padur ! Thème débloqué et appliqué." : "Thème GG Padur réappliqué.";
         if (window.launcherAch) { window.launcherAch.unlock("riendur"); window.launcherAch.egg("ggpadur", "💜", "GG Padur !"); }
+      }
+      else if (SECRET_HASHES[h] === "shape:crystal") {
+        const have = new Set(S.unlockedShapes || []); const fresh = !have.has("crystal"); have.add("crystal");
+        save({ unlockedShapes: [...have], btnShape: "crystal" }); applyBtnShape();
+        msg.textContent = fresh ? "◆ Forme secrète trouvée : Cristal ! Elle est appliquée." : "Forme Cristal réappliquée.";
+        if (window.launcherAch) window.launcherAch.egg("crystal", "◆", "Forme secrète : Cristal");
       }
       else if (SECRET_HASHES[h] === "vice") {
         const fresh = unlockTheme("vice"); msg.textContent = fresh ? "🌴 Vice City ! Thème débloqué et appliqué." : "Thème Vice City réappliqué.";
@@ -1254,7 +1313,7 @@
     if (S.customAccent) { applyAccentColor(S.customAccent); const cp = $("color-picker"), hx = $("color-picker-hex"); if (cp) cp.value = S.customAccent; if (hx) hx.textContent = S.customAccent.toUpperCase(); }
     refreshThemeChips();
     dateEasterEggs();
-    $("opt-animated-bg").checked = Boolean(S.animatedBg); $("opt-perf").checked = Boolean(S.perfMode); syncFx();
+    $("opt-animated-bg").checked = Boolean(S.animatedBg); $("opt-perf").checked = Boolean(S.perfMode); $("opt-classic-ui").checked = S.uiStyle === "classic"; syncFx();
     $("opt-auto-pause").checked = S.autoPause !== false; $("opt-auto-pause-min").value = String(S.autoPauseMin || 5); $("opt-auto-pause-min").disabled = S.autoPause === false;
     window.dispatchEvent(new Event("autopause-changed"));
     $("opt-session-summary").checked = S.sessionSummary !== false;

@@ -32,6 +32,7 @@ function refreshFriendsLock() {
 }
 window.refreshFriendsLock = refreshFriendsLock;
 window.isKbAdmin = () => staffRole === "admin" && !!staffScopes.kb;
+window.isHotelAdmin = () => staffRole === "admin"; // salons publics de l'hôtel (le serveur revérifie)
 async function refreshCitizen() {
   if (typeof discordProfile === "undefined" || !discordProfile) { citizen.anomia = null; citizen.kannibaventure = null; }
   else {
@@ -140,6 +141,8 @@ let SERVERS = [];
 let HUB = { slides: [], slideIntervalMs: 6500 };
 let TWITCH = { channel: "b2obi64", displayName: "B2OBI64", url: "https://twitch.tv/b2obi64", fallbackStreamers: [] };
 let currentServerId = "hub";
+let fivemNotice = null;          // { text, button } ou null quand tout va bien (bandeau FiveM : Anomia uniquement)
+let fivemNoticeDismissed = false;
 // Catégories de l'accueil (même principe que les onglets d'Anomia et de KannibAventure)
 const HUB_TABS = [
   { view: "hub", label: "Accueil" },
@@ -184,6 +187,7 @@ function goToView(name) {
   if (name === "games" && window.openArcade) window.openArcade();
   if (name === "games-board" && window.openArcadeBoard) window.openArcadeBoard();
   if (name !== "games" && name !== "games-board" && window.quitArcade) window.quitArcade();
+  if (name !== "hotel" && window.quitHotel) window.quitHotel();
   if (name === "kb-media") loadKbMedia();
   if (name === "staff") loadStaff();
   if (name === "achievements") loadAchievements();
@@ -203,6 +207,7 @@ function goToView(name) {
 
 function selectServer(id) {
   currentServerId = id;
+  if (typeof syncFivemBanner === "function") syncFivemBanner();
   document.querySelectorAll(".server-btn").forEach((b) => b.classList.toggle("active", b.dataset.server === id));
 
   const tabbar = document.getElementById("tabbar");
@@ -237,6 +242,13 @@ function selectServer(id) {
     buildTabs(GAME_TABS);
     navAdmin.style.display = "none";
     goToView("games");
+    return;
+  }
+
+  if (id === "hotel") {
+    tabbar.classList.add("hidden");
+    navAdmin.style.display = "none";
+    goToView("hotel");
     return;
   }
 
@@ -323,6 +335,14 @@ function renderServerBar() {
     btn.innerHTML = `<img src="${srv.logo}" alt="${escapeHtml(srv.name)}" />`;
     bar.appendChild(btn);
   });
+  // 2.1.0 : Kannibal Hôtel, avec les serveurs de jeux (même barre, son propre logo)
+  const hotelBtn = document.createElement("button");
+  hotelBtn.className = "server-btn server-logo";
+  hotelBtn.dataset.server = "hotel";
+  hotelBtn.title = "Kannibal Hôtel";
+  hotelBtn.style.setProperty("--server-color", "#8b5cf6");
+  hotelBtn.innerHTML = `<img src="hotel/logo.jpg" alt="Kannibal Hôtel" />`;
+  bar.appendChild(hotelBtn);
   bar.querySelectorAll(".server-btn").forEach((b) => {
     b.addEventListener("click", () => selectServer(b.dataset.server));
   });
@@ -492,7 +512,7 @@ async function loadKbFaq() {
   data.forEach((item) => {
     const d = document.createElement("details");
     d.className = "kb-faq-item";
-    d.innerHTML = `<summary>${escapeHtml(item.q || "")}</summary><p>${escapeHtml(item.a || "")}</p>`;
+    d.innerHTML = `<summary>${escapeHtml(item.q || "")}</summary><p>${rulesInline(item.a || "")}</p>`;
     list.appendChild(d);
   });
 }
@@ -1646,9 +1666,17 @@ async function loadHubAch() {
 }
 
 // --- Détection FiveM ---
-async function checkFiveM() {
+// FiveM ne concerne qu'Anomia RP : la bannière (non installé / pas à jour) ne s'affiche que sur la page Anomia.
+function syncFivemBanner() {
   const banner = document.getElementById("fivem-banner");
-  const bannerText = document.getElementById("fivem-banner-text");
+  if (!banner) return;
+  const show = Boolean(fivemNotice) && !fivemNoticeDismissed && currentServerId === "anomia";
+  banner.classList.toggle("hidden", !show);
+  if (!show) return;
+  document.getElementById("fivem-banner-text").textContent = fivemNotice.text;
+  document.getElementById("btn-download-fivem").textContent = fivemNotice.button;
+}
+async function checkFiveM() {
   const status = document.getElementById("fivem-status");
   const dlBtn = document.getElementById("btn-fivem-download");
   const dlBtnBanner = document.getElementById("btn-download-fivem");
@@ -1660,22 +1688,23 @@ async function checkFiveM() {
     return;
   }
 
+  const openDownload = () => window.anomia.openExternal("https://fivem.net/");
+  dlBtnBanner.addEventListener("click", () => {
+    if (fivemNotice && !result.installed) openDownload(); else { fivemNoticeDismissed = true; syncFivemBanner(); }
+  });
+
   if (!result.installed) {
-    banner.classList.remove("hidden");
-    bannerText.textContent = "FiveM non détecté sur cette machine — installe-le pour pouvoir te connecter.";
-    status.textContent = "FiveM ne semble pas installé.";
+    fivemNotice = { text: "FiveM non détecté sur cette machine — installe-le pour pouvoir te connecter à Anomia.", button: "Télécharger FiveM →" };
+    syncFivemBanner();
+    status.textContent = "FiveM ne semble pas installé (nécessaire pour Anomia uniquement).";
     dlBtn.classList.remove("hidden");
-    const openDownload = () => window.anomia.openExternal("https://fivem.net/");
     dlBtn.addEventListener("click", openDownload);
-    dlBtnBanner.addEventListener("click", openDownload);
     return;
   }
 
   if (result.possiblyStale) {
-    banner.classList.remove("hidden");
-    bannerText.textContent = `FiveM n'a pas été mis à jour depuis ${result.daysSinceUpdate} jours — relance-le pour vérifier les mises à jour.`;
-    document.getElementById("btn-download-fivem").textContent = "OK";
-    document.getElementById("btn-download-fivem").addEventListener("click", () => banner.classList.add("hidden"));
+    fivemNotice = { text: `FiveM n'a pas été mis à jour depuis ${result.daysSinceUpdate} jours — relance-le avant de te connecter à Anomia.`, button: "OK" };
+    syncFivemBanner();
   }
   status.textContent =
     typeof result.daysSinceUpdate === "number"
@@ -1850,6 +1879,7 @@ function applyStaffRole(result) {
   refreshTabLocks(); refreshFriendsLock();
   document.getElementById("admin-only-block").classList.toggle("hidden", !(staffRole === "mod" || isAdminUnlocked));
   const mb = document.getElementById("admin-maint-block"); if (mb) mb.classList.toggle("hidden", !isAdminUnlocked);
+  if (window.oxySync) window.oxySync();
   document.getElementById("admin-title").textContent = isAdminUnlocked ? "Tableau de bord · Admin" : "Tableau de bord · Modération";
   document.getElementById("nav-admin").classList.remove("hidden");
   updateConnectButtonState();
@@ -2006,6 +2036,72 @@ setInterval(() => {
   const v = document.getElementById("view-admin");
   if (v && !v.classList.contains("hidden")) refreshStaffPlayers();
 }, 10000);
+
+// --- Contrôle du serveur (OxygenServ) : admins uniquement, la clé d'API reste sur le serveur staff ---
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let ws = null, wsFor = null;
+  const STATE = { running: "En ligne", starting: "Démarrage…", stopping: "Arrêt en cours…", offline: "Hors ligne" };
+  const fmtB = (n) => n >= 1073741824 ? (n / 1073741824).toFixed(1) + " Go" : Math.round((n || 0) / 1048576) + " Mo";
+  const cur = () => ($("oxy-server").value === "kb" ? "kb" : "anomia");
+  function log(t, cls) {
+    const c = $("oxy-console"), d = document.createElement("div"); d.textContent = t; if (cls) d.style.color = cls;
+    c.appendChild(d); while (c.childElementCount > 400) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
+  }
+  window.oxySync = function () {
+    const blk = $("admin-oxy-block"); if (!blk) return;
+    const sc = staffScopes || {}, ok = staffRole === "admin" && (sc.anomia || sc.kb);
+    blk.classList.toggle("hidden", !ok);
+    [...$("oxy-server").options].forEach((o) => { o.hidden = o.disabled = !sc[o.value]; });
+    if (ok && !sc[$("oxy-server").value]) $("oxy-server").value = sc.anomia ? "anomia" : "kb";
+    if (ok) status();
+  };
+  async function status() {
+    const el = $("oxy-status"); el.textContent = "État : vérification…";
+    const r = await window.anomia.oxyCall("status", cur()).catch(() => null);
+    if (!r || !r.ok) { el.textContent = r && r.error === "oxy_not_configured" ? "État : l'API OxygenServ n'est pas encore configurée sur le serveur staff." : "État : indisponible."; return; }
+    el.textContent = `État : ${STATE[r.state] || r.state || "?"} · CPU ${Math.round(r.cpu || 0)} % · RAM ${fmtB(r.ram)} · Disque ${fmtB(r.disk)}`;
+  }
+  async function connectConsole() {
+    if (ws) { try { ws.close(); } catch (e) { /* ignore */ } ws = null; }
+    wsFor = cur(); $("oxy-console").textContent = "";
+    const t = await window.anomia.oxyCall("ws", wsFor).catch(() => null);
+    if (!t || !t.ok) { log("Console en direct indisponible. Les commandes restent utilisables.", "#f2b84b"); return; }
+    try {
+      ws = new WebSocket(t.socket);
+      ws.onopen = () => ws.send(JSON.stringify({ event: "auth", args: [t.token] }));
+      ws.onmessage = (m) => {
+        let d; try { d = JSON.parse(m.data); } catch (e) { return; }
+        if (d.event === "auth success") { log("Console connectée.", "#5eead4"); ws.send(JSON.stringify({ event: "send logs", args: [null] })); }
+        else if (d.event === "console output") (d.args || []).forEach((l) => log(String(l).replace(/\x1b\[[0-9;]*m/g, "")));
+        else if (d.event === "status") status();
+      };
+      ws.onclose = () => { if (ws) log("Console déconnectée.", "#f2b84b"); ws = null; };
+      ws.onerror = () => log("Console en direct indisponible. Les commandes restent utilisables.", "#f2b84b");
+    } catch (e) { log("Console en direct indisponible.", "#f2b84b"); }
+  }
+  $("oxy-server").addEventListener("change", () => { status(); connectConsole(); });
+  $("oxy-refresh").addEventListener("click", () => { status(); connectConsole(); });
+  document.querySelectorAll("[data-oxy]").forEach((b) => b.addEventListener("click", async () => {
+    const sig = b.dataset.oxy, name = cur() === "kb" ? "KannibAventure" : "Anomia RP";
+    const lab = { start: "démarrer", stop: "arrêter", restart: "redémarrer", kill: "forcer l'arrêt de" }[sig];
+    if (!window.confirm(`Confirmer : ${lab} ${name} ?`)) return;
+    const r = await window.anomia.oxyCall("power", cur(), { signal: sig }).catch(() => null);
+    log(r && r.ok ? `Signal « ${sig} » envoyé.` : "Échec de l'envoi du signal.", r && r.ok ? "#5eead4" : "#f87171");
+    setTimeout(status, 2500);
+  }));
+  async function sendCmd() {
+    const i = $("oxy-cmd"), cmd = i.value.trim(); if (!cmd) return; i.value = "";
+    log("> " + cmd, "#a5b4fc");
+    const r = await window.anomia.oxyCall("command", cur(), { cmd }).catch(() => null);
+    if (!r || !r.ok) log("Commande refusée ou serveur arrêté.", "#f87171");
+  }
+  $("oxy-send").addEventListener("click", sendCmd);
+  $("oxy-cmd").addEventListener("keydown", (e) => { if (e.key === "Enter") sendCmd(); });
+  // la console se connecte quand l'onglet Admin est affiché
+  const v = $("view-admin");
+  if (v) new MutationObserver(() => { if (!v.classList.contains("hidden") && !ws && !$("admin-oxy-block").classList.contains("hidden")) connectConsole(); }).observe(v, { attributes: true, attributeFilter: ["class"] });
+})();
 
 async function refreshAdminStats() {
   const stats = await window.anomia.getAdminStats();
@@ -2257,7 +2353,7 @@ async function loadStaff() {
 
 // --- Succès ---
 const ACHIEVEMENT_ICONS = {
-  secretSeeker: "🕵️", polyvalent: "🎭", viewer: "📺", kbHours1: "⏱️", kbHours10: "⏱️", kbHours25: "⏱️", kbHours50: "⏱️", kbHours100: "⌛", kbHours250: "⌛", kbAdvNether: "🔥", kbAdvDiamond: "💎", kbAdvTrade: "🤝", kbAdvBeacon: "🔆", kbAdvEnd: "🌌", kbAdvElytra: "🪽", kbAdvWither: "💀", kbAdvDragon: "🐉", kbAdvHunter: "🗡️", kbAdvCount10: "📜", kbAdvCount30: "📚", kbAdvCount60: "🎓", error404: "🚫", hunter3: "🎯", hunter10: "🏹", hunter25: "👑", tourDone: "🧭", themeSwitch: "🎨", riendur: "💜",
+  secretSeeker: "🕵️", polyvalent: "🎭", viewer: "📺", kbHours1: "⏱️", kbHours10: "⏱️", kbHours25: "⏱️", kbHours50: "⏱️", kbHours100: "⌛", kbHours250: "⌛", kbAdvNether: "🔥", kbAdvDiamond: "💎", kbAdvTrade: "🤝", kbAdvBeacon: "🔆", kbAdvEnd: "🌌", kbAdvElytra: "🪽", kbAdvWither: "💀", kbAdvDragon: "🐉", kbAdvHunter: "🗡️", kbAdvCount10: "📜", kbAdvCount30: "📚", kbAdvCount60: "🎓", error404: "🚫", hunter3: "🎯", hunter10: "🏹", hunter25: "👑", tourDone: "🧭", themeSwitch: "🎨", riendur: "💜", hotelWelcome: "🏨", hotelShop: "🛍️", hotelStyle: "🏠", hotelSit: "🛋️", hotelLounge: "🥂", hotelDecor: "🪴", hotelPro: "📐", hotelRich: "🪙", hotelNeighbor: "🚪", hotelHabitue: "⏳", hotelResident: "🔑",
   firstCharacter: "🧍", tutorialDone: "🎓", hasJob: "💼", hasVehicle: "🚗", hasHouse: "🏠",
   jobPromotion: "📈", money30k: "💵", money100k: "💰",
   drivingDistance100: "🛣️", drivingDistance500: "🛣️", drivingDistance1000: "🛣️",
@@ -2703,15 +2799,17 @@ setInterval(refreshNextRestart, 5 * 60000); // revérifie la config toutes les 5
 // Pour ajouter une explication, il suffit d'ajouter un bloc dans ce fichier.
 let tourSteps = [];
 let onboardingStep = 0;
+let tourMandatory = false; // premier lancement : tutoriel obligatoire (version courte, sans « Passer »)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isShown = (el) => el && el.getClientRects().length > 0;
 
-async function startTour() {
+async function startTour(mandatory) {
+  tourMandatory = mandatory === true;
   let all = [];
   try { all = await window.anomia.getTour(); } catch (e) { all = []; }
   if (!Array.isArray(all)) all = [];
   const staff = typeof isAdminUnlocked !== "undefined" && isAdminUnlocked;
-  tourSteps = all.filter((s) => s && s.text && (!s.staff || staff));
+  tourSteps = all.filter((s) => s && s.text && (!s.staff || staff)); // obligatoire ou non : tout le tutoriel
   if (!tourSteps.length) return;
   onboardingStep = 0;
   showOnboardingStep(1);
@@ -2742,6 +2840,12 @@ async function showOnboardingStep(dir) {
   document.getElementById("onboarding-progress").textContent = `${onboardingStep + 1}/${tourSteps.length}`;
   document.getElementById("onboarding-next").textContent = onboardingStep === tourSteps.length - 1 ? "Terminer" : "Suivant";
   document.getElementById("onboarding-prev").classList.toggle("hidden", onboardingStep === 0);
+  document.getElementById("onboarding-skip").classList.toggle("hidden", tourMandatory);
+  const vid = document.getElementById("onboarding-video");
+  if (step.video) {
+    if (!vid.getAttribute("src") || !vid.src.endsWith(step.video)) vid.src = step.video;
+    vid.classList.remove("hidden"); const pl = vid.play(); if (pl && pl.catch) pl.catch(() => {});
+  } else { vid.pause(); vid.classList.add("hidden"); }
   overlay.classList.remove("hidden");
   if (target) {
     const rect = target.getBoundingClientRect();
@@ -2752,7 +2856,7 @@ async function showOnboardingStep(dir) {
     let top = rect.bottom + 14;
     if (top + th > window.innerHeight - 10) top = Math.max(10, rect.top - th - 14); // pas la place dessous : au-dessus
     if (top < 10) top = Math.max(10, window.innerHeight - th - 10);
-    tooltip.style.cssText = `top:${top}px; left:${Math.max(20, Math.min(rect.left, window.innerWidth - 340))}px;`;
+    tooltip.style.cssText = `top:${top}px; left:${Math.max(20, Math.min(rect.left, window.innerWidth - 400))}px;`;
   } else {
     hl.classList.add("none");
     tooltip.style.cssText = "";
@@ -2761,8 +2865,10 @@ async function showOnboardingStep(dir) {
 }
 
 function finishOnboarding() {
+  const v = document.getElementById("onboarding-video"); if (v) v.pause();
+  tourMandatory = false;
   document.getElementById("onboarding-overlay").classList.add("hidden");
-  window.anomia.setSettings({ onboardingSeen: true });
+  window.anomia.setSettings({ onboardingSeen: true, tourV210: true });
   if (window.launcherAch) window.launcherAch.unlock("tourDone");
   try { selectServer("hub"); } catch (e) { /* ignore */ }
 }
@@ -2770,11 +2876,11 @@ function finishOnboarding() {
 document.getElementById("onboarding-next").addEventListener("click", () => { onboardingStep++; showOnboardingStep(1); });
 document.getElementById("onboarding-prev").addEventListener("click", () => { onboardingStep = Math.max(0, onboardingStep - 1); showOnboardingStep(-1); });
 document.getElementById("onboarding-skip").addEventListener("click", finishOnboarding);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("onboarding-overlay").classList.contains("hidden")) finishOnboarding(); });
-window.openGuide = startTour;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tourMandatory && !document.getElementById("onboarding-overlay").classList.contains("hidden")) finishOnboarding(); });
+window.openGuide = () => startTour(false);
 
 window.anomia.getSettings().then((settings) => {
-  if (!settings.onboardingSeen) setTimeout(startTour, 900); // laisse le launcher finir de s'afficher d'abord
+  if (!settings.tourV210) setTimeout(() => startTour(true), 900); // 2.1.0 : tout le monde (nouveaux et anciens) refait le tutoriel complet, sans pouvoir le passer; // laisse le launcher finir de s'afficher d'abord
 });
 
 // --- Rapports de crash FiveM ---
@@ -3114,6 +3220,25 @@ async function loadHubPlayers() {
   }
   document.getElementById("pl-kb-count").textContent = kb && kb.online ? `(${kb.count})` : "";
 }
+// Profil d'un joueur du launcher (amis, annuaire) : fiches Anomia RP et KannibAventure, si elles existent
+window.openFriendProfile = async function (name, online, place) {
+  showInfo(name, `<p class="hc-empty">Chargement du profil…</p>`);
+  const PLACES = { anomia: "En jeu sur Anomia RP", kannibaventure: "En jeu sur KannibAventure", hotel: "À Kannibal Hôtel", launcher: "Sur le launcher" };
+  const sec = async (server, label) => {
+    const p = await window.anomia.getPlayerProfile(server, name).catch(() => null);
+    if (!p || !p.ok) return `<div class="fp-sec"><b>${label}</b><small>Fiche indisponible pour le moment.</small></div>`;
+    if (!p.linked) return `<div class="fp-sec"><b>${label}</b><small>Aucun profil lié.</small></div>`;
+    const list = p.list || [], got = p.unlocked || {}, done = list.filter((d) => got[d.key]);
+    const hours = Math.floor((p.playSec || 0) / 3600);
+    const order = { gold: 0, silver: 1, bronze: 2, secret: 3 };
+    const top = done.slice().sort((x, y) => (order[x.rarity] ?? 9) - (order[y.rarity] ?? 9)).slice(0, 5).map((d) => `<li>${ACHIEVEMENT_ICONS[d.key] || "🏆"} ${escapeHtml(d.label)}</li>`).join("");
+    return `<div class="fp-sec"><b>${label}</b><small><b>${done.length}</b> / ${list.length} succès · <b>${hours}</b> h de jeu</small>${top ? `<ul class="player-top">${top}</ul>` : ""}</div>`;
+  };
+  const [a, k] = await Promise.all([sec("anomia", "Anomia RP"), sec("kannibaventure", "KannibAventure")]);
+  const st = online ? `<span class="fr-tag on">En ligne</span> ${escapeHtml(PLACES[place] || PLACES.launcher)}` : `<span class="fr-tag">Hors ligne</span>`;
+  showInfo(name, `<p style="margin:0 0 8px;font-size:12px;color:var(--text-dim)">${st}</p>${a}${k}`);
+};
+
 async function openPlayerProfile(server, key, shown) {
   const name = shown || key;
   showInfo(name, `<p class="hc-empty">Chargement de la fiche…</p>`);

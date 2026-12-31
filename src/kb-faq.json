@@ -1,6 +1,42 @@
 [
-  { "q": "C'est quoi KannibAventure ?", "a": "Un serveur Minecraft Java avec des mods et des plugins, créé par la communauté B2." },
-  { "q": "Quand ouvre le serveur ?", "a": "Pas de date pour l'instant. Le serveur est en développement. Le journal de dev t'informera des avancées." },
-  { "q": "Comment je rejoins ?", "a": "Via le Kannibal Launcher, avec ta connexion Discord. Rejoins aussi le Discord du serveur pour être prévenu de l'ouverture." },
-  { "q": "Il faut un compte Minecraft ?", "a": "Oui, un compte Minecraft Java Edition est nécessaire." }
+  {
+    "q": "C'est quoi KannibAventure ?",
+    "a": "Un serveur Minecraft Java avec des mods et des plugins, créé par la communauté B2."
+  },
+  {
+    "q": "Quand ouvre le serveur ?",
+    "a": "Pas de date pour l'instant. Le serveur est en développement. Le journal de dev t'informera des avancées."
+  },
+  {
+    "q": "Comment je rejoins ?",
+    "a": "Via le Kannibal Launcher, avec ta connexion Discord. Rejoins aussi le Discord du serveur pour être prévenu de l'ouverture."
+  },
+  {
+    "q": "Il faut un compte Minecraft ?",
+    "a": "Oui, un compte Minecraft Java Edition est nécessaire."
+  },
+  {
+    "q": "Où trouver la liste des mods ?",
+    "a": "Dans le [salon des mods](https://discord.com/channels/1357757210272469212/1357757368552652860) sur Discord, ou directement dans l'onglet « Mods » du launcher."
+  },
+  {
+    "q": "Où télécharger le Mod Pack ?",
+    "a": "Avec le launcher, tes mods sont installés et mis à jour pour toi. Sans le launcher, le Mod Pack est dans le [salon du Modpack](https://discord.com/channels/1357757210272469212/1358397489480208504)."
+  },
+  {
+    "q": "Comment mettre à jour les mods sans le launcher ?",
+    "a": "Télécharge la nouvelle version dans le [salon du Modpack](https://discord.com/channels/1357757210272469212/1358397489480208504), supprime tous tes mods actuels dans \\AppData\\Roaming\\.minecraft\\mods, puis glisse-y les nouveaux mods du dossier « ModsPacks V*** »."
+  },
+  {
+    "q": "J'ai besoin d'aide, que faire ?",
+    "a": "Plusieurs salons sont là pour t'aider : [aide](https://discord.com/channels/1357757210272469212/1370021905163223132), [aide 2](https://discord.com/channels/1357757210272469212/1370902852641488988), et [faire un don](https://discord.com/channels/1357757210272469212/1371994302426648676) pour soutenir le serveur. En cas de problème avec le jeu ou avec d'autres joueurs, ouvre un ticket dans le [salon des tickets](https://discord.com/channels/1357757210272469212/1371423126960738375)."
+  },
+  {
+    "q": "Quels sont les événements du serveur ?",
+    "a": "Selon les périodes, des événements sont organisés : aller dans le Nether, l'End, tuer des Boss, trouver des Temples de Mère, etc., à faire en communauté. Ne les fais pas seul : parles-en au rôle dédié et aux citoyen(ne)s pour ne pas avancer trop vite. Plus d'informations dans le [salon des événements](https://discord.com/channels/1357757210272469212/1372221324218597376)."
+  },
+  {
+    "q": "À quelle heure le serveur redémarre-t-il ?",
+    "a": "Le serveur redémarre tous les jours à 10h."
+  }
 ]

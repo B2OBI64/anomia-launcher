@@ -1,0 +1,42 @@
+name: Compiler l'APK Kannibal Admin
+
+# Lancement : onglet « Actions » du dépôt GitHub > « Compiler l'APK Kannibal Admin » > « Run workflow ».
+# L'APK se télécharge ensuite en bas de la page de l'exécution (section « Artifacts »).
+# Rien n'est publié sur les Releases : l'auto-mise à jour du launcher PC n'est pas touchée.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Préparer l'appli (adresses depuis config.js + données du launcher)
+        run: node mobile-admin/prepare.js
+
+      - name: Compiler l'APK
+        working-directory: mobile-admin/android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Nommer l'APK
+        run: cp mobile-admin/android/app/build/outputs/apk/release/app-release.apk KannibalAdmin.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KannibalAdmin-apk
+          path: KannibalAdmin.apk
+          if-no-files-found: error

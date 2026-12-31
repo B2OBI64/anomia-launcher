@@ -1,0 +1,13 @@
+EXPORT DES SUCCES MINECRAFT (KannibAventure) — depuis ton PC, sans console serveur
+
+1) Copie kb-export.config.example.json en kb-export.config.json et remplis-le :
+   - mode : "sftp" (port 22) ou "ftp" (port 21), selon ce que donne OxygenServ pour le serveur Minecraft.
+   - host / port / user / password : les identifiants FTP/SFTP du serveur Minecraft (panel OxygenServ > Fichiers / FTP).
+   - worldDir : le dossier du monde vu par le FTP (souvent "/world").
+   - usercachePath : "/usercache.json" (à la racine du serveur Minecraft).
+   - pushUrl : http://ADRESSE:PORT/b2_staffpanel/kbpush  (meme adresse que le lien kbach, avec kbpush)
+   - pushSecret : le meme secret que "set anomia_kb_push_secret" du server.cfg FiveM.
+   Ce fichier reste sur ton PC. Ne l'envoie a personne.
+2) Double-clic sur TESTER-UN-ENVOI.bat : doit afficher "OK : N joueur(s) envoye(s)".
+3) Double-clic sur LANCER-EN-CONTINU.bat : envoie toutes les 3 minutes tant que la fenetre est ouverte (ton PC doit rester allume).
+Il faut Node.js (deja installe si tu fais "npm start" du launcher).

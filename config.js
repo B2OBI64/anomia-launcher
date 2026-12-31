@@ -331,7 +331,19 @@ module.exports = {
         { key: "riendur", rarity: "secret", label: "Rien est trop dur", description: "GG Padur !", secret: true },
         { key: "polyvalent", rarity: "secret", label: "Polyvalent", description: "Jouer au moins une fois sur chacun des serveurs proposés", secret: true },
         { key: "collector", rarity: "gold", label: "Collectionneur", description: "Débloquer tous les thèmes secrets" },
-        { key: "viewer", rarity: "gold", label: "Viewers", description: "Regarder un live depuis le launcher" }
+        { key: "viewer", rarity: "gold", label: "Viewers", description: "Regarder un live depuis le launcher" },
+        // Kannibal Hôtel
+        { key: "hotelWelcome", rarity: "bronze", label: "Bienvenue à l'hôtel", description: "Entrer dans Kannibal Hôtel" },
+        { key: "hotelShop", rarity: "bronze", label: "Premier achat", description: "Acheter un objet, une forme ou un style à l'hôtel" },
+        { key: "hotelStyle", rarity: "bronze", label: "Nouveau chez-soi", description: "Changer la forme ou le style de ta chambre" },
+        { key: "hotelSit", rarity: "bronze", label: "Prends place", description: "T'asseoir sur un siège de l'hôtel" },
+        { key: "hotelLounge", rarity: "bronze", label: "Mondain", description: "Entrer dans un salon public de l'hôtel" },
+        { key: "hotelDecor", rarity: "silver", label: "Décorateur", description: "Avoir 10 meubles dans ta chambre" },
+        { key: "hotelPro", rarity: "gold", label: "Architecte d'intérieur", description: "Avoir 30 meubles dans ta chambre" },
+        { key: "hotelRich", rarity: "silver", label: "Tirelire", description: "Avoir 1 000 pièces en même temps à l'hôtel" },
+        { key: "hotelNeighbor", rarity: "silver", label: "Bon voisin", description: "Rendre visite à la chambre d'un autre joueur" },
+        { key: "hotelHabitue", rarity: "silver", label: "Habitué", description: "Passer 1 heure à l'hôtel" },
+        { key: "hotelResident", rarity: "gold", label: "Résident", description: "Passer 10 heures à l'hôtel" }
       ],
       exclusiveTitles: ["secretSeeker"]
     },

@@ -1,0 +1,11 @@
+{
+  "mode": "sftp",
+  "host": "os-01-02.oxygenserv.com",
+  "port": 2022,
+  "user": "b2obi64.91f975a3",
+  "password": "-Boobi64100-",
+  "worldDir": "/world/",
+  "usercachePath": "/usercache.json",
+  "pushUrl": "http://185.44.80.32:30140/b2_staffpanel/kbpush)",
+  "pushSecret": "10412924"
+}

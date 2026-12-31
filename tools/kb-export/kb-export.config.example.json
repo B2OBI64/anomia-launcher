@@ -1,0 +1,11 @@
+{
+  "mode": "sftp",
+  "host": "A_REMPLIR (adresse FTP/SFTP donnée par OxygenServ)",
+  "port": 22,
+  "user": "A_REMPLIR",
+  "password": "A_REMPLIR",
+  "worldDir": "/world",
+  "usercachePath": "/usercache.json",
+  "pushUrl": "A_REMPLIR (http://ADRESSE:PORT/b2_staffpanel/kbpush)",
+  "pushSecret": "A_REMPLIR (le même secret que anomia_kb_push_secret dans server.cfg)"
+}

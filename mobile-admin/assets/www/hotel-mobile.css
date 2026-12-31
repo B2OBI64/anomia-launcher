@@ -1,0 +1,17 @@
+/* Réglages tactiles de l'hôtel dans l'appli mobile (chargé en plus de hotel.css) */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text;user-select:text}
+#cv{touch-action:none}
+.top{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;padding-right:96px} /* place pour « Quitter » */
+.brand{font-size:16px}
+.btn{min-height:40px;padding:8px 14px}
+.tabs button{min-height:46px}
+.sbar{padding:6px 10px}
+.sbar h1{font-size:18px}
+.dock{flex-wrap:wrap;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.chat input{min-height:40px;font-size:16px} /* 16px : évite le zoom automatique du clavier */
+@media(max-width:860px){
+  .app{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+  .tile{min-height:64px}
+  .pbody{-webkit-overflow-scrolling:touch}
+}

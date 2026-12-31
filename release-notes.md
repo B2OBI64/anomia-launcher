@@ -1,4 +1,23 @@
-# 2.0.9 — Accueil plus libre à réorganiser
+# 2.1.0 — Kannibal Hôtel et nouvelle interface
+
+- Forme des boutons au choix : Classique, Cubique, Ronde (et Vice City, à débloquer avec le thème secret).
+- Hôtel : menu réorganisé en 5 onglets (Inventaire, Boutique, Chambre, Personnage, Succès) avec recherche et filtres.
+- Kannibal Hôtel a son bouton et son logo parmi les serveurs de jeux.
+- 11 succès liés à l'hôtel.
+- Plus de faux joueurs ni de faux salons à l'hôtel ; 16 formes de pièces.
+- Admins : gestion des salons, argent illimité et tout débloqué.
+- Règlement KannibAventure mis à jour.
+- Nouveau : Kannibal Hôtel (mini monde dans le launcher) : ta chambre, tes meubles, la visite des autres joueurs.
+- Salons publics créés par les admins, ouverts en permanence même vides.
+- Gain de pièces au fil du temps passé dans l'hôtel (en pause si le launcher est en arrière-plan ou si un jeu est lancé).
+- Objets réservés aux abonnés, compteur de mois d'abonnement et médailles.
+- Personnages pixel-art personnalisables.
+- Tu peux t'asseoir sur les canapés et les chaises, et poser des objets sur les tables.
+- Beaucoup plus de mobilier, dont 27 objets débloqués par des succès du launcher et d'Anomia.
+- Styles d'appartement synchronisés avec les thèmes du launcher, et de nouveaux styles.
+- Interface Nocturne, avec une option « Ancienne apparence ».
+
+## Rappel 2.0.9 — Accueil plus libre à réorganiser
 
 
 - KannibAventure : règlement ajouté dans l'onglet Règlement, avec liens directs vers les salons Discord.
@@ -31,3 +50,4 @@
 - Menu Touches : rappel « Pense à configurer tes touches en jeu » et touches des mods KannibAventure.
 - KannibAventure : liste des mods à jour et catégorie « Mods » décrite en français.
 - Tutoriel mis à jour.
+- Hôtel : plus de 1 300 nouveaux objets en pixel-art (onglet Packs de la boutique) et nouveau mobilier isométrique (canapés, canapé d'angle, fauteuils, tables, lits).

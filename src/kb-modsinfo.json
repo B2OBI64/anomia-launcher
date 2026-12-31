@@ -110,12 +110,6 @@
       "icon": ""
     },
     {
-      "name": "Horde Hoard",
-      "description": "Des trésors gardés par des hordes à piller.",
-      "url": "",
-      "icon": ""
-    },
-    {
       "name": "Humvil Mod",
       "description": "Ajoute des véhicules de type Humvee à conduire dans le monde.",
       "url": "",
@@ -164,6 +158,12 @@
       "icon": ""
     },
     {
+      "name": "Lighty",
+      "description": "Affiche les zones sombres où les monstres peuvent apparaître (superposition de lumière).",
+      "url": "",
+      "icon": ""
+    },
+    {
       "name": "Macaw's (portes, clôtures, meubles, luminaires, tableaux, toits, trappes, fenêtres)",
       "description": "La série Macaw's : des dizaines de variantes pour construire et décorer.",
       "url": "",
@@ -178,6 +178,12 @@
     {
       "name": "Medieval Buildings / End / Nether",
       "description": "Des bâtiments médiévaux à découvrir en Overworld, dans le Nether et dans l'End.",
+      "url": "",
+      "icon": ""
+    },
+    {
+      "name": "Mineable Spawner",
+      "description": "Permet de casser les cages à monstres avec n'importe quelle pioche, et l'œuf d'apparition tombe aussi.",
       "url": "",
       "icon": ""
     },
@@ -266,6 +272,12 @@
       "icon": ""
     },
     {
+      "name": "Simple Zoom",
+      "description": "Un zoom simple, avec une touche personnalisable.",
+      "url": "",
+      "icon": ""
+    },
+    {
       "name": "Sodium",
       "description": "Améliore énormément les performances et la fluidité.",
       "url": "",
@@ -280,12 +292,6 @@
     {
       "name": "Structory / Structory Towers",
       "description": "Des structures et des tours variées dans le monde.",
-      "url": "",
-      "icon": ""
-    },
-    {
-      "name": "Structure",
-      "description": "Ajoute des structures supplémentaires au monde.",
       "url": "",
       "icon": ""
     },

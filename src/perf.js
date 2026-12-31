@@ -1,3 +1,6 @@
+// 2.1.0 : applique l'apparence tout de suite (avant le premier affichage) pour éviter un flash.
+try { document.documentElement.setAttribute("data-ui", localStorage.getItem("uiStyle") === "classic" ? "classic" : "nocturne"); } catch (e) { document.documentElement.setAttribute("data-ui", "nocturne"); }
+try { document.documentElement.setAttribute("data-btnshape", localStorage.getItem("btnShapeEff") || "classic"); } catch (e) { document.documentElement.setAttribute("data-btnshape", "classic"); }
 // Économie de ressources (2.0.9 : aussi les minuteurs d'1 s, et les animations CSS sont suspendues) : les actualisations périodiques sont suspendues quand la fenêtre est réduite ou cachée,
 // puis une actualisation unique est faite au retour.
 (function () {

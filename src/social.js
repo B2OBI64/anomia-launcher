@@ -95,8 +95,9 @@
   function render() {
     updateBadge();
     $("fr-invis").checked = settings().friendsInvisible === true;
+    $("fr-only").checked = settings().friendsOnly === true;
     const on = fr.friends.filter((f) => f.online), off = fr.friends.filter((f) => !f.online);
-    const row = (f) => `<div class="fr-row"><span class="fr-dot ${f.online ? "on" : ""}"></span><div class="fr-name"><b>${esc(f.name)}</b><small>${f.online ? esc(PLACE[f.s] || PLACE.launcher) : "Hors ligne"}</small></div><button class="btn-copy" data-fr="remove" data-uid="${esc(f.uid)}">Retirer</button></div>`;
+    const row = (f) => `<div class="fr-row"><span class="fr-dot ${f.online ? "on" : ""}"></span><div class="fr-name"><b>${esc(f.name)}</b><small>${f.online ? esc(PLACE[f.s] || PLACE.launcher) : "Hors ligne"}</small></div><button class="btn-copy" data-fr="profile" data-name="${esc(f.name)}" data-on="${f.online ? 1 : 0}" data-s="${esc(f.s || "")}">Profil</button><button class="btn-copy" data-fr="remove" data-uid="${esc(f.uid)}">Retirer</button></div>`;
     $("fr-online").innerHTML = on.map(row).join("") || `<p class="hc-empty">Aucun ami en ligne.</p>`;
     $("fr-offline").innerHTML = off.map(row).join("");
     $("fr-off-title").classList.toggle("hidden", !off.length);
@@ -140,13 +141,14 @@
     $("fr-members").innerHTML = shown.map((m) => {
       const status = m.on ? `<span class="fr-tag on">En ligne</span>` : `<span class="fr-tag">Sur le launcher</span>`;
       const btn = m.rel === "o" ? `<button class="btn-copy" disabled>Demande envoyée</button>` : m.rel === "i" ? `<button class="btn-connect" data-fr="accept" data-uid="${esc(m.uid)}">Accepter</button>` : `<button class="btn-copy" data-fr="addm" data-uid="${esc(m.uid)}">Ajouter</button>`;
-      return `<div class="fr-row ${m.l ? "" : "dim"}"><span class="fr-dot ${m.on ? "on" : ""}"></span><div class="fr-name"><b>${esc(m.name)}</b><small>@${esc(m.u || "?")} ${status}</small></div>${btn}</div>`;
+      return `<div class="fr-row ${m.l ? "" : "dim"}"><span class="fr-dot ${m.on ? "on" : ""}"></span><div class="fr-name"><b>${esc(m.name)}</b><small>@${esc(m.u || "?")} ${status}</small></div><button class="btn-copy" data-fr="profile" data-name="${esc(m.name)}" data-on="${m.on ? 1 : 0}" data-s="">Profil</button>${btn}</div>`;
     }).join("");
     $("fr-members-note").textContent = list.length > 40 ? `${list.length - 40} autres joueurs : affine ta recherche.` : (!list.length ? "Aucun joueur du launcher trouvé." : "");
   }
   $("fr-add").addEventListener("input", renderMembers);
   $("view-friends").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-fr]"); if (!b || b.disabled) return;
+    if (b.dataset.fr === "profile") { if (window.openFriendProfile) window.openFriendProfile(b.dataset.name, b.dataset.on === "1", b.dataset.s); return; }
     const a = b.dataset.fr === "addm" ? "add" : b.dataset.fr, msg = $("fr-msg");
     const r = await act(a, { uid: b.dataset.uid });
     if (a === "add") {
@@ -157,6 +159,7 @@
     renderMembers();
   });
   $("fr-invis").addEventListener("change", (e) => saveSetting({ friendsInvisible: e.target.checked }));
+  $("fr-only").addEventListener("change", (e) => saveSetting({ friendsOnly: e.target.checked }));
   setInterval(loadFriends, 45000);
   setTimeout(loadFriends, 6000);
 

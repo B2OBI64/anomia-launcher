@@ -1,0 +1,10 @@
+{
+  "name": "b2_kbsync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synchronisation des succes Minecraft pour le Kannibal Launcher",
+  "dependencies": {
+    "basic-ftp": "^5.0.5",
+    "ssh2-sftp-client": "^11.0.0"
+  }
+}

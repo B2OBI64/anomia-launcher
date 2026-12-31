@@ -24,12 +24,14 @@
 --   GET /b2_staffpanel/rolecheck/anomia|kannibaventure -> { citizen: true|false|null } (role citoyen requis pour jouer)
 --   GET /b2_staffpanel/events/list|join|leave|create|delete  -> evenements (create/delete : admin Kannibal Team)
 --   GET /b2_staffpanel/friends/ping|list|add|accept|decline|cancel|remove -> amis (compte Discord)
+--   /b2_staffpanel/hotel/... -> Kannibal Hotel (profils, chambres, salons publics, presence/chat) : voir HOTEL-SERVEUR.md
 --   GET /b2_staffpanel/arcade/scores|submit?game=qub3z|galaxor&score=N -> mini-jeux du launcher (abonnes Twitch uniquement), classement partage
 --   GET /b2_staffpanel/announce/list|img|create|delete -> annonces importantes (create/delete : admin Kannibal Team)
 --   GET /b2_staffpanel/kbdevlog/list|create|delete -> journal de dev KannibAventure (create/delete : admin KB)
 --   GET /b2_staffpanel/polls/list|vote|create|close|delete  -> sondages (list/vote : Discord ; create/close/delete : fondateur/admin Kannibal Team)
 --   GET /b2_staffpanel/subcheck -> { sub } (en-tete x-discord-token) : role abonne sur Kannibal Team (convar anomia_sub_role_id)
--- Lecture seule : aucune action (kick/ban...) n'est possible depuis le launcher.
+-- Actions possibles depuis le launcher/l'appli : maintenance, annonces/evenements/sondages, hotel et, pour les admins Anomia, GET /b2_staffpanel/players/kick?id=N&reason=... (exclusion d'un joueur, motif obligatoire).
+-- Pas de ban : l'exclusion deconnecte le joueur, il peut revenir. Journal en console ; webhook Discord optionnel via le convar anomia_audit_webhook.
 -- ============================================================
 
 local failures = {} -- anti brute-force : 8 essais ratés / minute / adresse
@@ -62,6 +64,7 @@ local function adminRoleList()
     return list
 end
 local KB_MAINT_KEY = "kb_maintenance"           -- etat de maintenance de KannibAventure (persistant)
+local deadTokenLogged = nil
 local roleCache = {} -- jeton Discord -> { role, expires } (60 s)
 -- Statut Minecraft mis en cache (1 requete par minute max, quel que soit le nombre de joueurs du launcher)
 -- Convar : set anomia_kb_host "ip:port"  (si absente, le launcher interroge lui-meme le serveur)
@@ -92,6 +95,28 @@ do
     local raw = GetResourceKvpString(KB_STATS_KEY)
     if raw then local ok, j = pcall(json.decode, raw) if ok and type(j) == "table" then kbStats = j end end
 end
+-- Remplace les donnees de succes (depuis la route kbpush OU l'export kbIngest de la ressource b2_kbsync)
+local function kbIngest(rawPlayers)
+    local players, n = {}, 0
+    for uuid, p in pairs(rawPlayers) do
+        if type(p) == "table" then
+            players[(tostring(uuid):lower():gsub("-", ""))] = { name = tostring(p.name or ""), adv = type(p.adv) == "table" and p.adv or {}, playTicks = tonumber(p.playTicks) or 0 }
+            n = n + 1
+        end
+    end
+    kbStats = { players = players, at = os.time() }
+    SetResourceKvp(KB_STATS_KEY, json.encode(kbStats))
+    return n
+end
+exports("kbIngest", function(rawPlayers)
+    if type(rawPlayers) ~= "table" then return 0 end
+    return kbIngest(rawPlayers)
+end)
+exports("kbInfo", function()
+    local n = 0
+    for _ in pairs(kbStats.players) do n = n + 1 end
+    return { count = n, at = kbStats.at }
+end)
 local function kbPlayerView(p)
     return { name = p.name, adv = p.adv or {}, playTicks = p.playTicks or 0, at = kbStats.at }
 end
@@ -155,7 +180,17 @@ local function getDiscordRole(token, cb)
     PerformHttpRequest("https://discord.com/api/v10/users/@me", function(status, body)
         local ok, user = pcall(json.decode, body or "")
         if status ~= 200 or not ok or not user or not user.id then
-            print(("[b2_staffpanel] Jeton Discord refuse (HTTP %s)."):format(tostring(status)))
+            -- jeton perime (les jetons Discord durent ~7 jours) : on memorise le refus 5 min
+            -- et on ne log qu'une fois, sinon un launcher non reconnecte spamme la console
+            if status == 401 or status == 403 then
+                roleCache[token] = { role = nil, reason = "token_expired", scopes = nil, expires = os.time() + 300 }
+                if not deadTokenLogged or os.time() - deadTokenLogged > 300 then
+                    deadTokenLogged = os.time()
+                    print("[b2_staffpanel] Jeton Discord refuse (HTTP " .. tostring(status) .. ") : un launcher doit se reconnecter a Discord (message limite a 1 par 5 min).")
+                end
+            else
+                print(("[b2_staffpanel] Jeton Discord refuse (HTTP %s)."):format(tostring(status)))
+            end
             cb(nil, "token_expired")
             return
         end
@@ -699,6 +734,41 @@ local function handleArcade(req, res, headers)
     end)
 end
 
+
+-- ============================================================
+-- Recap annuel (2.1.0) : donnees du joueur connecte (jeton Discord). Lecture seule.
+-- Renvoie : since (1re connexion du launcher), anomiaSec, arcade {qub3z,galaxor} = { score, rank }, polls (sondages repondus)
+-- Les heures KannibAventure et les themes caches viennent du launcher lui-meme.
+-- ============================================================
+local function handleRecap(req, res, headers)
+    local token = headers["x-discord-token"]
+    discordUser(token, function(me, myName)
+        if not me then send(res, 401, { error = "discord_required" }) return end
+        local users = loadJsonKey(USERS_KEY, {})
+        local u = users[me]
+        if not u then u = { n = myName, t = os.time() } users[me] = u end
+        if not u.f then u.f = u.t or os.time() SetResourceKvp(USERS_KEY, json.encode(users)) end
+        local out = { ok = true, since = u.f, anomiaSec = 0, arcade = {}, polls = 0 }
+        for _, g in ipairs({ "qub3z", "galaxor" }) do
+            local board = loadJsonKey("b2sp_arcade_" .. g, {})
+            local mine = board[me]
+            if mine then
+                local rank = 1
+                for uid, e in pairs(board) do if uid ~= me and (e.s or 0) > (mine.s or 0) then rank = rank + 1 end end
+                out.arcade[g] = { score = mine.s or 0, rank = rank, total = (function() local n = 0 for _ in pairs(board) do n = n + 1 end return n end)() }
+            end
+        end
+        for _, p in ipairs(loadPolls()) do if p.votes and p.votes[me] then out.polls = out.polls + 1 end end
+        local okDb = pcall(function()
+            exports.oxmysql:execute("SELECT COALESCE(SUM(playtime_seconds), 0) AS total FROM anomia_discord_links WHERE discord_id = ?", { me }, function(rows)
+                out.anomiaSec = (rows and rows[1] and tonumber(rows[1].total)) or 0
+                send(res, 200, out)
+            end)
+        end)
+        if not okDb then send(res, 200, out) end
+    end)
+end
+
 local function handleFriends(req, res, headers)
     local path = tostring(req.path or "")
     local action = path:match("friends/(%a+)") or "list"
@@ -709,14 +779,14 @@ local function handleFriends(req, res, headers)
         local u = users[me]
         local now = os.time()
         if not u or u.n ~= myName or u.u ~= myUser or (now - (u.t or 0)) > 3600 then
-            users[me] = { n = myName, u = myUser, t = now }
+            users[me] = { n = myName, u = myUser, t = now, f = (u and (u.f or u.t)) or now } -- f = premiere fois vue (recap annuel)
             SetResourceKvp(USERS_KEY, json.encode(users))
         end
         local fr = loadFr(me)
         if action == "ping" then
             local st = qparam(path, "s")
             if st ~= "anomia" and st ~= "kb" then st = "launcher" end
-            presence[me] = { s = st, t = now, inv = qparam(path, "inv") == "1" }
+            presence[me] = { s = st, t = now, inv = qparam(path, "inv") == "1", fo = qparam(path, "fo") == "1" }
             send(res, 200, { ok = true })
             return
         end
@@ -730,6 +800,8 @@ local function handleFriends(req, res, headers)
             for id, info in pairs(users) do
                 if id ~= me and (info.t or 0) > 0 then
                     local on = isOnline(id)
+                    -- « Visible uniquement par mes amis » : les autres joueurs le voient comme hors ligne
+                    if on and presence[id].fo and rel[id] ~= "f" then on = false end
                     out[#out + 1] = { uid = id, name = info.n, u = info.u, l = 1, on = on and 1 or 0, s = on and presence[id].s or nil, rel = rel[id] }
                 end
             end
@@ -982,6 +1054,279 @@ local function buildOnline(cb)
     end
 end
 
+
+-- ============================================================
+-- Kannibal Hotel (mini-jeu du launcher) : profils, chambres, salons publics, presence et chat
+--   GET  /b2_staffpanel/hotel/me              -> { profile }
+--   POST /b2_staffpanel/hotel/save            -> enregistre le profil du joueur
+--   GET  /b2_staffpanel/hotel/rooms           -> chambres des autres joueurs
+--   GET  /b2_staffpanel/hotel/room?id=        -> entre chez un joueur (403 si acces bloque)
+--   GET  /b2_staffpanel/hotel/lounges|lounge?id=   -> salons publics (toujours ouverts)
+--   POST /b2_staffpanel/hotel/lounge/save|delete   -> reserve aux admins (verifie ICI, jamais cote client)
+--   POST /b2_staffpanel/hotel/sync            -> presence + chat (interrogation toutes les ~1,2 s)
+-- Les profils et salons sont gardes en KVP ; la presence et le chat sont en memoire (perdus au redemarrage, c'est voulu).
+-- ============================================================
+local HOTEL_P = "b2hotel_p_"
+local HOTEL_IDX = "b2hotel_index"
+local HOTEL_LOUNGES = "b2hotel_lounges"
+local HOTEL_MAX_ITEMS = 400
+local HOTEL_MAX_LOUNGES = 30
+local hotelRooms = {}      -- cle de salle -> { users = { [uid] = {...} }, chat = { {id, uid, text} }, seq = 0 }
+local hotelWhere = {}      -- uid -> cle de salle actuelle
+local hotelLastSync = {}   -- uid -> os.clock() du dernier envoi
+local hotelLastSay = {}    -- uid -> os.time() du dernier message
+
+local function hId(v) return (tostring(v or ""):gsub("[^%w_%-]", ""):sub(1, 40)) end
+local function hStr(v, n) return (tostring(v or ""):gsub("[%c]", ""):sub(1, n or 40)) end
+local function hInt(v, lo, hi) v = math.floor(tonumber(v) or 0) if v < lo then v = lo elseif v > hi then v = hi end return v end
+local function hNum(v, lo, hi) v = tonumber(v) or 0 if v ~= v then v = 0 end if v < lo then v = lo elseif v > hi then v = hi end return v end
+local function hColor(uid) local h = 7 for c in tostring(uid):gmatch(".") do h = (h * 31 + c:byte()) % 360 end return ("hsl(%d,65%%,55%%)"):format(h) end
+
+local function hList(t, maxn, maxlen)
+    local out = {}
+    if type(t) ~= "table" then return out end
+    for i = 1, math.min(#t, maxn) do if type(t[i]) == "string" then out[#out + 1] = hStr(t[i], maxlen or 60) end end
+    return out
+end
+
+-- Profil : on ne garde que les champs connus, tailles bornees (le client n'est pas fiable)
+local function hCleanProfile(p)
+    if type(p) ~= "table" then return nil end
+    local out = { v = 1, look = {}, inv = {}, items = {} }
+    if type(p.look) == "table" then for _, k in ipairs({ "skin", "hair", "hs", "hat", "hatc", "acc", "top", "shirt", "bot", "pants" }) do out.look[k] = hInt(p.look[k], 0, 200) end if p.look.kb ~= nil then out.look.kb = hInt(p.look.kb, 0, 200) end for _, k in ipairs({ "cg", "cb", "ce", "cm", "ch", "cc", "ct", "cp", "cs", "ca", "ca2" }) do if p.look[k] ~= nil then out.look[k] = hInt(p.look[k], 0, 200) end end end
+    out.coins = hInt(p.coins, 0, 1000000000)
+    out.play = hInt(p.play, 0, 1000000000)
+    out.tot = hInt(p.tot, 0, 1000000000)
+    out.months = hInt(p.months, 0, 999)
+    out.owned = hList(p.owned, 3000)
+    out.unl = hList(p.unl, 500)
+    out.claimed = hList(p.claimed, 500)
+    out.visited = hList(p.visited, 500, 40)
+    if type(p.inv) == "table" then local n = 0 for k, v in pairs(p.inv) do if n < 3000 and type(k) == "string" then out.inv[hStr(k, 60)] = hInt(v, 0, 9999) n = n + 1 end end end
+    out.open = p.open ~= false
+    out.shape = hId(p.shape) out.style = hId(p.style)
+    if type(p.items) == "table" then
+        for i = 1, math.min(#p.items, HOTEL_MAX_ITEMS) do
+            local it = p.items[i]
+            if type(it) == "table" and type(it.type) == "string" then out.items[#out.items + 1] = { type = hStr(it.type, 60), x = hInt(it.x, 0, 63), y = hInt(it.y, 0, 63), rot = hInt(it.rot, 0, 3) } end
+        end
+    end
+    return out
+end
+local function hLay(items)
+    local lay = {}
+    for _, it in ipairs(items or {}) do lay[#lay + 1] = { it.type, it.x, it.y, it.rot } end
+    return lay
+end
+local function hCleanLounge(l)
+    if type(l) ~= "table" then return nil end
+    local id = hId(l.id) if id == "" then return nil end
+    local lay = {}
+    if type(l.lay) == "table" then
+        for i = 1, math.min(#l.lay, HOTEL_MAX_ITEMS) do
+            local e = l.lay[i]
+            if type(e) == "table" and type(e[1]) == "string" then lay[#lay + 1] = { hStr(e[1], 60), hInt(e[2], 0, 63), hInt(e[3], 0, 63), hInt(e[4], 0, 3) } end
+        end
+    end
+    return { id = id, name = hStr(l.name, 40) ~= "" and hStr(l.name, 40) or "Salon", shape = hId(l.shape), style = hId(l.style), perm = true, lay = lay }
+end
+
+local function hFresh(room, now)
+    local n = 0
+    if room then for uid, u in pairs(room.users) do if now - u.t <= 10 then n = n + 1 else room.users[uid] = nil end end end
+    return n
+end
+local function hIsAdmin(token, cb)
+    getDiscordRole(token, function(role, _, scopes)
+        cb(role == "admin" and type(scopes) == "table" and (scopes.kt or scopes.anomia or scopes.kb) and true or false)
+    end)
+end
+local function hReadBody(req, cb)
+    req.setDataHandler(function(body)
+        if #(body or "") > 60000 then cb(nil) return end
+        local ok, j = pcall(json.decode, body or "")
+        cb(ok and type(j) == "table" and j or nil)
+    end)
+end
+
+local function handleHotel(req, res, headers)
+    local path = tostring(req.path or "")
+    local action = path:match("hotel/([%a/]+)") or ""
+    local token = headers["x-discord-token"]
+    local function run(body)
+        discordUser(token, function(me, myName)
+            if not me then send(res, 401, { error = "discord_required" }) return end
+            local now = os.time()
+            local index = loadJsonKey(HOTEL_IDX, {})
+
+            if action == "me" then
+                local raw = GetResourceKvpString(HOTEL_P .. me)
+                local ok, prof = pcall(json.decode, raw or "")
+                send(res, 200, { profile = (ok and type(prof) == "table") and prof or nil })
+                return
+            end
+
+            if action == "save" then
+                local prof = hCleanProfile(body)
+                if not prof then send(res, 400, { error = "bad_body" }) return end
+                SetResourceKvp(HOTEL_P .. me, json.encode(prof))
+                index[me] = { n = hStr(myName, 32), shape = prof.shape, style = prof.style, open = prof.open, t = now }
+                SetResourceKvp(HOTEL_IDX, json.encode(index))
+                send(res, 200, { ok = true })
+                return
+            end
+
+            if action == "rooms" then
+                local arr = {}
+                for uid, e in pairs(index) do
+                    if uid ~= me then arr[#arr + 1] = { id = uid, name = e.n or "?", room = "Chambre de " .. (e.n or "?"), col = hColor(uid), shape = e.shape ~= "" and e.shape or "petit", style = e.style ~= "" and e.style or "violet", open = e.open ~= false, vis = hFresh(hotelRooms["u:" .. uid], os.time()), t = e.t or 0 } end
+                end
+                table.sort(arr, function(a, b) if a.open ~= b.open then return a.open end return a.t > b.t end)
+                while #arr > 60 do arr[#arr] = nil end
+                send(res, 200, { rooms = arr })
+                return
+            end
+
+            if action == "room" then
+                local id = hId(qparam(path, "id"))
+                local e = index[id]
+                if not e then send(res, 404, { error = "notfound" }) return end
+                if e.open == false and id ~= me then send(res, 403, { error = "blocked" }) return end
+                local ok, prof = pcall(json.decode, GetResourceKvpString(HOTEL_P .. id) or "")
+                if not ok or type(prof) ~= "table" then send(res, 404, { error = "notfound" }) return end
+                send(res, 200, { room = { id = id, name = e.n or "?", room = "Chambre de " .. (e.n or "?"), shape = prof.shape, style = prof.style, lay = hLay(prof.items), open = prof.open ~= false } })
+                return
+            end
+
+            if action == "lounges" then
+                local out = {}
+                for id, l in pairs(loadJsonKey(HOTEL_LOUNGES, {})) do out[#out + 1] = { id = id, name = l.name, shape = l.shape, style = l.style, perm = true, vis = hFresh(hotelRooms["l:" .. id], os.time()) } end
+                table.sort(out, function(a, b) return tostring(a.name) < tostring(b.name) end)
+                send(res, 200, { lounges = out })
+                return
+            end
+            if action == "lounge" then
+                local id = hId(qparam(path, "id"))
+                local l = loadJsonKey(HOTEL_LOUNGES, {})[id]
+                if not l then send(res, 404, { error = "notfound" }) return end
+                send(res, 200, { lounge = l })
+                return
+            end
+            if action == "lounge/save" or action == "lounge/delete" then
+                hIsAdmin(token, function(isAdmin)
+                    if not isAdmin then send(res, 403, { error = "admin_only" }) return end
+                    local lounges = loadJsonKey(HOTEL_LOUNGES, {})
+                    if action == "lounge/delete" then
+                        local id = hId(body and body.id)
+                        lounges[id] = nil
+                        SetResourceKvp(HOTEL_LOUNGES, json.encode(lounges))
+                        hotelRooms["l:" .. id] = nil
+                        send(res, 200, { ok = true })
+                        return
+                    end
+                    local l = hCleanLounge(body)
+                    if not l then send(res, 400, { error = "bad_body" }) return end
+                    local count = 0 for _ in pairs(lounges) do count = count + 1 end
+                    if not lounges[l.id] and count >= HOTEL_MAX_LOUNGES then send(res, 400, { error = "too_many_lounges" }) return end
+                    lounges[l.id] = l
+                    SetResourceKvp(HOTEL_LOUNGES, json.encode(lounges))
+                    send(res, 200, { ok = true })
+                end)
+                return
+            end
+
+            if action == "sync" then
+                local c = GetGameTimer() / 1000
+                if hotelLastSync[me] and c - hotelLastSync[me] < 0.4 then send(res, 429, { error = "too_fast" }) return end
+                hotelLastSync[me] = c
+                local function leave()
+                    local prev = hotelWhere[me]
+                    if prev and hotelRooms[prev] then hotelRooms[prev].users[me] = nil end
+                    hotelWhere[me] = nil
+                end
+                if not body or body.leave == true then leave() send(res, 200, { ok = true }) return end
+                local key = tostring(body.room or "")
+                local rkey
+                if key == "me" then rkey = "u:" .. me
+                elseif key:sub(1, 2) == "u:" then rkey = "u:" .. hId(key:sub(3))
+                elseif key:sub(1, 2) == "l:" then rkey = "l:" .. hId(key:sub(3))
+                else send(res, 400, { error = "bad_room" }) return end
+                local kind, rid = rkey:sub(1, 1), rkey:sub(3)
+                if kind == "u" and rid ~= me then
+                    local e = index[rid]
+                    if not e then send(res, 404, { error = "notfound" }) return end
+                    if e.open == false then send(res, 403, { error = "blocked" }) return end
+                elseif kind == "l" then
+                    if not loadJsonKey(HOTEL_LOUNGES, {})[rid] then send(res, 404, { error = "notfound" }) return end
+                end
+                if hotelWhere[me] ~= rkey then leave() hotelWhere[me] = rkey end
+                local room = hotelRooms[rkey]
+                if not room then room = { users = {}, chat = {}, seq = 0 } hotelRooms[rkey] = room end
+                local look = {}
+                if type(body.look) == "table" then for _, k in ipairs({ "skin", "hair", "hs", "hat", "hatc", "acc", "top", "shirt", "bot", "pants" }) do look[k] = hInt(body.look[k], 0, 200) end if body.look.kb ~= nil then look.kb = hInt(body.look.kb, 0, 200) end for _, k in ipairs({ "cg", "cb", "ce", "cm", "ch", "cc", "ct", "cp", "cs", "ca", "ca2" }) do if body.look[k] ~= nil then look[k] = hInt(body.look[k], 0, 200) end end end
+                local sit
+                if type(body.sit) == "table" then sit = { cx = hInt(body.sit.cx, 0, 63), cy = hInt(body.sit.cy, 0, 63), v = { hInt(type(body.sit.v) == "table" and body.sit.v[1], -1, 1), hInt(type(body.sit.v) == "table" and body.sit.v[2], -1, 1) } } end
+                room.users[me] = { name = hStr(myName, 24), look = look, x = hNum(body.x, 0, 64), y = hNum(body.y, 0, 64), dir = hInt(body.dir, 0, 3), sit = sit, wave = body.wave == true, t = now }
+                local text = body.say ~= nil and hStr(body.say, 60) or ""
+                if text ~= "" and (now - (hotelLastSay[me] or 0)) >= 1 then
+                    hotelLastSay[me] = now
+                    room.seq = room.seq + 1
+                    room.chat[#room.chat + 1] = { id = room.seq, uid = me, text = text }
+                    while #room.chat > 40 do table.remove(room.chat, 1) end
+                end
+                local users = {}
+                for uid, u in pairs(room.users) do
+                    if uid ~= me and now - u.t <= 10 then users[#users + 1] = { uid = uid, name = u.name, look = u.look, x = u.x, y = u.y, dir = u.dir, sit = u.sit, wave = u.wave } end
+                end
+                local since = hInt(body.cur, 0, 2000000000)
+                local chat = {}
+                for _, m in ipairs(room.chat) do if m.id > since and m.uid ~= me then chat[#chat + 1] = m end end
+                send(res, 200, { users = users, chat = chat, cursor = room.seq })
+                return
+            end
+
+            send(res, 404, { error = "unknown_route" })
+        end)
+    end
+    if path:find("hotel/save", 1, true) or path:find("hotel/lounge/", 1, true) or path:find("hotel/sync", 1, true) then
+        hReadBody(req, function(body) run(body) end)
+    else
+        run(nil)
+    end
+end
+-- menage : salles de l'hotel vides depuis longtemps
+CreateThread(function()
+    while true do
+        Wait(60000)
+        local now = os.time()
+        for k, r in pairs(hotelRooms) do if hFresh(r, now) == 0 and #r.chat == 0 then hotelRooms[k] = nil end end
+        for uid, w in pairs(hotelWhere) do if not (hotelRooms[w] and hotelRooms[w].users[uid]) then hotelWhere[uid] = nil end end
+    end
+end)
+
+-- ---- Pilotage OxygenServ (API hébergeur) : la clé reste ICI, jamais dans le launcher ----
+-- server.cfg :  set oxy_api_base "https://.../api"   set oxy_api_key "..."   set oxy_srv_anomia "id_court"   set oxy_srv_kb "id_court"
+local function oxyCall(which, method, sub, body, cb)
+    local base = GetConvar("oxy_api_base", "")
+    local key = GetConvar("oxy_api_key", "")
+    local sid = GetConvar(which == "kb" and "oxy_srv_kb" or "oxy_srv_anomia", "")
+    if base == "" or key == "" or sid == "" then cb(0, { error = "oxy_not_configured" }) return end
+    base = base:gsub("/+$", "")
+    PerformHttpRequest(("%s/my-server/%s/%s"):format(base, sid, sub), function(status, text)
+        local ok, data = pcall(json.decode, text or "")
+        cb(status or 0, ok and data or {})
+    end, method, body and json.encode(body) or "", {
+        ["Authorization"] = "Bearer " .. key, ["Accept"] = "application/json", ["Content-Type"] = "application/json"
+    })
+end
+local function oxyAudit(msg)
+    print("[b2_staffpanel] OxygenServ : " .. msg)
+    local hook = GetConvar("anomia_audit_webhook", "")
+    if hook ~= "" then
+        PerformHttpRequest(hook, function() end, "POST", json.encode({ username = "Kannibal Admin", content = msg }), { ["Content-Type"] = "application/json" })
+    end
+end
+
 SetHttpHandler(function(req, res)
     local addr = tostring(req.address or "?")
     if throttled(addr) then
@@ -1007,14 +1352,7 @@ SetHttpHandler(function(req, res)
         req.setDataHandler(function(body)
             local ok, j = pcall(json.decode, body or "")
             if not ok or type(j) ~= "table" or type(j.players) ~= "table" then send(res, 400, { error = "bad_body" }) return end
-            local players = {}
-            for uuid, p in pairs(j.players) do
-                if type(p) == "table" then
-                    players[(tostring(uuid):lower():gsub("-", ""))] = { name = tostring(p.name or ""), adv = type(p.adv) == "table" and p.adv or {}, playTicks = tonumber(p.playTicks) or 0 }
-                end
-            end
-            kbStats = { players = players, at = os.time() }
-            SetResourceKvp(KB_STATS_KEY, json.encode(kbStats))
+            kbIngest(j.players)
             send(res, 200, { ok = true, count = j.count })
         end)
         return
@@ -1034,6 +1372,8 @@ SetHttpHandler(function(req, res)
     if ppath:find("events", 1, true) then handleEvents(req, res, headers) return end
     if ppath:find("friends/", 1, true) then handleFriends(req, res, headers) return end
     if ppath:find("arcade/", 1, true) then handleArcade(req, res, headers) return end
+    if ppath:find("recap/", 1, true) then handleRecap(req, res, headers) return end
+    if ppath:find("hotel/", 1, true) then handleHotel(req, res, headers) return end
     if ppath:find("announce/", 1, true) then handleAnnounce(req, res, headers) return end
     if ppath:find("kbdevlog/", 1, true) then handleKbDevlog(req, res, headers) return end
     if ppath:find("rolecheck", 1, true) then
@@ -1080,6 +1420,64 @@ SetHttpHandler(function(req, res)
             send(res, 200, { role = role, health = buildHealth() })
             return
         end
+        -- Pilotage hébergeur (OxygenServ) : admin uniquement, par serveur (anomia | kb)
+        if path:find("oxy/", 1, true) then
+            local which = qparam(path, "server") == "kb" and "kb" or "anomia"
+            if role ~= "admin" or not scopes[which] then send(res, 403, { error = "admin_only" }) return end
+            local act = path:match("oxy/(%a+)")
+            if act == "status" then
+                oxyCall(which, "GET", "resources", nil, function(st, d)
+                    if st == 0 and d.error then send(res, 200, { ok = false, error = d.error }) return end
+                    local a = d.attributes or {}
+                    local r = a.resources or {}
+                    send(res, 200, { ok = st == 200, state = a.current_state, cpu = r.cpu_absolute, ram = r.memory_bytes, disk = r.disk_bytes })
+                end)
+            elseif act == "power" then
+                local sig = tostring(qparam(path, "signal") or "")
+                if sig ~= "start" and sig ~= "stop" and sig ~= "restart" and sig ~= "kill" then send(res, 400, { error = "bad_signal" }) return end
+                oxyCall(which, "POST", "power", { signal = sig }, function(st, d)
+                    oxyAudit(("signal **%s** envoyé au serveur **%s** depuis le launcher (admin Discord). Code %d."):format(sig, which, st))
+                    send(res, 200, { ok = st == 204 or st == 200, status = st })
+                end)
+            elseif act == "command" then
+                local cmd = tostring(qparam(path, "cmd") or ""):gsub("[%c]", " "):gsub("^%s+", ""):gsub("%s+$", "")
+                if cmd == "" or #cmd > 200 then send(res, 400, { error = "bad_command" }) return end
+                oxyCall(which, "POST", "command", { command = cmd }, function(st, d)
+                    oxyAudit(("commande console sur **%s** : `%s`. Code %d."):format(which, cmd, st))
+                    send(res, 200, { ok = st == 204 or st == 200, status = st })
+                end)
+            elseif act == "ws" then
+                oxyCall(which, "GET", "websocket", nil, function(st, d)
+                    local dd = d.data or d
+                    send(res, 200, { ok = st == 200 and dd.token ~= nil, token = dd.token, socket = dd.socket })
+                end)
+            else
+                send(res, 400, { error = "bad_action" })
+            end
+            return
+        end
+        -- Exclure un joueur d'Anomia (appli mobile admin) : admin Anomia uniquement, motif obligatoire
+        if path:find("players/kick", 1, true) then
+            if role ~= "admin" or not scopes.anomia then send(res, 403, { error = "admin_only" }) return end
+            local sid = tonumber(qparam(path, "id") or "")
+            local reason = tostring(qparam(path, "reason") or ""):gsub("[%c]", " "):gsub("^%s+", ""):gsub("%s+$", "")
+            if #reason > 120 then reason = reason:sub(1, 120) end
+            if not sid or sid < 1 then send(res, 400, { error = "bad_player" }) return end
+            if reason == "" then send(res, 400, { error = "bad_reason" }) return end
+            local name = GetPlayerName(tostring(sid))
+            if not name then send(res, 404, { error = "not_found" }) return end
+            DropPlayer(tostring(sid), "Tu as ete exclu du serveur par l'equipe. Motif : " .. reason)
+            print(("[b2_staffpanel] EXCLUSION de %s (id %d) depuis l'appli admin. Motif : %s"):format(name, sid, reason))
+            local hook = GetConvar("anomia_audit_webhook", "")
+            if hook ~= "" then
+                PerformHttpRequest(hook, function() end, "POST", json.encode({
+                    username = "Kannibal Admin",
+                    content = ("Exclusion de **%s** (id %d). Motif : %s"):format(name, sid, reason)
+                }), { ["Content-Type"] = "application/json" })
+            end
+            send(res, 200, { ok = true, kicked = name })
+            return
+        end
         if path:find("players", 1, true) then
             send(res, 200, { role = role, scopes = scopes, players = buildPlayers(), maxClients = GetConvarInt("sv_maxclients", 0) })
         else
@@ -1088,4 +1486,4 @@ SetHttpHandler(function(req, res)
     end)
 end)
 
-print("[b2_staffpanel] Pret. Admin = role Discord (anomia_discord_bot_token requis), modo = anomia_mod_passphrase.")
+print("[b2_staffpanel] Pret (version 2.1.0 : kbach, kbpush, kbIngest, kick, amis). Admin = role Discord (anomia_discord_bot_token requis), modo = anomia_mod_passphrase.")

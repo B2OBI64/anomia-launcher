@@ -163,11 +163,6 @@
       "sha256": "a3dc8ec7c2e379e26da54df646d341dc11bd1cf3b6ab7384cda7e6c6bb6c8a78"
     },
     {
-      "file": "horde_hoard-neoforge-1.1.0 (1).jar",
-      "size": 59142,
-      "sha256": "aab655c12ac3e422297db3c74052a3d19d878ca1e9f2c647f781854f2185600c"
-    },
-    {
       "file": "illagerwarship-1.0.0 Neoforge 26.1.2.jar",
       "size": 71972,
       "sha256": "3174de2105914206fc525eb223a65f96acbfe997ff3d66f01842e0bef9e3d07e"
@@ -211,6 +206,11 @@
       "file": "lib-5555ff-v1.1.5.jar",
       "size": 1294128,
       "sha256": "a3db4102a9f23616bfd9bd1630a4924f9c477353794eb93d3786c324b1795120"
+    },
+    {
+      "file": "lighty-neoforge-4.0.1+26.1.2.jar",
+      "size": 81214,
+      "sha256": "a377719e99db18ca9c28c247e165af8ab3cbf345907dc186c92b4cf76619dbfc"
     },
     {
       "file": "mcdonalds-1.0.0.jar",
@@ -273,6 +273,11 @@
       "sha256": "3cfbda6e41b021747e4157b05e8a0b88f35962ab45ec1e6aae6090624514d60f"
     },
     {
+      "file": "mineable-spawner-v2.4.4.jar",
+      "size": 59486,
+      "sha256": "49ca86c238b248ace1a5f92d3f3070db555f4afc9a21639eaff76d4718a62e2a"
+    },
+    {
       "file": "modernfix-neoforge-5.27.27-mc26.1.2.jar",
       "size": 529390,
       "sha256": "d6e9c95e173089029c54d4985d4bd89c11260b60707a1e5cff92ec22eb078329"
@@ -298,14 +303,14 @@
       "sha256": "76534ab157aa32100fb985d41cb4dd5640a96dcfa8cd03e0762e7234e7511f5e"
     },
     {
-      "file": "more-raids-V1.0.6-data.jar",
-      "size": 481593,
-      "sha256": "485fbf5786d57d362669fe8602a5f6961d276d392228b5c685eb075335d0ca74"
-    },
-    {
       "file": "more_mobs-v1.5.11-mc1.14-26.3.9-mod.jar",
       "size": 379474,
       "sha256": "e8a1e0aa8b9df2ee414e0a89924e5007414861269b8ddcc816c11c4926f61de4"
+    },
+    {
+      "file": "more-raids-V1.0.6-data.jar",
+      "size": 481593,
+      "sha256": "485fbf5786d57d362669fe8602a5f6961d276d392228b5c685eb075335d0ca74"
     },
     {
       "file": "moreconcrete-neoforge-1.6.2-26.1.2.jar",
@@ -358,6 +363,11 @@
       "sha256": "8a14f8cc5f628feaf45bd531d309ec844fd53c6b3b5b15e8a3126d5bd3286764"
     },
     {
+      "file": "simplezoom-neoforge-26.1-1.2.0.jar",
+      "size": 79243,
+      "sha256": "6a815252aee9fb630728d098e0f98bbff01efe3c4495c227429f544c62ce521f"
+    },
+    {
       "file": "sodium-neoforge-0.9.2+mc26.1.2.jar",
       "size": 1260562,
       "sha256": "e760fb2ad8bacd8e706f71e78e48f9d93a5c66a4d5976e4db053abebf9f08252"
@@ -376,11 +386,6 @@
       "file": "Structory_Towers_26.2_v1.0.17.jar",
       "size": 491515,
       "sha256": "226d8cb187e0d4fb75571db017c0abb26176aec16586c337a1b5620f3805a372"
-    },
-    {
-      "file": "structure-1.0.0-neoforge-26.1.2.jar",
-      "size": 128285,
-      "sha256": "17e9876607826b3b0a03ecdde66d43ba486a840ee14874bfef7684409548e51c"
     },
     {
       "file": "TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar",

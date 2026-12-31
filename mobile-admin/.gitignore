@@ -1,0 +1,8 @@
+# Généré par prepare.js à partir de config.js (contient l'adresse du serveur) : ne jamais publier
+android/app/src/main/res/values/endpoints.xml
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+assets/www/hotel/
+assets/www/arcade/
